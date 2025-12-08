@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia'
-import { ref, computed } from 'vue'
 
 export const useCheckoutStore = defineStore('checkout', {
+    persist: true,
     state: () => ({
         steps: {
             personalData: {
@@ -108,7 +108,14 @@ export const useCheckoutStore = defineStore('checkout', {
                 if (step.id < stepId) {
                     step.status = 'completed'
                 } else if (step.id === stepId) {
-                    step.status = 'active'
+                    // Keep payment step completed if already completed
+                    if (step.id === 3 && step.status === 'completed') {
+                        // Keep it completed
+                    } else if (step.id === 3 && this.data.paymentMethod) {
+                        step.status = 'completed'
+                    } else {
+                        step.status = 'active'
+                    }
                 } else {
                     step.status = 'pending'
                 }
@@ -116,11 +123,19 @@ export const useCheckoutStore = defineStore('checkout', {
             this.currentStep = stepId
         },
         editStep(stepId) {
-            // When editing, only activate this step without changing previous completed steps
-            const step = Object.values(this.steps).find(s => s.id === stepId)
-            if (step) {
-                step.status = 'active'
-            }
+            // When editing, set this step to active and all steps below it to pending
+            // But never change payment step if it's already completed
+            Object.values(this.steps).forEach(step => {
+                if (step.id === stepId) {
+                    step.status = 'active'
+                } else if (step.id > stepId) {
+                    // Don't change payment step (id 3) if it's already completed
+                    if (step.id === 3 && step.status === 'completed') {
+                        return
+                    }
+                    step.status = 'pending'
+                }
+            })
             this.currentStep = stepId
         },
         getNextIncompleteStep(currentStepId) {

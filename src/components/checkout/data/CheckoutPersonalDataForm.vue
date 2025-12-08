@@ -2,70 +2,66 @@
 <div class="space-y-4">
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div class="space-y-1">
-            <label class="text-sm"><span class="text-red-500">*</span> {{
-                $t('checkout.personalData.firstName')
-                }}</label>
-            <UInput required class="w-full" variant="subtle" v-model="personalDataFormData.firstName"
-                placeholder="" size="lg" />
+            <UFormField :label="$t('checkout.personalData.firstName')" class="w-full" required>
+                <UInput class="w-full" variant="subtle" v-model="personalDataFormData.firstName"
+                    placeholder="" size="lg" />
+            </UFormField>
         </div>
         <div class="space-y-1">
-            <label class="text-sm"><span class="text-red-500">*</span> {{
-                $t('checkout.personalData.lastName')
-                }}</label>
-            <UInput required class="w-full" variant="subtle" v-model="personalDataFormData.lastName"
-                placeholder="" size="lg" />
+            <UFormField :label="$t('checkout.personalData.lastName')" class="w-full" required>
+                <UInput class="w-full" variant="subtle" v-model="personalDataFormData.lastName"
+                    placeholder="" size="lg" />
+            </UFormField>
         </div>
     </div>
 
     <div class="space-y-1">
-        <label class="text-sm"><span class="text-red-500">*</span> {{ $t('checkout.personalData.country')
-            }}</label>
-        <UInput required class="w-full" variant="subtle" v-model="personalDataFormData.country" size="lg" />
+        <UFormField :label="$t('checkout.personalData.country')" class="w-full" required>
+            <UInput class="w-full" variant="subtle" v-model="personalDataFormData.country" size="lg" />
+        </UFormField>
     </div>
 
     <div class="grid grid-cols-3 gap-4 gap-4">
         <div class="space-y-1 md:col-span-1">
-            <label class="text-sm"><span class="text-red-500">*</span> {{
-                $t('checkout.personalData.zipCode')
-                }}</label>
-            <UInput required class="w-full" variant="subtle" v-model="personalDataFormData.zipCode"
-                placeholder="" size="lg" />
+            <UFormField :label="$t('checkout.personalData.zipCode')" class="w-full" required>
+                <UInput class="w-full" variant="subtle" v-model="personalDataFormData.zipCode"
+                    placeholder="" size="lg" />
+            </UFormField>
         </div>
         <div class="col-span-2 space-y-2">
-            <label class="text-sm"><span class="text-red-500">*</span> {{ $t('checkout.personalData.city')
-                }}</label>
-            <UInput required class="w-full" variant="subtle" v-model="personalDataFormData.city"
-                placeholder="" size="lg" />
+            <UFormField :label="$t('checkout.personalData.city')" class="w-full" required>
+                <UInput class="w-full" variant="subtle" v-model="personalDataFormData.city"
+                    placeholder="" size="lg" />
+            </UFormField>
         </div>
     </div>
 
     <div class="space-y-1">
-        <label class="text-sm"><span class="text-red-500">*</span> {{ $t('checkout.personalData.street')
-            }}</label>
-        <UInput required class="w-full" variant="subtle" v-model="personalDataFormData.street"
-            placeholder="" size="lg" />
+        <UFormField :label="$t('checkout.personalData.street')" class="w-full" required>
+            <UInput class="w-full" variant="subtle" v-model="personalDataFormData.street"
+                placeholder="" size="lg" />
+        </UFormField>
     </div>
 
     <div class="space-y-1">
-        <label class="text-sm"><span class="text-red-500">*</span> {{ $t('checkout.personalData.phone')
-            }}</label>
-        <div class="flex gap-2">
-            <div
-                class="bg-gray-100 dark:bg-gray-800 border rounded-md px-3 py-2 flex items-center text-sm text-gray-500 min-w-[60px] justify-center w-24 h-9">
-                +48
+        <UFormField :label="$t('checkout.personalData.phone')" class="w-full" required>
+            <div class="flex gap-2">
+                <div
+                    class="bg-gray-100 dark:bg-gray-800 border rounded-md px-3 py-2 flex items-center text-sm text-gray-500 min-w-[60px] justify-center w-24 h-9">
+                    +48
+                </div>
+                <UInput class="w-full" variant="subtle" v-model="personalDataFormData.phone"
+                    placeholder="" size="lg" />
             </div>
-            <UInput required class="w-full" variant="subtle" v-model="personalDataFormData.phone"
-                placeholder="" size="lg" />
-        </div>
-        <p class="text-sm text-gray-500">{{ $t('checkout.personalData.phoneNote') }}</p>
+        </UFormField>
+        <p class="text-sm text-muted-foreground">{{ $t('checkout.personalData.phoneNote') }}</p>
     </div>
 
     <div class="space-y-1">
-        <label class="text-sm"><span class="text-red-500">*</span> {{ $t('checkout.personalData.email')
-            }}</label>
-        <UInput required class="w-full" variant="subtle" v-model="personalDataFormData.email" type="email"
-            placeholder="" size="lg" />
-        <p class="text-sm text-gray-500">{{ $t('checkout.personalData.emailNote') }}</p>
+        <UFormField :label="$t('checkout.personalData.email')" class="w-full" required :help="$t('checkout.personalData.emailNote')">
+            <UInput class="w-full" variant="subtle" v-model="personalDataFormData.email" type="email"
+                placeholder="" size="lg" />
+        </UFormField>
     </div>
 </div>
 
@@ -76,9 +72,14 @@
 import { ref } from 'vue'
 import { useCheckoutStore } from '@/stores/checkout'
 import { storeToRefs } from 'pinia'
+import { useAppToast } from '@/composables/useAppToast'
+import { useI18n } from 'vue-i18n'
+
+const i18n = useI18n()
 
 const emit = defineEmits(['next'])
 
+const { showInfoToast } = useAppToast()
 const checkoutStore = useCheckoutStore()
 const { data } = storeToRefs(checkoutStore)
 
@@ -87,6 +88,28 @@ const personalDataFormData = ref({
 })
 
 const next = () => {
+    const requiredFields = [
+        'firstName',
+        'lastName',
+        'country',
+        'zipCode',
+        'city',
+        'street',
+        'phone',
+        'email'
+    ]
+
+    const missingFields = requiredFields.filter(field => !personalDataFormData.value[field])
+
+    if (missingFields.length > 0) {
+        const translatedMissingFields = missingFields.map(field => i18n.t(`checkout.personalData.${field}`))
+        showInfoToast(
+            'Wypełnij wszystkie pola',
+            'Wymagane pola: ' + translatedMissingFields.join(', ')
+        )
+        return
+    }
+
     emit('next', personalDataFormData.value)
 }
 </script>

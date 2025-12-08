@@ -12,74 +12,8 @@
     </UCard>
 
     <!-- Completed State -->
-    <UCard v-else-if="stepStatus === 'completed'" class="rounded-xl bg-card flex flex-col gap-6">
-        <template #header>
-            <div class="flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                    <div class="size-8 rounded-full flex items-center justify-center bg-green-500 text-white">
-                        <CircleCheck class="size-5" />
-                    </div>
-                    <h3 class="text-md">{{ $t('checkout.personalData.title') }}</h3>
-                </div>
-                <div class="flex items-center gap-3">
-                    <UButton class="cursor-pointer rounded-md" size="md" variant="outline" @click="handleEdit">{{
-                        $t('checkout.edit') }}
-                    </UButton>
-                </div>
-            </div>
-        </template>
-        <div class="space-y-3 px-6 pb-6">
-            <div v-if="clientType === 'private'" class="space-y-3 text-sm">
-                <div class="flex flex-row items-start gap-2">
-                    <User class="size-4 text-muted-foreground" />
-                    <div class="flex flex-col">
-                        <span class="text-sm text-muted-foreground">{{ $t('checkout.personalData.clientType') }}</span>
-                        <span class="text-lg">{{ $t('checkout.personalData.privateClient') }}</span>
-                    </div>
-                </div>
-                <div class="flex flex-row items-start gap-2">
-                    <User class="size-4 text-muted-foreground" />
-                    <div class="flex flex-col">
-                        <span class="text-sm text-muted-foreground">{{ $t('checkout.personalData.firstName') }} {{
-                            $t('checkout.personalData.lastName') }}</span>
-                        <span class="text-lg">{{ data.personalData.firstName }} {{ data.personalData.lastName
-                        }}</span>
-                    </div>
-                </div>
-                <div class="flex flex-row items-start gap-2">
-                    <User class="size-4 text-muted-foreground" />
-                    <div class="flex flex-col">
-                        <span class="text-sm text-muted-foreground">{{ $t('checkout.personalData.address') }}</span>
-                        <span class="text-lg">{{ data.personalData.street }}</span>
-                        <span class="text-lg">{{ data.personalData.zipCode }} {{ data.personalData.city }}</span>
-                    </div>
-                </div>
-                <div class="flex flex-row items-start gap-2">
-                    <User class="size-4 text-muted-foreground" />
-                    <div class="flex flex-col">
-                        <span class="text-sm text-muted-foreground">{{ $t('checkout.personalData.phone') }}</span>
-                        <span class="text-lg">{{ data.personalData.phone }}</span>
-                    </div>
-                </div>
-                <div class="flex flex-row items-start gap-2">
-                    <User class="size-4 text-muted-foreground" />
-                    <div class="flex flex-col">
-                        <span class="text-sm text-muted-foreground">{{ $t('checkout.personalData.email') }}</span>
-                        <span class="text-lg">{{ data.personalData.email }}</span>
-                    </div>
-                </div>
-            </div>
-            <div v-else class="space-y-2 text-sm">
-                <p><strong>{{ $t('checkout.personalData.clientType') }}:</strong> {{ $t('checkout.personalData.company')
-                    }}</p>
-                <p><strong>{{ $t('checkout.personalData.companyName') }}:</strong> {{ data.companyData.companyName }}
-                </p>
-                <p><strong>{{ $t('checkout.personalData.nip') }}:</strong> {{ data.companyData.nip }}</p>
-                <p><strong>{{ $t('checkout.personalData.email') }}:</strong> {{ data.companyData.email }}</p>
-                <p><strong>{{ $t('checkout.personalData.phone') }}:</strong> {{ data.companyData.phone }}</p>
-            </div>
-        </div>
-    </UCard>
+    <CheckoutPersonalDataCompleted v-else-if="stepStatus === 'completed' && clientType === 'private'" @edit="handleEdit" />
+    <CheckoutCompanyDataCompleted v-else-if="stepStatus === 'completed' && clientType === 'company'" @edit="handleEdit" />
 
     <!-- Active State -->
     <UCard v-else class="rounded-xl bg-card flex flex-col gap-6">
@@ -145,8 +79,6 @@ const items = ref([
 ])
 
 const selectedRadio = ref(clientType.value || 'private')
-
-const { data } = storeToRefs(checkoutStore)
 
 const onSelectedRadioChange = (value) => {
     selectedRadio.value = value

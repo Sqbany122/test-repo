@@ -88,9 +88,11 @@
             </div>
 
             <div v-if="paymentMethod && everyStepCompleted" class="flex flex-col gap-4 border-t pt-4">
-                <UCheckbox class="font-bold" required :label="$t('checkout.summary.acceptTerms')" />
-                <UCheckbox :label="$t('checkout.summary.acceptPromotions')" />
-                <UButton class="w-full">{{ $t('checkout.summary.placeOrder') }}</UButton>
+                <UCheckbox class="font-bold" required :label="$t('checkout.summary.acceptTerms')" v-model="acceptTerms" />
+                <UCheckbox :label="$t('checkout.summary.acceptPromotions')" v-model="acceptPromotions" />
+                <UButton class="w-full" @click="placeOrder">
+                    <span class="text-sm font-semibold">{{ $t('checkout.summary.placeOrder') }}</span>
+                </UButton>
             </div>
 
             <!-- Trust Badges -->
@@ -118,16 +120,20 @@ import { useCartStore } from '@/stores/cart'
 import { Plus, CircleCheck, Minus } from 'lucide-vue-next'
 import { useCheckoutStore } from '@/stores/checkout'
 import { storeToRefs } from 'pinia'
+import { useAppToast } from '@/composables/useAppToast'
 
 const checkoutStore = useCheckoutStore()
 const { data } = storeToRefs(checkoutStore)
 const paymentMethod = computed(() => data.value.paymentMethod)
+const { showInfoToast } = useAppToast()
 
 const cartStore = useCartStore()
 const cartItems = computed(() => cartStore.items)
 const expandedItems = ref(new Set())
 const everyStepCompleted = computed(() => checkoutStore.everyStepCompleted)
 const deliveryMethod = computed(() => data.value.deliveryMethod)
+const acceptTerms = ref(false)
+const acceptPromotions = ref(false)
 
 // Computed properties for totals
 const productsTotal = computed(() => cartStore.cartTotal)
@@ -146,5 +152,16 @@ function showAdditionalItems(cartItemId) {
     } else {
         expandedItems.value.add(cartItemId)
     }
+}
+
+const placeOrder = () => {
+    if (!acceptTerms.value) {
+        showInfoToast(
+            'Zaakceptuj regulamin', 
+            'Musisz zaakceptować regulamin i politykę prywatności'
+        )
+    }
+
+    console.log('siema')
 }
 </script>

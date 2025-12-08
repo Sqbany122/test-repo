@@ -1,5 +1,6 @@
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
+import piniaPluginPersistedstate from 'pinia-plugin-persistedstate'
 import './assets/css/main.css'
 import { VueQueryPlugin } from '@tanstack/vue-query'
 import { createI18n } from 'vue-i18n'
@@ -23,8 +24,10 @@ const i18n = createI18n({
 })
 
 const app = createApp(App)
+const pinia = createPinia()
+pinia.use(piniaPluginPersistedstate)
 
-app.use(createPinia())
+app.use(pinia)
 app.use(router)
 app.use(VueQueryPlugin)
 app.use(i18n)

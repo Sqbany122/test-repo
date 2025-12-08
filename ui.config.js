@@ -1,4 +1,8 @@
 export default {
+  modules: ['@pinia/nuxt'],
+  pinia: {
+    autoImports: ['defineStore', 'storeToRefs'],
+  },
   colorMode: false,
   ui: {
     container: {
@@ -100,7 +104,7 @@ export default {
     card: {
       slots: {
         root: 'rounded-xl overflow-hidden',
-        header: 'pb-0 sm:pb-0 border-none',
+        header: 'p-6 pb-0 sm:pb-0 border-none',
         footer: 'border-t',
         body: 'p-0 sm:p-0 pt-0 sm:pt-0 border-none flex-1'
       },

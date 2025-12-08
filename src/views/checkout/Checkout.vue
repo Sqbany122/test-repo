@@ -20,7 +20,7 @@
         </div>
         <UPageGrid class="grid lg:grid-cols-2 gap-8">
             <div class="lg:col-span-2 space-y-4">
-                <CheckoutPersonalDataForm :isStepActive="isStepActive(1)" @next="handleNextStep(1)"
+                <CheckoutDataForm :isStepActive="isStepActive(1)" @next="handleNextStep(1)"
                     @edit="handleEditStep(1)" />
                 <CheckoutDeliveryForm :isStepActive="isStepActive(2)" @next="handleNextStep(2)"
                     @previous="handlePreviousStep(2)" @edit="handleEditStep(2)" />
@@ -37,7 +37,7 @@
 <script setup>
 import { Shield, Zap, Phone } from 'lucide-vue-next'
 import CheckoutSummary from '@/components/checkout/CheckoutSummary.vue'
-import CheckoutPersonalDataForm from '@/components/checkout/CheckoutDataForm.vue'
+import CheckoutDataForm from '@/components/checkout/CheckoutDataForm.vue'
 import CheckoutDeliveryForm from '@/components/checkout/CheckoutDeliveryForm.vue'
 import CheckoutPaymentForm from '@/components/checkout/CheckoutPaymentForm.vue'
 import { useCheckoutStore } from '@/stores/checkout'

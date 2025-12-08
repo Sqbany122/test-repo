@@ -11,8 +11,9 @@ const fetchProductDetails = async (id) => {
 }
 
 export const useCartStore = defineStore('cart', {
+  persist: true,
   state: () => ({
-    items: JSON.parse(localStorage.getItem('cart-items')) || [],
+    items: [],
     recentlyAddedItem: null,
     shippingCost: 0
   }),
@@ -72,7 +73,7 @@ export const useCartStore = defineStore('cart', {
 
   actions: {
     saveToLocalStorage() {
-      localStorage.setItem('cart-items', JSON.stringify(this.items))
+      this.items = this.items
     },
 
     async addItem(product, quantity = 1) {
