@@ -1,0 +1,374 @@
+{
+  "menu": {
+    "quickTopup": "Doładuj kartę",
+    "promotions": "Promocje",
+    "coverageMap": "Mapa zasięgu",
+    "faq": "FAQ",
+    "contact": "Kontakt"
+  },
+  "navbar": {
+    "search": "Szukaj produktów...",
+    "myAccount": "Moje konto",
+    "orders": "Zamówienia",
+    "logout": "Wyloguj",
+    "welcome": "Witaj,"
+  },
+  "footer": {
+    "contact": {
+      "title": "Kontakt",
+      "phone": "+48 123 456 789",
+      "email": "kontakt@kartysimusa.pl",
+      "location": "Warszawa, Polska"
+    },
+    "help": {
+      "title": "Pomoc",
+      "faq": "FAQ",
+      "academy": "Akademia Pana Kajetana",
+      "compatibility": "Sprawdź kompatybilność",
+      "coverageMap": "Mapa zasięgu"
+    },
+    "shopping": {
+      "title": "Zakupy",
+      "shop": "Sklep",
+      "promotions": "Promocje",
+      "discountPolicy": "Polityka rabatowa",
+      "quickTopup": "Szybkie doładowanie"
+    },
+    "information": {
+      "title": "Informacje",
+      "reviews": "Opinie klientów",
+      "terms": "Regulamin",
+      "privacy": "Polityka prywatności",
+      "returns": "Zwroty i reklamacje"
+    },
+    "copyright": "© 2025 KartySIMusa.pl. Wszystkie prawa zastrzeżone."
+  },
+  "announcements": {
+    "support": "Wsparcie 7 dni w tygodniu",
+    "freeShipping": "Darmowa dostawa od 100 zł",
+    "returns": "Zwrot do 30 dni bez podania przyczyny"
+  },
+  "auth": {
+    "login": "Logowanie",
+    "loginDescription": "Zaloguj się lub utwórz konto, aby kontynuować",
+    "register": "Rejestracja",
+    "benefits": {
+      "title": "Korzyści z konta",
+      "fasterPurchases": "Szybsze zakupy",
+      "fasterPurchasesDesc": "Zapisz swoje dane i kupuj w kilka kliknięć",
+      "exclusivePromotions": "Ekskluzywne promocje",
+      "exclusivePromotionsDesc": "Dostęp do specjalnych ofert tylko dla członków",
+      "orderHistory": "Historia zamówień",
+      "orderHistoryDesc": "Sprawdzaj status i zarządzaj swoimi kartami SIM"
+    },
+    "loginCard": {
+      "title": "Zaloguj się",
+      "description": "Masz już konto? Wpisz swoje dane aby kontynuować",
+      "email": "Adres e-mail",
+      "password": "Hasło",
+      "rememberMe": "Zapamiętaj mnie",
+      "loginButton": "Zaloguj się i kontynuuj",
+      "noAccount": "Nie masz jeszcze konta?",
+      "orLoginWith": "LUB ZALOGUJ SIĘ PRZEZ",
+      "or": "LUB",
+      "continueAsGuest": "Kontynuuj jako gość",
+      "continueAsGuestDescription": "Możesz kontynuować bez zakładania konta",
+      "google": "Google",
+      "facebook": "Facebook",
+      "forgotPassword": "Zapomniałeś hasła?"
+    },
+    "registerCard": {
+      "title": "Rejestracja",
+      "description": "Nie masz jeszcze konta? Wpisz swoje dane aby utworzyć konto",
+      "email": "Adres e-mail",
+      "password": "Hasło",
+      "confirmPassword": "Potwierdź hasło",
+      "registerButton": "Utwórz konto i kontynuuj",
+      "orRegisterWith": "LUB ZAREJESTRUJ SIĘ PRZEZ",
+      "or": "LUB",
+      "continueAsGuest": "Kontynuuj jako gość",
+      "continueAsGuestDescription": "Możesz kontynuować bez zakładania konta",
+      "google": "Google",
+      "facebook": "Facebook",
+      "fullName": "Imię i nazwisko",
+      "phoneNumber": "Numer telefonu",
+      "passwordHint": "Minimum 8 znaków, w tym jedna wielka litera i cyfra",
+      "acceptTerms": "Akceptuję",
+      "termsLink": "regulamin",
+      "privacyLink": "politykę prywatności",
+      "acceptPromotions": "Chcę otrzymywać informacje o promocjach i nowościach"
+    }
+  },
+  "productsCollection": {
+    "title": "Sklep",
+    "description": "Znajdź idealną kartę SIM dla swojej podróży",
+    "filters": {
+      "title": "Filtry",
+      "phoneCompatibility": "Kompatybilność telefonu",
+      "cardType": "Typ karty"
+    },
+    "productsList": {
+      "totalCount": "Znalezionych: {count}",
+      "operator": "Operator: {operator}",
+      "addToCart": "Dodaj do koszyka"
+    },
+    "loading": "Ładowanie...",
+    "error": "Błąd: {message}",
+    "sorting": {
+      "priceAsc": "Cena: rosnąco",
+      "priceDesc": "Cena: malejąco",
+      "dataAmount": "Dane: najwięcej",
+      "duration": "Czas: najdłużej"
+    }
+  },
+  "cart": {
+    "title": "Koszyk",
+    "empty": "Twój koszyk jest pusty",
+    "emptyDescription": "Dodaj karty SIM do koszyka, aby kontynuować zakupy",
+    "buttons": {
+      "browseShop": "Przeglądaj sklep",
+      "useConfigurator": "Użyj konfiguratora"
+    },
+    "productCard": {
+      "productAdditionalItems": "Dodatki do produktu",
+      "addSameCardTitle": "Kup tę samą kartę na inne urządzenie",
+      "addSameCardDescription": "Podróżujesz z rodziną? Dodaj {product} dla innego telefonu",
+      "addSameCardButton": "Dodaj",
+      "remove": "Usuń"
+    },
+    "summary": {
+      "title": "Podsumowanie",
+      "subtotal": "Suma częściowa",
+      "moreCardsDiscount": "Rabat za 2+ karty",
+      "addOns": "Dodatki",
+      "shipping": "Wysyłka",
+      "freeShippingInfo": "Dodaj produkty za {price} zł aby otrzymać darmową wysyłkę",
+      "total": "Łącznie",
+      "discountCode": "Kod rabatowy lub polecający",
+      "placeOrder": "Zamawiam produkty",
+      "continueShopping": "Kontynuuj zakupy"
+    },
+    "benefits": {
+      "support": "Wsparcie 7 dni w tygodniu",
+      "guarantee": "Gwarancja działania",
+      "fullRefund": "100% zwrotu pieniędzy"
+    },
+    "promotions": {
+      "title": "Promocje do zdobycia",
+      "accountBonus": "50 zł rabatu za założenie konta",
+      "accountBonusDesc": "Zarejestruj się i otrzymaj bon na kolejne zakupy",
+      "createAccount": "Załóż konto",
+      "discountSecond": "Zniżka 10% na drugą kartę",
+      "discountSecondDesc": "Dodaj jeszcze jedną kartę do koszyka"
+    }
+  },
+  "product": {
+    "backToShop": "Wróć do sklepu",
+    "price": "{price} zł",
+    "pricePerDay": "/ 7 dni",
+    "pricePerCard": "Cena za pojedynczą kartę",
+    "whatIsIncluded": "Co jest w zestawie?",
+    "goBackButton": "Wróć do sklepu",
+    "addToCart": "Dodaj do koszyka",
+    "dataTransfer": "Transfer danych",
+    "validity": "Ważność",
+    "location": "Lokalizacja",
+    "operator": "Operator",
+    "compatibilityCheck": {
+      "title": "Sprawdź kompatybilność telefonu",
+      "placeholder": "Wpisz model telefonu (np. iPhone 14 Pro)",
+      "checkButton": "Sprawdź"
+    },
+    "shareProduct": {
+      "shareButton": "Poleć znajomemu i zyskaj rabat"
+    },
+    "quantity": "Ilość",
+    "purchaseInfo": {
+      "title": "Kup teraz, aktywuj kiedy chcesz",
+      "description": "Brak pośpiechu - aktywuj kartę dopiero gdy będzie Ci potrzebna",
+      "guarantee": "Gwarancja zwrotu",
+      "activation": "Aktywacja 24/7",
+      "support": "Wsparcie 7/7",
+      "learnMore": "Dowiedz się więcej"
+    }
+  },
+  "checkout": {
+    "title": "Finalizacja zamówienia",
+    "description": "Uzupełnij dane i wybierz metodę dostawy oraz płatności",
+    "guaranteeRefund": "Gwarancja zwrotu",
+    "activation24": "Aktywacja 24/7",
+    "support": "Wsparcie 7/7",
+    "continue": "Kontynuuj",
+    "edit": "Edytuj",
+    "personalData": {
+      "title": "Twoje dane",
+      "stepNumber": "1",
+      "clientType": "Typ klienta",
+      "privateClient": "Osoba prywatna",
+      "company": "Firma",
+      "firstName": "Imię",
+      "address": "Adres",
+      "lastName": "Nazwisko",
+      "country": "Kraj",
+      "zipCode": "Kod pocztowy",
+      "city": "Miejscowość",
+      "street": "Ulica i nr domu/lokalu",
+      "phone": "Telefon",
+      "phoneNote": "Ten numer posłuży do kontaktu w sprawie zamówienia.",
+      "email": "E-mail",
+      "emailNote": "Na ten e-mail wyślemy informacje potwierdzenie zamówienia i fakturę.",
+      "differentAddress": "Inny adres dostawy",
+      "differentAddressDescription": "Zaznacz, jeśli chcesz wysłać zamówienie na inny adres",
+      "nip": "NIP",
+      "companyName": "Nazwa firmy",
+      "required": "*"
+    },
+    "delivery": {
+      "title": "Sposób dostawy",
+      "stepNumber": "2",
+      "electronic": "Dostawa elektroniczna",
+      "electronicDesc": "Natychmiastowa dla eSIM",
+      "electronicTime": "Natychmiast",
+      "dpd": "Kurier DPD",
+      "dpdDesc": "Dostawa pod wskazany adres",
+      "dpdTime": "1-2 dni robocze",
+      "inpost": "Paczkomat InPost",
+      "inpostDesc": "Odbiór w wygodnym punkcie",
+      "inpostTime": "1-2 dni robocze",
+      "free": "Gratis",
+      "deliveryAddressTitle": "Adres dostawy",
+      "deliveryDescription": "Dostawa pod wskazany adres",
+      "enterAddressOrZipCodeTitle": "Wpisz adres lub kod pocztowy",
+      "address": "Adres dostawy",
+      "selectLocker": "Wybierz paczkomat",
+      "street": "Ulica",
+      "streetNumber": "Numer domu",
+      "houseNumber": "Numer mieszkania",
+      "zipCode": "Kod pocztowy",
+      "city": "Miejscowość",
+      "searchAddress": "np. Warszawa, ul. Marszałkowska 1",
+      "searchAddressHint": "Wpisz adres, aby zobaczyć paczkomaty w pobliżu",
+      "nearbyLockers": "TODO: INPOST MAP",
+      "lockersList": "TODO: INPOST LIST OF LOCATIONS",
+      "toAddress": "Dostawa pod wskazany adres",
+      "toLocker": "Odbiór w paczkomacie",
+      "required": "*"
+    },
+    "payment": {
+      "title": "Metoda płatności",
+      "stepNumber": "3",
+      "card": "Karta płatnicza",
+      "cardDesc": "Visa, Mastercard, Apple Pay",
+      "blik": "BLIK",
+      "blikDesc": "Szybka płatność mobilna",
+      "transfer": "Przelew bankowy",
+      "transferDesc": "Tradycyjny przelew",
+      "paypal": "PayPal",
+      "paypalDesc": "Bezpieczna płatność online"
+    },
+    "summary": {
+      "title": "Podsumowanie",
+      "products": "Produkty",
+      "delivery": "Sposób dostawy",
+      "payment": "Sposób płatności",
+      "total": "Łącznie",
+      "addOns": "Dodatki",
+      "numberOfAddOns": " {count} dodatek",
+      "selectedAddOns": "Wybrane dodatki",
+      "shipping": "Wysyłka",
+      "freeShippingInfo": "Dodaj produkty za {price} zł aby otrzymać darmową wysyłkę",
+      "discountCode": "Kod rabatowy lub polecający",
+      "placeOrder": "Zamawiam produkty",
+      "continueShopping": "Kontynuuj zakupy",
+      "securePayment": "Bezpieczna płatność SSL",
+      "moneyBackGuarantee": "Gwarancja zwrotu pieniędzy",
+      "support": "Wsparcie 7 dni w tygodniu",
+      "acceptTerms": "Akceptuję regulamin i politykę prywatności",
+      "acceptPromotions": "Chcę otrzymywać informacje o promocjach i nowościach"
+    }
+  },
+  "configurator": {
+    "title": "Konfigurator",
+    "description": "Znajdziemy idealną kartę w 4 prostych krokach",
+    "close": "Zamknij",
+    "back": "Wstecz",
+    "next": "Dalej",
+    "finish": "Zakończ",
+    "step1": {
+      "title": "Jakie karty działają z moim telefonem?",
+      "description": "Podaj model swojego telefonu",
+      "phoneModel": "Wpisz model telefonu",
+      "phoneModelPlaceholder": "np. iPhone 14 Pro, Samsung Galaxy S23",
+      "check": "Sprawdź",
+      "or": "lub",
+      "scan": "Skanuj telefonem",
+      "qrCodeText": "Zeskanuj kodem QR",
+      "scanDescription": "Zeskanuj kod QR swoim telefonem, odczytaj model urządzenia i wpisz go tutaj",
+      "scanStep1": "1. Zeskanuj kod QR telefonem",
+      "scanStep2": "2. System sam wykryje Twój telefon",
+      "checkCompatibility": "Sprawdzimy automatycznie kompatybilność Twojego telefonu z dostępnymi kartami",
+      "checkCompatibilityDescription": "Sprawdzimy automatycznie kompatybilność Twojego telefonu z dostępnymi kartami",
+      "detectPhone": "Wykryj mój telefon",
+      "detectPhoneButton": "Wykryj mój telefon automatycznie",
+      "detectPhoneDescription": "Zeskanuj kod QR swoim telefonem, odczytaj model urządzenia i wpisz go tutaj"
+    },
+    "step2": {
+      "title": "Dokąd się wybierasz?",
+      "description": "kraj",
+      "selectedCountries": "Wybrane kraje",
+      "mostPopularDirections": "Najpopularniejsze kierunki",
+      "or": "lub",
+      "allCountries": "Wszystkie kraje",
+      "noCountriesFound": "Nie znaleziono krajów",
+      "whereYouPlanToUseTheCardInUSA": "Gdzie planujesz korzystać z karty w USA?",
+      "selectAreaTypeToGetTheBestRecommendationsForUSA": "Wybierz typ obszaru, aby otrzymać najlepsze rekomendacje kart SIM dla USA.",
+      "youCanSelectMultipleCountriesShowCardsWorkingInAllSelectedLocations": "Możesz wybrać wiele krajów - pokażemy karty działające we wszystkich wybranych lokalizacjach"
+    },
+    "step3": {
+      "title": "Daty podróży",
+      "description": "Wybierz daty podróży",
+      "withoutDate": "Bez daty",
+      "dateRange": "Zakres dat",
+      "startDate": "Data startu",
+      "withoutDateLabel": "Nie znam jeszcze daty wylotu",
+      "withoutDateDescription": "Polecimy kartę z domyślnym okresem ważności 30 dni",
+      "withoutDateProblem": "Brak problemu!",
+      "withoutDateProblemDescription": "Polecimy Ci uniwersalne karty z okresem ważności 30 dni, które możesz aktywować w dowolnym momencie przed podróżą.",
+      "endDate": "Data zakończenia",
+      "selectDateRange": "Wybierz zakres dat podróży",
+      "selectDateRangePlaceholder": "Wybierz daty wyjazdu i powrotu",
+      "selectDateRangeDescription": "Wybierz zakres dat, aby otrzymać najlepsze rekomendacje kart SIM",
+      "duration": "Długość podróży: {days} dni",
+      "durationDescription": "Rekomendujemy kartę ważną przez {days} dni",
+      "clearDates": "Wyczyść daty",
+      "importantInformation": "Ważne informacje",
+      "cardActivationDescription": "Kartę możesz aktywować w dowolnym momencie po zakupie",
+      "cardValidityDescription": "Okres ważności liczy się od momentu aktywacji, nie od zakupu",
+      "optionalStepDescription": "Ten krok jest opcjonalny - możesz go pominąć"
+    },
+    "step4": {
+      "title": "Ważne funkcje",
+      "description": "Wybierz ważne funkcje",
+      "importantFunctions": "Ważne funkcje",
+      "withoutImportantFunctions": "Bez ważnych funkcji",
+      "selectImportantFunctions": "Wybierz ważne funkcje",
+      "selectImportantFunctionsDescription": "Wybierz ważne funkcje, aby otrzymać najlepsze rekomendacje kart SIM"
+    },
+    "summaryStep": {
+      "title": "Twoje rekomendacje",
+      "description": "Przygotowaliśmy dla Ciebie porównanie 3 najlepszych pakietów",
+      "yourChoices": "Twoje wybory:",
+      "phone": "Telefon:",
+      "countries": "Kraje:",
+      "travelTime": "Czas podróży:",
+      "functions": "Funkcje:",
+      "viewAllProducts": "Zobacz wszystkie produkty",
+      "startOver": "Rozpocznij od nowa"
+    },
+    "summary": "Podsumowanie"
+  },
+  "home": {
+    "configurator": "Konfigurator",
+    "products": "Produkty"
+  }
+}

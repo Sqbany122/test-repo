@@ -1,0 +1,33 @@
+{
+    "products": [
+      {
+        "id": 1,
+        "name": "USA Budget 3GB",
+        "type": 1,
+        "location": 15,
+        "duration": 1,
+        "dataAmount": 100,
+        "coverage": 1,
+        "operator": 4,
+        "function": 1,
+        "price": 59,
+        "tags": ["Budget Friendly"]
+      },
+      {
+        "id": 2,
+        "name": "USA Premium 10GB",
+        "type": 2,
+        "location": 15,
+        "duration": 2,
+        "dataAmount": 24,
+        "coverage": 3,
+        "operator": 1,
+        "price": 129,
+        "tags": ["Popular", "Fast 5G"]
+      }
+    ],
+    "metadata": {
+      "totalCount": 2,
+      "timestamp": "2025-11-18T14:56:36Z"
+    }
+  }

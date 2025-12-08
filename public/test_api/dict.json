@@ -1,0 +1,53 @@
+{
+  "location": [
+    { "id": 1, "value_en": "Poland", "value_pl": "Polska" },
+    { "id": 2, "value_en": "Germany", "value_pl": "Niemcy" },
+    { "id": 3, "value_en": "France", "value_pl": "Francja" },
+    { "id": 4, "value_en": "Italy", "value_pl": "Włochy" },
+    { "id": 5, "value_en": "Spain", "value_pl": "Hiszpania" },
+    { "id": 6, "value_en": "United Kingdom", "value_pl": "Wielka Brytania" },
+    { "id": 7, "value_en": "Ireland", "value_pl": "Irlandia" },
+    { "id": 8, "value_en": "Switzerland", "value_pl": "Szwajcaria" },
+    { "id": 9, "value_en": "Norway", "value_pl": "Norwegia" },
+    { "id": 10, "value_en": "Denmark", "value_pl": "Dania" },
+    { "id": 11, "value_en": "Sweden", "value_pl": "Szwecja" },
+    { "id": 12, "value_en": "Finland", "value_pl": "Finlandia" },
+    { "id": 13, "value_en": "Iceland", "value_pl": "Islandia" },
+    { "id": 14, "value_en": "Peru", "value_pl": "Peru" },
+    { "id": 15, "value_en": "USA", "value_pl": "Stany Zjednoczone" }
+  ],
+  "function": [
+    { "id": 1, "value_en": "Hotspot", "value_pl": "Hotspot" },
+    { "id": 2, "value_en": "PL Connections", "value_pl": "Połączenia do Polski" },
+    { "id": 3, "value_en": "USA Connections", "value_pl": "Połączenia lokalne" },
+    { "id": 4, "value_en": "Streaming", "value_pl": "Streaming video" },
+    { "id": 5, "value_en": "Social Media", "value_pl": "Social media" }
+  ],
+  "additionalItems": [
+    { "id": 1, "value_en": "Travel Insurance", "value_pl": "Ubezpieczenie podróżne" },
+    { "id": 2, "value_en": "Extended Warranty", "value_pl": "Rozszerzona gwarancja" }
+  ],
+  "type": [
+    { "id": 1, "value_en": "Physical", "value_pl": "Fizyczna" },
+    { "id": 2, "value_en": "eSIM", "value_pl": "eSIM" }
+  ],
+  "operator": [
+    { "id": 1, "value_en": "T-Mobile", "value_pl": "T-Mobile" },
+    { "id": 2, "value_en": "AT&T", "value_pl": "AT&T" },
+    { "id": 3, "value_en": "Verizon", "value_pl": "Verizon" },
+    { "id": 4, "value_en": "Sprint", "value_pl": "Sprint" }
+  ],
+  "coverage": [
+    { "id": 1, "value_en": "Cities", "value_pl": "Miasta" },
+    { "id": 2, "value_en": "Villages", "value_pl": "Wsie" },
+    { "id": 3, "value_en": "Parks", "value_pl": "Parki" }
+  ],
+  "duration": [
+    { "id": 1, "value_en": "7 days", "value_pl": "7 dni" },
+    { "id": 2, "value_en": "14 days", "value_pl": "14 dni" },
+    { "id": 3, "value_en": "21 days", "value_pl": "21 dni" },
+    { "id": 4, "value_en": "30 days", "value_pl": "30 dni" },
+    { "id": 5, "value_en": "60 days", "value_pl": "60 dni" },
+    { "id": 6, "value_en": "90 days", "value_pl": "90 dni" }
+  ]
+}

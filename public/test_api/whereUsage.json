@@ -1,0 +1,19 @@
+{
+    "whereUsage": [
+        {
+            "label": "Miasta",
+            "description": "New York, Los Angeles, Chicago i inne duże miasta",
+            "value": 1
+        },
+        {
+            "label": "Parki narodowe i bezludzia",
+            "description": "Yellowstone, Grand Canyon, Yosemite i obszary wiejskie",
+            "value": 2
+        },
+        {
+            "label": "Jedno i drugie",
+            "description": "Planuję odwiedzić zarówno miasta jak i parki narodowe",
+            "value": 3
+        }
+    ]
+}

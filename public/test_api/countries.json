@@ -1,0 +1,83 @@
+{
+    "countries": [
+        {
+            "value": 1,
+            "label": "Polska",
+            "popular": false
+        },
+        {
+            "value": 2,
+            "label": "Niemcy",
+            "popular": false
+        },
+        {
+            "value": 3,
+            "label": "Francja",
+            "popular": false
+        },
+        {
+            "value": 4,
+            "label": "Włochy",
+            "popular": false
+        },
+        {
+            "value": 5,
+            "label": "Hiszpania",
+            "popular": false
+        },
+        {
+            "value": 6,
+            "label": "Wielka Brytania",
+            "popular": false
+        },
+        {
+            "value": 7,
+            "label": "Irlandia",
+            "popular": false
+        },
+        {
+            "value": 8,
+            "label": "Szwajcaria",
+            "popular": true
+        },
+        {
+            "value": 9,
+            "label": "Norwegia",
+            "popular": true
+        },
+        {
+            "value": 10,
+            "label": "Dania",
+            "popular": false
+        },
+        {
+            "value": 11,
+            "label": "Szwecja",
+            "popular": true
+        },
+        {
+            "value": 12,
+            "label": "Finlandia",
+            "popular": false
+        },
+        {
+            "value": 13,
+            "label": "Islandia",
+            "popular": false
+        },
+        {
+            "value": 14,
+            "label": "Peru",
+            "popular": false
+        },
+        {
+            "value": 15,
+            "label": "Stany Zjednoczone",
+            "popular": true
+        }
+    ],
+    "metadata": {
+        "totalCount": 14,
+        "timestamp": "2025-11-18T14:56:36Z"
+    }
+}

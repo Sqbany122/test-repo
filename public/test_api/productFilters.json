@@ -1,0 +1,258 @@
+{
+    "location": {
+        "title": "Kraj docelowy",
+        "showInfo": true,
+        "filterType": {
+            "type": "search",
+            "placeholder": "Szukaj kraju..."
+        },
+        "searchOptions": [
+            {
+                "value": 1,
+                "label": "Polska"
+            },
+            {
+                "value": 2,
+                "label": "Niemcy"
+            },
+            {
+                "value": 3,
+                "label": "Francja"
+            },
+            {
+                "value": 4,
+                "label": "Włochy"
+            },
+            {
+                "value": 5,
+                "label": "Hiszpania"
+            },
+            {
+                "value": 6,
+                "label": "Wielka Brytania"
+            },
+            {
+                "value": 7,
+                "label": "Irlandia"
+            },
+            {
+                "value": 8,
+                "label": "Szwajcaria"
+            },
+            {
+                "value": 9,
+                "label": "Norwegia"
+            },
+            {
+                "value": 10,
+                "label": "Dania"
+            },
+            {
+                "value": 11,
+                "label": "Szwecja"
+            },
+            {
+                "value": 12,
+                "label": "Finlandia"
+            },
+            {
+                "value": 13,
+                "label": "Islandia"
+            },
+            {
+                "value": 14,
+                "label": "Peru"
+            },
+            {
+                "value": 15,
+                "label": "Stany Zjednoczone"
+            }
+        ],
+        "options": [
+            {
+                "value": 15,
+                "label": "Stany Zjednoczone"
+            },
+            {
+                "value": 2,
+                "label": "Niemcy"
+            },
+            {
+                "value": 3,
+                "label": "Francja"
+            },
+            {
+                "value": 4,
+                "label": "Włochy"
+            },
+            {
+                "value": 5,
+                "label": "Hiszpania"
+            }
+        ]
+    },
+    "duration": {
+        "title": "Czas ważności",
+        "showInfo": true,
+        "filterType": {
+            "type": "datepicker",
+            "placeholder": "Wybierz czas ważności..."
+        },
+        "options": [
+            {
+                "value": 1,
+                "label": "7 dni"
+            },
+            {
+                "value": 2,
+                "label": "14 dni"
+            },
+            {
+                "value": 3,
+                "label": "21 dni"
+            },
+            {
+                "value": 4,
+                "label": "30 dni"
+            },
+            {
+                "value": 5,
+                "label": "60 dni"
+            },
+            {
+                "value": 6,
+                "label": "90 dni"
+            }
+        ]
+    },
+    "type": {
+        "title": "Typ karty",
+        "showInfo": true,
+        "filterType": {
+            "type": "checkbox",
+            "placeholder": ""
+        },
+        "options": [
+            {
+                "value": 1,
+                "label": "Fizyczna"
+            },
+            {
+                "value": 2,
+                "label": "eSIM"
+            }
+        ]
+    },
+    "function": {
+        "title": "Funkcje",
+        "showInfo": true,
+        "filterType": {
+            "type": "checkbox",
+            "placeholder": ""
+        },
+        "options": [
+            {
+                "value": 1,
+                "label": "Hotspot"
+            },
+            {
+                "value": 2,
+                "label": "Połączenia do PL"
+            },
+            {
+                "value": 3,
+                "label": "Połączenia w USA"
+            },
+            {
+                "value": 4,
+                "label": "Streaming"
+            },
+            {
+                "value": 5,
+                "label": "Social Media"
+            }
+        ]
+    },
+    "operator": {
+        "title": "Operator",
+        "showInfo": true,
+        "filterType": {
+            "type": "checkbox",
+            "placeholder": ""
+        },
+        "options": [
+            {
+                "value": 1,
+                "label": "T-Mobile"
+            },  
+            {
+                "value": 2,
+                "label": "AT&T"
+            },
+            {
+                "value": 3,
+                "label": "Verizon"
+            },
+            {
+                "value": 4,
+                "label": "Sprint"
+            }
+        ]
+    },
+    "coverage": {
+        "title": "Zasięg",
+        "showInfo": true,
+        "filterType": {
+            "type": "checkbox",
+            "placeholder": ""
+        },
+        "options": [
+            {
+                "value": 1,
+                "label": "Miasta"
+            },
+            {
+                "value": 2,
+                "label": "Wsie"
+            },
+            {
+                "value": 3,
+                "label": "Parki"
+            }
+        ]
+    },
+    "dataAmount": {
+        "title": "Ilość danych",
+        "showInfo": true,
+        "filterType": {
+            "type": "checkbox",
+            "placeholder": ""
+        },
+        "options": [
+            {
+                "value": 5,
+                "label": "0-5GB"
+            },
+            {
+                "value": 10,
+                "label": "5-10GB"
+            },
+            {
+                "value": 20,
+                "label": "10-20GB"
+            },
+            {
+                "value": 50,
+                "label": "20-50GB"
+            },
+            {
+                "value": 51,
+                "label": "50+ GB"
+            },
+            {
+                "value": 0,
+                "label": "Nielimitowane"
+            }
+        ]
+    }
+}

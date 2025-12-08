@@ -1,0 +1,374 @@
+{
+  "menu": {
+    "quickTopup": "Quick Top-up",
+    "promotions": "Promotions",
+    "coverageMap": "Coverage Map",
+    "faq": "FAQ",
+    "contact": "Contact"
+  },
+  "navbar": {
+    "search": "Search products...",
+    "myAccount": "My Account",
+    "orders": "Orders",
+    "logout": "Logout",
+    "welcome": "Welcome,"
+  },
+  "footer": {
+    "contact": {
+      "title": "Contact",
+      "phone": "+48 123 456 789",
+      "email": "contact@kartysimusa.pl",
+      "location": "Warsaw, Poland"
+    },
+    "help": {
+      "title": "Help",
+      "faq": "FAQ",
+      "academy": "Kajetan's Academy",
+      "compatibility": "Check Compatibility",
+      "coverageMap": "Coverage Map"
+    },
+    "shopping": {
+      "title": "Shopping",
+      "shop": "Shop",
+      "promotions": "Promotions",
+      "discountPolicy": "Discount Policy",
+      "quickTopup": "Quick Top-up"
+    },
+    "information": {
+      "title": "Information",
+      "reviews": "Customer Reviews",
+      "terms": "Terms and Conditions",
+      "privacy": "Privacy Policy",
+      "returns": "Returns and Complaints"
+    },
+    "copyright": "© 2025 KartySIMusa.pl. All rights reserved."
+  },
+  "announcements": {
+    "support": "Support 7 days a week",
+    "freeShipping": "Free delivery over 100 PLN",
+    "returns": "30-day return without reason"
+  },
+  "auth": {
+    "login": "Login",
+    "loginDescription": "Log in or create an account to continue",
+    "register": "Register",
+    "benefits": {
+      "title": "Account benefits",
+      "fasterPurchases": "Faster purchases",
+      "fasterPurchasesDesc": "Save your details and shop in just a few clicks",
+      "exclusivePromotions": "Exclusive promotions",
+      "exclusivePromotionsDesc": "Access special offers available only to members",
+      "orderHistory": "Order history",
+      "orderHistoryDesc": "Check status and manage your SIM cards"
+    },
+    "loginCard": {
+      "title": "Sign In",
+      "description": "Already have an account? Enter your details to continue",
+      "email": "Email address",
+      "password": "Password",
+      "rememberMe": "Remember me",
+      "loginButton": "Sign In and continue",
+      "noAccount": "Don't have an account yet?",
+      "orLoginWith": "OR LOGIN WITH",
+      "or": "OR",
+      "continueAsGuest": "Continue as guest",
+      "continueAsGuestDescription": "You can continue without creating an account",
+      "google": "Google",
+      "facebook": "Facebook",
+      "forgotPassword": "Forgot password?"
+    },
+    "registerCard": {
+      "title": "Register",
+      "description": "Don't have an account yet? Enter your details to create one",
+      "email": "Email address",
+      "password": "Password",
+      "confirmPassword": "Confirm password",
+      "registerButton": "Create account and continue",
+      "orRegisterWith": "OR REGISTER WITH",
+      "or": "OR",
+      "continueAsGuest": "Continue as guest",
+      "continueAsGuestDescription": "You can continue without creating an account",
+      "google": "Google",
+      "facebook": "Facebook",
+      "fullName": "First and last name",
+      "phoneNumber": "Phone number",
+      "passwordHint": "Minimum 8 characters, including one uppercase letter and digit",
+      "acceptTerms": "I accept",
+      "termsLink": "terms and conditions",
+      "privacyLink": "privacy policy",
+      "acceptPromotions": "I want to receive information about promotions and news"
+    }
+  },
+  "productsCollection": {
+    "title": "Shop",
+    "description": "Find the perfect SIM card for your trip",
+    "filters": {
+      "title": "Filters",
+      "phoneCompatibility": "Phone compatibility",
+      "cardType": "Card type"
+    },
+    "productsList": {
+      "totalCount": "Found: {count}",
+      "operator": "Operator: {operator}",
+      "addToCart": "Add to cart"
+    },
+    "loading": "Loading...",
+    "error": "Error: {message}",
+    "sorting": {
+      "priceAsc": "Price: ascending",
+      "priceDesc": "Price: descending",
+      "dataAmount": "Data: most",
+      "duration": "Duration: longest"
+    }
+  },
+  "cart": {
+    "title": "Cart",
+    "empty": "Your cart is empty",
+    "emptyDescription": "Add SIM cards to your cart to continue shopping",
+    "buttons": {
+      "browseShop": "Browse shop",
+      "useConfigurator": "Use configurator"
+    },
+    "productCard": {
+      "productAdditionalItems": "Product add-ons",
+      "addSameCardTitle": "Buy the same card for another device",
+      "addSameCardDescription": "Traveling with family? Add {product} for another phone",
+      "addSameCardButton": "Add",
+      "remove": "Remove"
+    },
+    "summary": {
+      "title": "Summary",
+      "subtotal": "Subtotal",
+      "moreCardsDiscount": "2+ cards discount",
+      "addOns": "Add-ons",
+      "shipping": "Shipping",
+      "freeShippingInfo": "Add products for {price} PLN to get free shipping",
+      "total": "Total",
+      "discountCode": "Discount or referral code",
+      "placeOrder": "Place order",
+      "continueShopping": "Continue shopping"
+    },
+    "benefits": {
+      "support": "Support 7 days a week",
+      "guarantee": "Operating guarantee",
+      "fullRefund": "100% money-back guarantee"
+    },
+    "promotions": {
+      "title": "Promotions to grab",
+      "accountBonus": "50 PLN discount for account creation",
+      "accountBonusDesc": "Sign up and get a voucher for your next purchase",
+      "createAccount": "Create account",
+      "discountSecond": "10% discount on second card",
+      "discountSecondDesc": "Add another card to your cart"
+    }
+  },
+  "product": {
+    "backToShop": "Back to shop",
+    "price": "{price} PLN",
+    "pricePerDay": "/ 7 days",
+    "pricePerCard": "Price per single card",
+    "whatIsIncluded": "What's included?",
+    "goBackButton": "Back to shop",
+    "addToCart": "Add to cart",
+    "dataTransfer": "Data transfer",
+    "validity": "Validity",
+    "location": "Location",
+    "operator": "Operator",
+    "compatibilityCheck": {
+      "title": "Check phone compatibility",
+      "placeholder": "Enter phone model (e.g. iPhone 14 Pro)",
+      "checkButton": "Check"
+    },
+    "shareProduct": {
+      "shareButton": "Share with a friend and get a discount"
+    },
+    "quantity": "Quantity",
+    "purchaseInfo": {
+      "title": "Buy now, activate when you need it",
+      "description": "No rush - activate the card only when you need it",
+      "guarantee": "Money-back guarantee",
+      "activation": "24/7 Activation",
+      "support": "7/7 Support",
+      "learnMore": "Learn more"
+    }
+  },
+  "checkout": {
+    "title": "Order Summary",
+    "description": "Fill in your details and choose delivery and payment method",
+    "guaranteeRefund": "Money-back guarantee",
+    "activation24": "24/7 Activation",
+    "support": "7/7 Support",
+    "continue": "Continue",
+    "edit": "Edit",
+    "personalData": {
+      "title": "Your information",
+      "stepNumber": "1",
+      "clientType": "Client type",
+      "privateClient": "Private person",
+      "company": "Company",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "address": "Address",
+      "country": "Country",
+      "zipCode": "Postal code",
+      "city": "City",
+      "street": "Street and house/flat number",
+      "phone": "Phone",
+      "phoneNote": "This number will be used to contact you about the order.",
+      "email": "Email",
+      "emailNote": "We will send order confirmation and invoice to this email.",
+      "differentAddress": "Different delivery address",
+      "differentAddressDescription": "Check if you want to send the order to a different address",
+      "nip": "NIP",
+      "companyName": "Company name",
+      "required": "*"
+    },
+    "delivery": {
+      "title": "Delivery method",
+      "stepNumber": "2",
+      "electronic": "Electronic delivery",
+      "electronicDesc": "Instant for eSIM",
+      "electronicTime": "Immediately",
+      "dpd": "DPD Courier",
+      "dpdDesc": "Delivery to specified address",
+      "dpdTime": "1-2 business days",
+      "inpost": "InPost Parcel Locker",
+      "inpostDesc": "Pickup at convenient location",
+      "deliveryAddressTitle": "Delivery address",
+      "deliveryDescription": "Delivery to specified address",
+      "enterAddressOrZipCodeTitle": "Enter address or postal code",
+      "inpostTime": "1-2 business days",
+      "free": "Free",
+      "address": "Delivery address",
+      "selectLocker": "Select parcel locker",
+      "street": "Street",
+      "streetNumber": "House number",
+      "houseNumber": "Apartment number",
+      "zipCode": "Postal code",
+      "city": "City",
+      "searchAddress": "e.g. Warsaw, Marszałkowska St. 1",
+      "searchAddressHint": "Enter address to see nearby lockers",
+      "nearbyLockers": "TODO: INPOST MAP",
+      "lockersList": "TODO: INPOST LIST OF LOCATIONS",
+      "toAddress": "Delivery to specified address",
+      "toLocker": "Pickup at locker",
+      "required": "*"
+    },
+    "payment": {
+      "title": "Payment method",
+      "stepNumber": "3",
+      "card": "Credit card",
+      "cardDesc": "Visa, Mastercard, Apple Pay",
+      "blik": "BLIK",
+      "blikDesc": "Fast mobile payment",
+      "transfer": "Bank transfer",
+      "transferDesc": "Traditional transfer",
+      "paypal": "PayPal",
+      "paypalDesc": "Secure online payment"
+    },
+    "summary": {
+      "title": "Order summary",
+      "products": "Products",
+      "delivery": "Delivery method",
+      "payment": "Payment method",
+      "total": "Total",
+      "addOns": "Add-ons",
+      "numberOfAddOns": " {count} add-on",
+      "selectedAddOns": "Selected add-ons",
+      "shipping": "Shipping",
+      "freeShippingInfo": "Add products for {price} PLN to get free shipping",
+      "discountCode": "Discount or referral code",
+      "placeOrder": "Place order",
+      "continueShopping": "Continue shopping",
+      "securePayment": "Secure payment SSL",
+      "moneyBackGuarantee": "Money-back guarantee",
+      "support": "Support 7 days a week",
+      "acceptTerms": "I accept the terms and conditions",
+      "acceptPromotions": "I want to receive information about promotions and news"
+    }
+  },
+  "configurator": {
+    "title": "Configurator",
+    "description": "Find the perfect SIM card in 4 simple steps",
+    "close": "Close",
+    "back": "Back",
+    "next": "Next",
+    "finish": "Finish",
+    "step1": {
+      "title": "What SIM cards work with my phone?",
+      "description": "Enter your phone model",
+      "phoneModel": "Enter phone model",
+      "phoneModelPlaceholder": "e.g. iPhone 14 Pro, Samsung Galaxy S23",
+      "check": "Check",
+      "or": "or",
+      "scan": "Scan with phone",
+      "qrCodeText": "Scan with QR code",
+      "scanDescription": "Scan the QR code with your phone, read the device model and enter it here",
+      "scanStep1": "1. Scan the QR code with your phone",
+      "scanStep2": "2. The system will automatically detect your phone",
+      "checkCompatibility": "We will automatically check the compatibility of your phone with available SIM cards",
+      "checkCompatibilityDescription": "We will automatically check the compatibility of your phone with available SIM cards",
+      "detectPhone": "Detect my phone",
+      "detectPhoneButton": "Detect my phone automatically",
+      "detectPhoneDescription": "Scan the QR code with your phone, read the device model and enter it here"
+    },
+    "step2": {
+      "title": "Where are you traveling?",
+      "description": "country",
+      "selectedCountries": "Selected countries",
+      "mostPopularDirections": "Most popular destinations",
+      "or": "or",
+      "allCountries": "All countries",
+      "noCountriesFound": "No countries found",
+      "whereYouPlanToUseTheCardInUSA": "Where do you plan to use the card in the USA?",
+      "selectAreaTypeToGetTheBestRecommendationsForUSA": "Select the area type to get the best SIM card recommendations for the USA.",
+      "youCanSelectMultipleCountriesShowCardsWorkingInAllSelectedLocations": "You can select multiple countries - we will show cards working in all selected locations"
+    },
+    "step3": {
+      "title": "Travel dates",
+      "description": "Select travel dates",
+      "withoutDate": "Without date",
+      "dateRange": "Date range",
+      "startDate": "Start date",
+      "withoutDateLabel": "I don't know the departure date yet",
+      "withoutDateDescription": "We will recommend a card with a default validity period of 30 days",
+      "withoutDateProblem": "No problem!",
+      "withoutDateProblemDescription": "We will recommend you universal cards with a 30-day validity period that you can activate at any time before your trip.",
+      "endDate": "End date",
+      "selectDateRange": "Select date range",
+      "selectDateRangePlaceholder": "Select departure and return dates",
+      "selectDateRangeDescription": "Select a date range to get the best SIM card recommendations",
+      "duration": "Trip duration: {days} days",
+      "durationDescription": "We recommend a card valid for {days} days",
+      "clearDates": "Clear dates",
+      "importantInformation": "Important information",
+      "cardActivationDescription": "You can activate the card at any time after purchase",
+      "cardValidityDescription": "The validity period is counted from the activation date, not the purchase date",
+      "optionalStepDescription": "This step is optional - you can skip it"
+    },
+    "step4": {
+      "title": "Important features",
+      "description": "Select important features",
+      "importantFunctions": "Important features",
+      "withoutImportantFunctions": "Without important features",
+      "selectImportantFunctions": "Select important features",
+      "selectImportantFunctionsDescription": "Select important features to get the best SIM card recommendations"
+    },
+    "summaryStep": {
+      "title": "Your recommendations",
+      "description": "We have prepared a comparison of the 3 best packages for you",
+      "yourChoices": "Your choices:",
+      "phone": "Phone:",
+      "countries": "Countries:",
+      "travelTime": "Travel time:",
+      "functions": "Features:",
+      "viewAllProducts": "View all products",
+      "startOver": "Start over"
+    },
+    "summary": "Summary"
+  },
+  "home": {
+    "configurator": "Configurator",
+    "products": "Products"
+  }
+}

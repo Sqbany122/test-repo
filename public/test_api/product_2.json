@@ -1,0 +1,29 @@
+{
+    "product": {
+        "id": 2,
+        "name": "USA Premium 10GB",
+        "type": "eSIM",
+        "location": "USA",
+        "duration": "14 dni",
+        "dataAmount": "103 GB",
+        "coverage": "Cały kraj",
+        "operator": "T-Mobile",
+        "price": 129,
+        "tags": ["Popular", "Fast 5G"],
+        "additionalItems": [
+          {
+            "id": 1,
+            "name": "Ubezpieczenie podróżne",
+            "description": "Ochrona na wypadek problemów z połączeniem",
+            "price": 29
+          },
+          {
+            "id": 2,
+            "name": "+5GB dodatkowych danych",
+            "description": "Dodatkowy pakiet danych",
+            "price": 49
+          }
+        ]
+    },
+    "status": "success"
+}

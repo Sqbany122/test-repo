@@ -1,0 +1,33 @@
+{
+    "importantFunctions": [
+        {
+            "value": 1,
+            "label": "Hotspot",
+            "description": "Udostępnianie internetu"
+        },
+        {
+            "value": 2,
+            "label": "Połączenia do Polski",
+            "description": "Rozmowy międzynarodowe"
+        },
+        {
+            "value": 3,
+            "label": "Połączenia lokalne",
+            "description": "Rozmowy w USA"
+        },
+        {
+            "value": 4,
+            "label": "Streaming video",
+            "description": "YouTube, Netflix"
+        },
+        {
+            "value": 5,
+            "label": "Social media",
+            "description": "Facebook, Instagram"
+        }
+    ],
+    "metadata": {
+        "totalCount": 5,
+        "timestamp": "2025-11-24T12:00:00Z"
+    }
+}
