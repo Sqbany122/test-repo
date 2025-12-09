@@ -1,139 +1,111 @@
 <template>
-  <footer class="bg-muted mt-20 border-t">
-    <div class="max-w-screen-xl mx-auto px-4 py-12">
-      <!-- Logo -->
-      <div class="mb-8">
-        <img src="@/assets/images/logo.png" alt="KartySIMusa.pl" class="h-12 w-auto grayscale brightness-0">
+  <footer class="mt-24">
+    <div class="max-w-screen-xl mx-auto px-4 py-16">
+      <!-- TOP ROW -->
+      <div
+        class="flex flex-col gap-6
+               md:flex-row md:items-center md:justify-between"
+      >
+        <!-- LOGO -->
+        <img
+          :src="logo"
+          alt="KartySimusa"
+          class="h-7 w-auto"
+        />
+
+        <!-- CONTACT -->
+        <div
+          class="flex flex-wrap items-center gap-6 text-sm"
+        >
+          <div class="flex items-center gap-2">
+            <span>📞</span>
+            <span>+48 123 456 789</span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <span>✉️</span>
+            <span>kontakt@kartysimusa.pl</span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <span>🟢</span>
+            <span>WhatsApp</span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <span>💬</span>
+            <span>Messenger</span>
+          </div>
+        </div>
       </div>
 
-      <!-- Footer Columns -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-        <!-- Contact Column -->
-        <div>
-          <h3 class="mb-4 text-black">{{ $t('footer.contact.title') }}</h3>
+      <!-- MIDDLE -->
+      <div
+        class="mt-16 grid gap-10
+               md:grid-cols-4"
+      >
+        <!-- POMOC -->
+        <div class="space-y-3 text-sm">
+          <h3 class="font-medium">Pomoc</h3>
+          <ul class="space-y-2">
+            <li>FAQ</li>
+            <li>Akademia Pana Kajetana</li>
+            <li>Sprawdź kompatybilność</li>
+            <li>Mapa zasięgu</li>
+          </ul>
+        </div>
+
+        <!-- ZAKUPY -->
+        <div class="space-y-3 text-sm">
+          <h3 class="font-medium">Zakupy</h3>
+          <ul class="space-y-2">
+            <li>Sklep</li>
+            <li>Promocje</li>
+            <li>Polityka rabatowa</li>
+            <li>Szybkie doładowanie</li>
+          </ul>
+        </div>
+
+        <!-- INFORMACJE -->
+        <div class="space-y-3 text-sm">
+          <h3 class="font-medium">Informacje</h3>
+          <ul class="space-y-2">
+            <li>Opinie klientów</li>
+            <li>Regulamin</li>
+            <li>Polityka prywatności</li>
+            <li>Zwroty i reklamacje</li>
+          </ul>
+        </div>
+
+        <!-- PAYMENTS -->
+        <div class="space-y-6 text-sm">
           <div class="space-y-3">
-            <a href="#"
-              class="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors">
-              <Phone class="size-4" />
-              {{ $t('footer.contact.phone') }}
-            </a>
-            <a href="#"
-              class="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors">
-              <Mail class="size-4" />
-              kontakt@kartysimusa.pl
-            </a>
-            <div class="flex items-center gap-2 text-sm text-muted-foreground">
-              <MapPin class="size-4" />
-              {{ $t('footer.contact.location') }}
+            <h3 class="font-medium">Bezpieczne płatności od:</h3>
+            <div class="flex items-center gap-3">
+              <div class="h-8 w-14 rounded bg-muted" />
+              <div class="h-8 w-14 rounded bg-muted" />
+              <div class="h-8 w-14 rounded bg-muted" />
             </div>
           </div>
-        </div>
 
-        <!-- Help Column -->
-        <div>
-          <h3 class="mb-4 text-black">{{ $t('footer.help.title') }}</h3>
-          <ul class="space-y-2">
-            <li>
-              <a href="#" class="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                {{ $t('footer.help.faq') }}
-              </a>
-            </li>
-            <li>
-              <a href="#" class="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                {{ $t('footer.help.academy') }}
-              </a>
-            </li>
-            <li>
-              <a href="#" class="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                {{ $t('footer.help.compatibility') }}
-              </a>
-            </li>
-            <li>
-              <a href="#" class="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                {{ $t('footer.help.coverageMap') }}
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Shopping Column -->
-        <div>
-          <h3 class="mb-4 text-black">{{ $t('footer.shopping.title') }}</h3>
-          <ul class="space-y-2">
-            <li>
-              <a href="#" class="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                {{ $t('footer.shopping.shop') }}
-              </a>
-            </li>
-            <li>
-              <a href="#" class="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                {{ $t('footer.shopping.promotions') }}
-              </a>
-            </li>
-            <li>
-              <a href="#" class="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                {{ $t('footer.shopping.discountPolicy') }}
-              </a>
-            </li>
-            <li>
-              <a href="#" class="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                {{ $t('footer.shopping.quickTopup') }}
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Information Column -->
-        <div>
-          <h3 class="mb-4 text-black">{{ $t('footer.information.title') }}</h3>
-          <ul class="space-y-2">
-            <li>
-              <a href="#" class="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                {{ $t('footer.information.reviews') }}
-              </a>
-            </li>
-            <li>
-              <a href="#" class="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                {{ $t('footer.information.terms') }}
-              </a>
-            </li>
-            <li>
-              <a href="#" class="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                {{ $t('footer.information.privacy') }}
-              </a>
-            </li>
-            <li>
-              <a href="#" class="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                {{ $t('footer.information.returns') }}
-              </a>
-            </li>
-          </ul>
-
-          <!-- Social Media Icons -->
-          <div class="flex gap-3 mt-6">
-            <a href="#" class="text-muted-foreground hover:text-foreground transition-colors" aria-label="Facebook">
-              <Facebook class="size-5" />
-            </a>
-            <a href="#" class="text-muted-foreground hover:text-foreground transition-colors" aria-label="Instagram">
-              <Instagram class="size-5" />
-            </a>
-            <a href="#" class="text-muted-foreground hover:text-foreground transition-colors" aria-label="Twitter">
-              <Twitter class="size-5" />
-            </a>
+          <div class="space-y-3">
+            <h3 class="font-medium">Karty dostarcza:</h3>
+            <div class="h-8 w-14 rounded bg-muted" />
           </div>
         </div>
       </div>
 
-      <!-- Copyright -->
-      <div class="border-t mt-8 pt-8 text-center text-sm text-muted-foreground">
-        <p>{{ $t('footer.copyright') }}</p>
+      <!-- BOTTOM -->
+      <div
+        class="mt-16 pt-6 border-t text-xs
+               flex items-center justify-between"
+      >
+        <span>© 2025 KartySIMusa.pl. Wszelkie prawa zastrzeżone.</span>
       </div>
     </div>
   </footer>
 </template>
 
 <script setup>
-import { Facebook, Instagram, Twitter, MapPin, Mail, Phone } from 'lucide-vue-next'
+import logo from '@/assets/images/logo.png'
 </script>
-
-<style scoped></style>

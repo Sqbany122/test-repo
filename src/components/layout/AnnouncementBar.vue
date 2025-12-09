@@ -1,36 +1,49 @@
 <template>
-  <div class="bg-black text-primary-foreground py-2 px-4">
-    <div class="max-w-screen-xl mx-auto flex items-center justify-between gap-4">
-      <!-- Previous Button -->
-      <button @click="previous" class="p-1 hover:bg-white/10 rounded transition-colors"
-        aria-label="Previous announcement">
-        <ChevronLeft class="size-4" />
+  <div
+    class="relative z-50 bg-black text-white"
+  >
+    <div
+      class="max-w-screen-xl mx-auto px-4
+             h-10 flex items-center justify-between gap-4"
+    >
+      <!-- PREV -->
+      <button
+        @click="previous"
+        class="h-8 w-8 flex items-center justify-center
+               rounded-full hover:bg-white/10 transition"
+        aria-label="Previous announcement"
+      >
+        <ChevronLeft class="h-4 w-4" />
       </button>
 
-      <!-- Announcement Text -->
+      <!-- TEXT -->
       <transition name="slide-fade" mode="out-in">
-        <p :key="currentIndex" class="text-center flex-1 text-sm">
+        <p
+          :key="currentIndex"
+          class="flex-1 text-center text-sm font-medium"
+        >
           {{ announcements[currentIndex] }}
         </p>
       </transition>
 
-      <!-- Next Button -->
-      <button @click="next" class="p-1 hover:bg-white/10 rounded transition-colors" aria-label="Next announcement">
-        <ChevronRight class="size-4" />
+      <!-- NEXT -->
+      <button
+        @click="next"
+        class="h-8 w-8 flex items-center justify-center
+               rounded-full hover:bg-white/10 transition"
+        aria-label="Next announcement"
+      >
+        <ChevronRight class="h-4 w-4" />
       </button>
     </div>
   </div>
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted, computed } from 'vue'
-import { useI18n } from 'vue-i18n'
+import { ref, computed } from 'vue'
 import { ChevronLeft, ChevronRight } from 'lucide-vue-next'
 
-const i18n = useI18n()
-
 const currentIndex = ref(0)
-const autoPlayInterval = ref(null)
 
 const announcements = computed(() => [
   'Wsparcie 7 dni w tygodniu',
@@ -39,50 +52,30 @@ const announcements = computed(() => [
 ])
 
 const next = () => {
-  currentIndex.value = (currentIndex.value + 1) % announcements.length
+  currentIndex.value =
+    (currentIndex.value + 1) % announcements.value.length
 }
 
 const previous = () => {
-  currentIndex.value = (currentIndex.value - 1 + announcements.length) % announcements.length
+  currentIndex.value =
+    (currentIndex.value - 1 + announcements.value.length)
+    % announcements.value.length
 }
-
-// Auto-play functionality
-const startAutoPlay = () => {
-  autoPlayInterval.value = setInterval(() => {
-    next()
-  }, 5000) // Change every 5 seconds
-}
-
-const stopAutoPlay = () => {
-  if (autoPlayInterval.value) {
-    clearInterval(autoPlayInterval.value)
-    autoPlayInterval.value = null
-  }
-}
-
-onMounted(() => {
-  // startAutoPlay()
-})
-
-onUnmounted(() => {
-  stopAutoPlay()
-})
 </script>
 
 <style scoped>
-/* Slide fade transition */
 .slide-fade-enter-active,
 .slide-fade-leave-active {
-  transition: all 0.3s ease;
+  transition: opacity 0.25s ease, transform 0.25s ease;
 }
 
 .slide-fade-enter-from {
-  transform: translateX(20px);
   opacity: 0;
+  transform: translateX(12px);
 }
 
 .slide-fade-leave-to {
-  transform: translateX(-20px);
   opacity: 0;
+  transform: translateX(-12px);
 }
 </style>
