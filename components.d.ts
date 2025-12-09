@@ -11,10 +11,12 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
+    AboutSection: typeof import('./src/components/sections/AboutSection.vue')['default']
     AddSameCardModal: typeof import('./src/components/cart/AddSameCardModal.vue')['default']
     AddToCartButton: typeof import('./src/components/product/AddToCartButton.vue')['default']
     AdSection: typeof import('./src/components/sections/AdSection.vue')['default']
     AnnouncementBar: typeof import('./src/components/layout/AnnouncementBar.vue')['default']
+    AnnouncementSection: typeof import('./src/components/sections/AnnouncementSection.vue')['default']
     AppliedFilters: typeof import('./src/components/products/filters/AppliedFilters.vue')['default']
     CartProductAdditionalItem: typeof import('./src/components/cart/CartProductAdditionalItem.vue')['default']
     CartProductCard: typeof import('./src/components/cart/CartProductCard.vue')['default']
@@ -34,6 +36,7 @@ declare module 'vue' {
     ConfiguratorStep3: typeof import('./src/components/configurator/ConfiguratorStep3.vue')['default']
     ConfiguratorStep4: typeof import('./src/components/configurator/ConfiguratorStep4.vue')['default']
     ConfiguratorSummary: typeof import('./src/components/configurator/ConfiguratorSummary.vue')['default']
+    DownloadAppSection: typeof import('./src/components/sections/DownloadAppSection.vue')['default']
     DrawerCartItem: typeof import('./src/components/cart/DrawerCartItem.vue')['default']
     DrawerRecentlyAddedItem: typeof import('./src/components/cart/DrawerRecentlyAddedItem.vue')['default']
     FeaturesSection: typeof import('./src/components/sections/FeaturesSection.vue')['default']
@@ -64,6 +67,7 @@ declare module 'vue' {
     RouterView: typeof import('vue-router')['RouterView']
     ScrollArea: typeof import('./src/components/layout/ScrollArea.vue')['default']
     ShareProduct: typeof import('./src/components/product/ShareProduct.vue')['default']
+    SocialsSection: typeof import('./src/components/sections/SocialsSection.vue')['default']
     TravelSupportSection: typeof import('./src/components/sections/TravelSupportSection.vue')['default']
     UAccordion: typeof import('./node_modules/@nuxt/ui/dist/runtime/components/Accordion.vue')['default']
     UAlert: typeof import('./node_modules/@nuxt/ui/dist/runtime/components/Alert.vue')['default']
