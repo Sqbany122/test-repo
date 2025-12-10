@@ -104,7 +104,7 @@
     "description": "Find the perfect SIM card for your trip",
     "filters": {
       "title": "Filters",
-      "phoneCompatibility": "Phone compatibility",
+      "phoneCompatibility": "Check compatibility",
       "cardType": "Card type"
     },
     "productsList": {
@@ -119,6 +119,12 @@
       "priceDesc": "Price: descending",
       "dataAmount": "Data: most",
       "duration": "Duration: longest"
+    },
+    "empty": {
+      "similarProducts": {
+        "title": "Cards similar to your preferences",
+        "description": "The following products do not meet all of your criteria, but may be a good alternative. Check the differences in the description of each product."
+      }
     }
   },
   "cart": {
@@ -140,6 +146,7 @@
       "title": "Summary",
       "subtotal": "Subtotal",
       "moreCardsDiscount": "2+ cards discount",
+      "discount": "Discount ({code})",
       "addOns": "Add-ons",
       "shipping": "Shipping",
       "freeShippingInfo": "Add products for {price} PLN to get free shipping",

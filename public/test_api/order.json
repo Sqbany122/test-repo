@@ -1,0 +1,78 @@
+{
+    "order": {
+        "id": 1,
+        "orderNumber": "ORD-74628868",
+        "paymentMethod": "card",
+        "productsPrice": 178,
+        "deliveryPrice": 45,
+        "finalPrice": 223,
+        "userData": {
+            "firstName": "John",
+            "lastName": "Doe",
+            "email": "john.doe@example.com",
+            "phone": "1234567890"
+        },
+        "deliveryData": {
+            "street": "123 Main St",
+            "city": "Anytown",
+            "state": "CA",
+            "zip": "12345",
+            "country": "USA"
+        },
+        "products": [
+            {
+                "id": 1,
+                "name": "USA Budget 3GB",
+                "type": "Fizyczna",
+                "location": "USA",
+                "duration": "7 dni",
+                "dataAmount": "100 GB",
+                "coverage": "Miasta",
+                "operator": "Sprint",
+                "price": 59,
+                "tags": ["Budget Friendly"],
+                "additionalItems": [
+                  {
+                    "id": 1,
+                    "name": "Ubezpieczenie podróżne",
+                    "description": "Ochrona na wypadek problemów z połączeniem",
+                    "price": 29
+                  },
+                  {
+                    "id": 2,
+                    "name": "+5GB dodatkowych danych",
+                    "description": "Dodatkowy pakiet danych",
+                    "price": 49
+                  }
+                ]
+            },
+            {
+                "id": 2,
+                "name": "USA Premium 10GB",
+                "type": "eSIM",
+                "location": "USA",
+                "duration": "14 dni",
+                "dataAmount": "103 GB",
+                "coverage": "Cały kraj",
+                "operator": "T-Mobile",
+                "price": 129,
+                "tags": ["Popular", "Fast 5G"],
+                "additionalItems": [
+                  {
+                    "id": 1,
+                    "name": "Ubezpieczenie podróżne",
+                    "description": "Ochrona na wypadek problemów z połączeniem",
+                    "price": 29
+                  },
+                  {
+                    "id": 2,
+                    "name": "+5GB dodatkowych danych",
+                    "description": "Dodatkowy pakiet danych",
+                    "price": 49
+                  }
+                ]
+            }
+        ]
+    },
+    "status": "success"
+}

@@ -29,7 +29,7 @@
                     </UFormField>
                 </div>
                 <UCheckbox v-model="remember" :label="$t('auth.loginCard.rememberMe')" />
-                <UButton class="w-full cursor-pointer rounded-md" color="primary" @click="login">{{
+                <UButton class="w-full cursor-pointer rounded-md" color="primary" @click="handleLogin">{{
                     $t('auth.loginCard.loginButton') }}
                 </UButton>
             </div>
@@ -67,10 +67,22 @@
 
 <script setup>
 import { Mail, Lock, ShoppingBag } from 'lucide-vue-next'
+import { useUserStore } from '@/stores/user'
+import { useRouter } from 'vue-router'
+
+const router = useRouter()
 
 const emit = defineEmits(['continueAsGuest'])
 
 const continueAsGuest = () => {
     emit('continueAsGuest')
+}
+
+const userStore = useUserStore()
+
+const handleLogin = () => {
+    userStore.login({})
+
+    router.push('/checkout')
 }
 </script>

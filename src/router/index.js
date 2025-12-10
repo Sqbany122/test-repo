@@ -15,7 +15,7 @@ const routes = [
   {
     path: '/configurator',
     name: 'configurator',
-    component: () => import('@/views/configurator/Configurator.vue')
+    component: () => import('@/views/Configurator.vue')
   },
   {
     path: '/promotions',
@@ -25,7 +25,7 @@ const routes = [
   {
     path: '/coverage-map',
     name: 'coverage-map',
-    component: () => import('@/views/Home.vue')
+    component: () => import('@/views/CoverageMap.vue')
   },
   {
     path: '/faq',
@@ -40,28 +40,38 @@ const routes = [
   {
     path: '/products',
     name: 'products',
-    component: () => import('@/views/products/ProductsCollection.vue')
+    component: () => import('@/views/ProductsCollection.vue')
   },
   {
     path: '/products/:id',
     name: 'product',
-    component: () => import('@/views/products/Product.vue')
+    component: () => import('@/views/Product.vue')
   },
   {
     path: '/cart',
     name: 'cart',
-    component: () => import('@/views/cart/Cart.vue')
+    component: () => import('@/views/Cart.vue')
   },
   {
     path: '/login',
     name: 'login',
-    component: () => import('@/views/auth/Login.vue')
+    component: () => import('@/views/Login.vue')
   },
   {
     path: '/checkout',
     name: 'checkout',
-    component: () => import('@/views/checkout/Checkout.vue')
+    component: () => import('@/views/Checkout.vue')
   },
+  {
+    path: '/payment',
+    name: 'payment',
+    component: () => import('@/views/Payment.vue')
+  },
+  {
+    path: '/order-confirmation',
+    name: 'order-confirmation',
+    component: () => import('@/views/Confirmation.vue')
+  }
 ]
 
 const router = createRouter({

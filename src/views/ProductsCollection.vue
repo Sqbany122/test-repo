@@ -16,6 +16,7 @@
                             </div>
                         </div>
                         <div class="space-y-6">
+                            <PhoneCompatibilityFilter />
                             <template v-for="filter in filters" :key="filter.key">
                                 <CheckboxFilter :title="filter.title"
                                     @update:selectedFilters="updateSelectedFilters(filter.key, $event)"
@@ -39,12 +40,56 @@
                             :items="sortingOptions" value-key="id" :searchInput="false" />
                     </div>
                     <AppliedFilters />
-                    <div class="space-y-6">
+                    <div v-if="products.length === 0">
+                        <div class="text-center py-12">
+                            <div class="inline-flex items-center justify-center size-16 rounded-full bg-muted mb-4">
+                                <ShoppingCart class="size-8 text-muted-foreground" />
+                            </div>
+                            <h3 class="mb-2">Brak wyników</h3>
+                            <p class="text-muted-foreground mb-6">Nie znaleźliśmy produktów dokładnie spełniających
+                                Twoje kryteria</p>
+                            <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                                <UButton class="px-4" @click="clearFilters">
+                                    <span>Wyczyść filtry</span>
+                                </UButton>
+                                <UButton class="gap-3 px-4" variant="outline" @click="navigateToProductsCreator">
+                                    <Sparkles class="size-4 mr-2" />
+                                    <span>Skorzystaj z kreatora</span>
+                                </UButton>
+                            </div>
+                        </div>
+                        <UAlert variant="outline" class="w-full ring ring-default mb-6">
+                            <template #leading>
+                                <TriangleAlert class="size-4 mr-2" />
+                            </template>
+                            <template #title>
+                                <span class="text-lg text-muted-foreground">{{
+                                    $t('productsCollection.empty.similarProducts.title') }}</span>
+                            </template>
+                            <template #description>
+                                <span class="text-muted-foreground">{{
+                                    $t('productsCollection.empty.similarProducts.description') }}</span>
+                            </template>
+                        </UAlert>
+                        <UPageGrid v-if="!similarProductsLoading && !similarProductsError">
+                            <div class="flex flex-col gap-3" v-for="product in similarProductsData" :key="product.id">
+                                <ProductCard :product="product" @addToCart="handleAddToCart" />
+                                <div class="p-3 rounded-lg bg-yellow-50 border border-yellow-200">
+                                    <p class="text-xs font-medium text-yellow-900 mb-2">Różnice od wybranych filtrów:
+                                    </p>
+                                    <ul class="list-disc list-inside text-xs text-yellow-900">
+                                        <li>Dane: {{ product.dataAmount }} GB</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </UPageGrid>
+                    </div>
+                    <div v-else class="space-y-6">
                         <!-- Products Grid -->
                         <UPageGrid v-if="!isLoading && !error">
-                            <template v-for="product in products" :key="product.id">
+                            <div class="flex flex-col gap-4" v-for="product in products" :key="product.id">
                                 <ProductCard :product="product" @addToCart="handleAddToCart" />
-                            </template>
+                            </div>
                         </UPageGrid>
                         <div v-else-if="isLoading">
                             <h1>Loading...</h1>
@@ -62,15 +107,19 @@
 
 <script setup>
 import { computed, ref, watch } from 'vue'
+import { ShoppingCart, Sparkles, TriangleAlert } from 'lucide-vue-next'
 import ProductCard from '@/components/products/ProductCard.vue'
-import { getProductsCollection } from '@/services/product/getProductsCollection'
+import PhoneCompatibilityFilter from '@/components/products/filters/PhoneCompatibilityFilter.vue'
 import CheckboxFilter from '@/components/products/filters/CheckboxFilter.vue'
-import { getProductsFilters } from '@/services/product/getProductsFilters'
 import ProductsCartDrawer from '@/components/products/ProductsCartDrawer.vue'
+import { getProductsCollection } from '@/services/product/getProductsCollection'
+import { getProductsFilters } from '@/services/product/getProductsFilters'
 import { useProductsFiltersStore } from '@/stores/productsFilters'
 import { storeToRefs } from 'pinia'
 import { useI18n } from 'vue-i18n'
+import { useRouter } from 'vue-router'
 
+const router = useRouter()
 const i18n = useI18n()
 
 const productsFiltersStore = useProductsFiltersStore()
@@ -101,6 +150,9 @@ const sortingOptions = [
 const { data, isLoading, error, refetch } = getProductsCollection(selectedFilters, sorting)
 const products = computed(() => data.value || [])
 
+const { data: similarProductsData, isLoading: similarProductsLoading, error: similarProductsError } = getProductsCollection()
+const similarProducts = computed(() => similarProductsData.value || [])
+
 const { data: filtersData, isLoading: filtersLoading, error: filtersError } = getProductsFilters()
 const filters = computed(() => filtersData.value || [])
 
@@ -127,4 +179,7 @@ const clearFilters = () => {
     productsFiltersStore.resetFilters()
 }
 
+const navigateToProductsCreator = () => {
+    router.push('/configurator')
+}
 </script>

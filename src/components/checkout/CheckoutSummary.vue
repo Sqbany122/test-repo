@@ -21,10 +21,11 @@
                             <div class="flex items-center gap-2 mt-1">
                                 <UBadge size="md" variant="subtle">{{ item.type }}</UBadge>
                             </div>
-                            <p v-if="getSelectedAdditionalItems(item).length > 0" class="text-xs text-primary mt-1">{{ $t('checkout.summary.numberOfAddOns', {
-                                count:
-                                    getSelectedAdditionalItems(item).length
-                            }) }}</p>
+                            <p v-if="getSelectedAdditionalItems(item).length > 0" class="text-xs text-primary mt-1">{{
+                                $t('checkout.summary.numberOfAddOns', {
+                                    count:
+                                        getSelectedAdditionalItems(item).length
+                                }) }}</p>
                         </div>
 
                         <!-- Price -->
@@ -88,7 +89,8 @@
             </div>
 
             <div v-if="paymentMethod && everyStepCompleted" class="flex flex-col gap-4 border-t pt-4">
-                <UCheckbox class="font-bold" required :label="$t('checkout.summary.acceptTerms')" v-model="acceptTerms" />
+                <UCheckbox class="font-bold" required :label="$t('checkout.summary.acceptTerms')"
+                    v-model="acceptTerms" />
                 <UCheckbox :label="$t('checkout.summary.acceptPromotions')" v-model="acceptPromotions" />
                 <UButton class="w-full" @click="placeOrder">
                     <span class="text-sm font-semibold">{{ $t('checkout.summary.placeOrder') }}</span>
@@ -121,7 +123,9 @@ import { Plus, CircleCheck, Minus } from 'lucide-vue-next'
 import { useCheckoutStore } from '@/stores/checkout'
 import { storeToRefs } from 'pinia'
 import { useAppToast } from '@/composables/useAppToast'
+import { useRouter } from 'vue-router'
 
+const router = useRouter()
 const checkoutStore = useCheckoutStore()
 const { data } = storeToRefs(checkoutStore)
 const paymentMethod = computed(() => data.value.paymentMethod)
@@ -157,11 +161,12 @@ function showAdditionalItems(cartItemId) {
 const placeOrder = () => {
     if (!acceptTerms.value) {
         showInfoToast(
-            'Zaakceptuj regulamin', 
+            'Zaakceptuj regulamin',
             'Musisz zaakceptować regulamin i politykę prywatności'
         )
+        return
     }
 
-    console.log('siema')
+    router.push('/payment')
 }
 </script>

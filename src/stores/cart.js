@@ -15,7 +15,8 @@ export const useCartStore = defineStore('cart', {
   state: () => ({
     items: [],
     recentlyAddedItem: null,
-    shippingCost: 0
+    shippingCost: 0,
+    promoCode: null
   }),
 
   getters: {
@@ -69,6 +70,7 @@ export const useCartStore = defineStore('cart', {
       const item = state.items.find((item) => item.cartItemId === cartItemId)
       return item?.availableAdditionalItems || []
     },
+    getPromoCode: (state) => state.promoCode,
   },
 
   actions: {
@@ -121,12 +123,24 @@ export const useCartStore = defineStore('cart', {
 
     clearCart() {
       this.items = []
+      this.shippingCost = 0
+      this.recentlyAddedItem = null
+      this.promoCode = null
       this.saveToLocalStorage()
     },
 
     setCartShippingCost(cost) {
-      console.log(cost)
       this.shippingCost = cost
+      this.saveToLocalStorage()
+    },
+
+    setPromoCode(code) {
+      this.promoCode = code
+      this.saveToLocalStorage()
+    },
+
+    removePromoCode() {
+      this.promoCode = null
       this.saveToLocalStorage()
     }
   },

@@ -1,7 +1,7 @@
 <template>
     <UButton variant="ghost" size="md" @click.stop="goBack">
         <ArrowLeft class="size-4 mr-2" />
-        {{ $t('product.goBackButton') }}
+        {{ text }}
     </UButton>
 </template>
 

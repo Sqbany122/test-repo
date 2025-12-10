@@ -17,6 +17,12 @@
                     </span>
                     <span class="text-green-600">-{{ moreCardsDiscount.toFixed(2) }} zł</span>
                 </div>
+                <div v-if="promoCode" class="flex items-center justify-between">
+                    <span class="text-green-600">
+                        {{ $t('cart.summary.discount', { code: promoCode }) }}
+                    </span>
+                    <span class="text-green-600">-123 zł</span>
+                </div>
                 <div v-if="cartAdditionalItemsTotal > 0" class="flex items-center justify-between">
                     <span class="text-muted-foreground">
                         {{ $t('cart.summary.addOns') }}
@@ -38,11 +44,20 @@
                     <span class="font-medium">{{ $t('cart.summary.total') }}</span>
                     <span class="text-2xl">{{ cartFinalTotal.toFixed(2) }} zł</span>
                 </div>
-                <label for="discount-code" class="text-sm">{{ $t('cart.summary.discountCode') }}</label>
-                <div class="flex items-center gap-2">
-                    <UInput size="lg" class="w-full" placeholder="Wpisz kod" v-model="discountCode" />
-                    <UButton size="md" class="px-3" :disabled="discountCode.length === 0">
+                <div v-if="!promoCode" class="flex items-end gap-2">
+                    <UFormField :label="$t('cart.summary.discountCode')" class="w-full">
+                        <UInput size="lg" class="w-full" placeholder="Wpisz kod" v-model="inputPromoCode" />
+                    </UFormField>
+                    <UButton size="md" class="px-3 rounded-md" :disabled="!inputPromoCode" @click="applyDiscountCode">
                         <Tag class="size-4" />
+                    </UButton>
+                </div>
+                <div v-else class="flex items-end gap-2">
+                    <UFormField :label="$t('cart.summary.discountCode')" class="w-full" disabled>
+                        <UInput size="lg" class="w-full" v-model="promoCode" disabled />
+                    </UFormField>
+                    <UButton size="md" class="px-3 rounded-md" variant="outline" @click="removePromoCode">
+                        <span>Usuń</span>
                     </UButton>
                 </div>
                 <UButton class="w-full" @click="props.onClick">
@@ -82,14 +97,13 @@ const navigateToProductsCollection = () => {
 const cartStore = useCartStore()
 
 const cartTotal = computed(() => cartStore.cartTotal)
-const cartFinalTotal = computed(() => cartStore.cartFinalTotal + cartShippingCost.value)
+const cartFinalTotal = computed(() => cartStore.cartFinalTotal)
 const cartShippingCost = computed(() => cartStore.cartShippingCost)
 const cartSubTotal = computed(() => cartTotal.value + cartShippingCost.value)
 const cartAdditionalItemsTotal = computed(() => cartStore.cartAdditionalItemsTotal)
 const cartItemsCount = computed(() => cartStore.cartCount)
 const moreCardsDiscount = computed(() => cartItemsCount.value >= 2 ? cartTotal.value * 0.1 : 0)
-
-const discountCode = ref('')
+const promoCode = computed(() => cartStore.getPromoCode)
 
 const props = defineProps({
     onClick: {
@@ -97,5 +111,16 @@ const props = defineProps({
         required: true
     }
 })
+
+const inputPromoCode = ref('')
+
+const applyDiscountCode = () => {
+    cartStore.setPromoCode(inputPromoCode.value)
+}
+
+const removePromoCode = () => {
+    cartStore.removePromoCode()
+    inputPromoCode.value = ''
+}
 
 </script>

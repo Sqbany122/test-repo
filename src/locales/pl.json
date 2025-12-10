@@ -104,7 +104,7 @@
     "description": "Znajdź idealną kartę SIM dla swojej podróży",
     "filters": {
       "title": "Filtry",
-      "phoneCompatibility": "Kompatybilność telefonu",
+      "phoneCompatibility": "Sprawdź kompatybilność",
       "cardType": "Typ karty"
     },
     "productsList": {
@@ -119,6 +119,12 @@
       "priceDesc": "Cena: malejąco",
       "dataAmount": "Dane: najwięcej",
       "duration": "Czas: najdłużej"
+    },
+    "empty": {
+      "similarProducts": {
+        "title": "Karty zbliżone do Twoich preferencji",
+        "description": "Poniższe produkty nie spełniają wszystkich Twoich kryteriów, ale mogą być dobrą alternatywą. Sprawdź różnice w opisie każdego produktu."
+      }
     }
   },
   "cart": {
@@ -140,6 +146,7 @@
       "title": "Podsumowanie",
       "subtotal": "Suma częściowa",
       "moreCardsDiscount": "Rabat za 2+ karty",
+      "discount": "Zniżka ({code})",
       "addOns": "Dodatki",
       "shipping": "Wysyłka",
       "freeShippingInfo": "Dodaj produkty za {price} zł aby otrzymać darmową wysyłkę",

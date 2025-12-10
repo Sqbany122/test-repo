@@ -152,6 +152,49 @@ export const useCheckoutStore = defineStore('checkout', {
         },
         setData(data) {
             this.data = { ...this.data, ...data }
+        },
+        clearCheckout() {
+            // Reset all steps
+            this.resetSteps()
+            
+            // Clear all checkout data
+            this.data = {
+                clientType: 'private',
+                personalData: {
+                    firstName: '',
+                    lastName: '',
+                    country: 'Polska',
+                    zipCode: '',
+                    city: '',
+                    street: '',
+                    phone: '',
+                    email: ''
+                },
+                companyData: {
+                    companyName: '',
+                    nip: '',
+                    firstName: '',
+                    lastName: '',
+                    country: 'Polska',
+                    zipCode: '',
+                    city: '',
+                    street: '',
+                    phone: '',
+                    email: ''
+                },
+                isDifferentDeliveryAddress: false,
+                differentDeliveryAddressData: {
+                    street: '',
+                    zipCode: '',
+                    city: ''
+                },
+                deliveryMethod: {
+                    type: '',
+                    price: 0,
+                    data: {}
+                },
+                paymentMethod: ''
+            }
         }
     }
 })
