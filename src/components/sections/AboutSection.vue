@@ -1,60 +1,130 @@
 <template>
-  <section class="py-32">
+  <section
+    class="relative py-28"
+    style="background: linear-gradient(180deg, #D1D6E5 0%, #F8F3ED 100%);"
+  >
     <div
-      class="max-w-screen-xl mx-auto px-4
-             grid gap-20
-             md:grid-cols-2 md:items-center"
+      class="
+        max-w-screen-xl mx-auto px-4
+        grid gap-20
+        md:grid-cols-2
+      "
     >
-
-      <!-- IMAGE -->
-      <div class="flex justify-center">
-        <div
-          class="w-full max-w-md aspect-[3/4]
-                 rounded-[3rem]
-                 bg-muted
-                 overflow-hidden
-                 flex items-center justify-center"
-        >
-          <span class="text-muted-foreground text-sm">
-            About image
-          </span>
-        </div>
+      <!-- IMAGE – ORYGINALNY KSZTAŁT PNG -->
+      <div
+        class="
+          hidden md:flex
+          justify-center
+          sticky top-28
+          self-start
+        "
+      >
+        <img
+          :src="aboutImage"
+          alt="O nas"
+          class="
+            w-[420px]
+            max-w-full
+            h-auto
+            drop-shadow-[0_32px_80px_rgba(0,0,0,0.25)]
+            pointer-events-none
+            select-none
+          "
+        />
       </div>
 
       <!-- CONTENT -->
       <div class="space-y-10">
 
         <!-- TITLE -->
-        <h2 class="text-4xl font-semibold leading-tight">
+        <h2
+          class="
+            font-onest
+            text-[40px]
+            font-[700]
+            leading-[1.2]
+            text-[#1C337F]
+          "
+        >
           Dowiedz się więcej o nas
         </h2>
 
         <!-- ACCORDION -->
         <div class="space-y-4">
           <div
-            v-for="item in items"
+            v-for="(item, index) in items"
             :key="item.title"
-            class="rounded-2xl border bg-background p-6"
+            class="
+              bg-white
+              rounded-[20px]
+              px-6 py-5
+              shadow-[0_12px_32px_rgba(28,51,127,0.12)]
+              cursor-pointer
+            "
+            @click="toggle(index)"
           >
-            <div class="flex justify-between items-center">
-              <h3 class="font-medium">
+            <div class="flex items-center justify-between">
+              <h3
+                class="
+                  font-onest
+                  text-[16px]
+                  font-[700]
+                  text-[#1C337F]
+                "
+              >
                 {{ item.title }}
               </h3>
-              <span class="text-muted-foreground">▾</span>
+
+              <span
+                class="
+                  text-[#1C337F]
+                  transition-transform duration-300
+                "
+                :class="{ 'rotate-180': openIndex === index }"
+              >
+                ↓
+              </span>
             </div>
 
-            <!-- OPEN STATE (static for now) -->
-            <p
-              v-if="item.open"
-              class="mt-4 text-sm text-muted-foreground max-w-xl"
+            <!-- ANIMATED CONTENT -->
+            <div
+              class="grid transition-all duration-300 ease-out"
+              :class="
+                openIndex === index
+                  ? 'grid-rows-[1fr] opacity-100 mt-3'
+                  : 'grid-rows-[0fr] opacity-0 mt-0'
+              "
             >
-              {{ item.description }}
-            </p>
+              <p
+                class="
+                  overflow-hidden
+                  text-[14px]
+                  leading-[22px]
+                  text-[#1C337F]/70
+                  max-w-xl
+                "
+              >
+                {{ item.description }}
+              </p>
+            </div>
           </div>
         </div>
 
-        <!-- CTA -->
-        <UButton variant="outline" class="w-fit">
+        <!-- CTA – BORDER WYMUSZONY -->
+        <UButton
+          class="
+            h-[48px]
+            px-8
+            rounded-full
+            border-2 !border-[#1C337F]
+            bg-transparent
+            font-onest font-[700]
+            text-[#1C337F]
+            hover:bg-[#1C337F]
+            hover:text-white
+            transition-colors
+          "
+        >
           Dowiedz się więcej
         </UButton>
 
@@ -64,36 +134,40 @@
 </template>
 
 <script setup>
+import { ref } from 'vue'
+import aboutImage from '@/assets/images/about.png'
+
+const openIndex = ref(1)
+
+const toggle = (index) => {
+  openIndex.value = openIndex.value === index ? null : index
+}
+
 const items = [
   {
     title: 'Wysoka jakość',
     description:
-      'Stawiamy na sprawdzone rozwiązania i niezawodne technologie.',
-    open: false
+      'Oferujemy wyłącznie sprawdzone karty SIM i eSIM od renomowanych operatorów.'
   },
   {
     title: 'Szybka dostawa',
     description:
-      'Aktywuj swoją kartę wtedy, gdy jej potrzebujesz. Instrukcje otrzymasz e-mailem.',
-    open: true
+      'Aktywuj swoją kartę, kiedy tylko potrzebujesz. Szczegółowa instrukcja aktywacji zostanie wysłana na Twój adres e-mail wraz z potwierdzeniem zamówienia. Możesz również znaleźć instrukcję na naszej stronie internetowej w sekcji FAQ.'
   },
   {
     title: 'Wsparcie 7/7',
     description:
-      'Jesteśmy dostępni każdego dnia, aby pomóc w każdej sytuacji.',
-    open: false
+      'Nasz zespół wsparcia jest dostępny każdego dnia, aby pomóc Ci w każdej sytuacji.'
   },
   {
     title: 'Konkurencyjne ceny',
     description:
-      'Oferujemy jedne z najlepszych cen na rynku.',
-    open: false
+      'Zapewniamy atrakcyjne ceny i brak ukrytych kosztów.'
   },
   {
     title: 'Ciekawe promocje',
     description:
-      'Regularnie przygotowujemy promocje i oferty specjalne.',
-    open: false
+      'Regularnie przygotowujemy promocje oraz oferty specjalne.'
   }
 ]
 </script>
