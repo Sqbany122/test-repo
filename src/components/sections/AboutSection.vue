@@ -1,7 +1,9 @@
 <template>
   <section
-    class="relative py-28"
-    style="background: linear-gradient(180deg, #D1D6E5 0%, #F8F3ED 100%);"
+    class="
+      relative py-28
+      bg-[radial-gradient(circle_at_20%_50%,#F9F3EE_0%,#F4F6FB_45%,#FFFFFF_100%)]
+    "
   >
     <div
       class="
