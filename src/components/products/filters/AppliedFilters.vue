@@ -1,6 +1,6 @@
 <template>
-    <div v-show="hasActiveFilters" class="flex flex-wrap gap-x-6 gap-y-3 mb-6">
-        <template v-for="group in groupedFilterBadges" :key="group.filterKey">
+    <div v-show="hasActiveFilters || hasPhoneFilter" class="flex flex-wrap gap-x-6 gap-y-3 mb-6">
+        <template v-if="hasActiveFilters" v-for="group in groupedFilterBadges" :key="group.filterKey">
             <div class="flex items-center gap-2">
                 <span class="text-sm text-muted-foreground">{{ group.filterTitle }}:</span>
                 <template v-for="badge in group.badges" :key="`${group.filterKey}-${badge.value}`">
@@ -10,6 +10,15 @@
                         <X class="size-3 ml-1" />
                     </UBadge>
                 </template>
+            </div>
+        </template>
+        <template v-if="hasPhoneFilter">
+            <div class="flex items-center gap-2">
+                <span class="text-sm text-muted-foreground">Telefon:</span>
+                <UBadge @click="removePhoneFilter" size="md" class="cursor-pointer" variant="subtle">
+                    {{ phone }}
+                    <X class="size-3 ml-1" />
+                </UBadge>
             </div>
         </template>
     </div>
@@ -23,7 +32,7 @@ import { useProductsFiltersStore } from '@/stores/productsFilters'
 import { getProductsFilters } from '@/services/product/getProductsFilters'
 
 const productsFiltersStore = useProductsFiltersStore()
-const { filters, hasActiveFilters } = storeToRefs(productsFiltersStore)
+const { filters, hasActiveFilters, hasPhoneFilter, phone } = storeToRefs(productsFiltersStore)
 const { setFilters } = productsFiltersStore
 
 const { data: filtersData } = getProductsFilters()
@@ -79,5 +88,9 @@ const groupedFilterBadges = computed(() => {
 const removeFilter = (filterKey, valueToRemove) => {
     const updatedValues = filters.value[filterKey].filter(v => v !== valueToRemove)
     setFilters({ [filterKey]: updatedValues })
+}
+
+const removePhoneFilter = () => {
+    productsFiltersStore.removePhoneFilter()
 }
 </script>

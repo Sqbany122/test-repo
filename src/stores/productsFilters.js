@@ -1,41 +1,50 @@
 import { defineStore } from 'pinia'
-import { ref, computed } from 'vue'
 
-export const useProductsFiltersStore = defineStore('productsFilters', () => {
-    const filters = ref({
+export const useProductsFiltersStore = defineStore('productsFilters', {
+  state: () => ({
+    filters: {
+      location: [],
+      type: [],
+      duration: [],
+      function: [],
+      operator: [],
+      coverage: [],
+      dataAmount: []
+    },
+    phone: null
+  }),
+
+  getters: {
+    hasActiveFilters: (state) => {
+      return Object.values(state.filters).some(filterArray => filterArray.length > 0)
+    },
+    hasPhoneFilter: (state) => {
+      return state.phone !== null
+    }
+  },
+
+  actions: {
+    removePhoneFilter() {
+      this.phone = null
+    },
+    setPhoneFilter(phone) {
+      this.phone = phone
+    },
+    setFilters(newFilters) {
+      this.filters = { ...this.filters, ...newFilters }
+    },
+
+    resetFilters() {
+      this.filters = {
         location: [],
         type: [],
         duration: [],
         function: [],
         operator: [],
         coverage: [],
-        dataAmount: [],
-    })
-
-    const setFilters = (newFilters) => {
-        filters.value = { ...filters.value, ...newFilters }
+        dataAmount: []
+      }
+      this.phone = null
     }
-
-    const resetFilters = () => {
-        filters.value = {
-            location: [],
-            type: [],
-            duration: [],
-            function: [],
-            operator: [],
-            coverage: [],
-            dataAmount: [],
-        }
-    }
-
-    const hasActiveFilters = computed(() => {
-        return Object.values(filters.value).some(filterArray => filterArray.length > 0)
-    })
-    
-    return {
-        filters,
-        setFilters,
-        resetFilters,
-        hasActiveFilters
-    }
+  }
 })

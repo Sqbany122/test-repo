@@ -3,12 +3,24 @@
         "id": 1,
         "name": "USA Budget 3GB",
         "type": "Fizyczna",
+        "variants": [
+            {
+                "id": 1,
+                "type": "Fizyczna",
+                "price": 69
+            },
+            {
+                "id": 3,
+                "type": "eSIM",
+                "price": 59
+            }
+        ],
         "location": "USA",
         "duration": "7 dni",
         "dataAmount": "100 GB",
         "coverage": "Miasta",
         "operator": "Sprint",
-        "price": 59,
+        "price": 69,
         "tags": ["Budget Friendly"],
         "additionalItems": [
           {

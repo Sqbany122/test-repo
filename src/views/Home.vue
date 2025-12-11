@@ -6,7 +6,10 @@
           <UButton class="mr-4">Konfigurator</UButton>
         </router-link>
         <router-link to="/products">
-          <UButton>Produkty</UButton>
+          <UButton class="mr-4">Produkty</UButton>
+        </router-link>
+        <router-link to="/faq">
+          <UButton>Kup teraz, aktywuj kiedy chcesz</UButton>
         </router-link>
       </div>
     </section>

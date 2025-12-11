@@ -40,7 +40,7 @@
                         <div class="flex flex-col items-start">
                             <span class="text-lg">{{ getDeliveryLabel(selectedRadio) }}</span>
                             <span class="text-sm text-muted-foreground">{{ $t('checkout.delivery.deliveryDescription')
-                            }}</span>
+                                }}</span>
                         </div>
                     </div>
                     <div v-if="selectedRadio === 'dpd'" class="flex flex-row items-center gap-2 ml-9">
@@ -48,7 +48,7 @@
                         <div class="flex flex-col items-start">
                             <span class="text-sm">{{ formData.street }} {{ formData.streetNumber }}</span>
                             <span class="text-sm">{{ formData.zipCode }} {{ formData.city
-                            }}</span>
+                                }}</span>
                         </div>
                     </div>
                 </div>
@@ -85,80 +85,12 @@
                         :deliveryTime="item.deliveryTimeDescription">
                         <template #default>
                             <!-- DPD additional content -->
-                            <div v-if="item.value === 'dpd' && selectedRadio === 'dpd'"
-                                class="flex flex-col gap-4 border rounded-md bg-muted/50 p-4 mt-3">
-                                <div class="flex flex-row items-center gap-2">
-                                    <MapPin class="size-4" />
-                                    <p class="text-md">{{ $t('checkout.delivery.deliveryAddressTitle') }}</p>
-                                </div>
-                                <div class="grid sm:grid-cols-3 gap-4">
-                                    <div class="space-y-1 md:col-span-2">
-                                        <label class="text-sm">{{ $t('checkout.delivery.street') }}<span
-                                                class="text-red-500">*</span></label>
-                                        <UInput class="w-full" variant="subtle" v-model="formData.street"
-                                            placeholder="Cicha" size="lg" />
-                                    </div>
-                                    <div class="space-y-1">
-                                        <label class="text-sm">{{ $t('checkout.delivery.streetNumber') }}<span
-                                                class="text-red-500">*</span></label>
-                                        <UInput class="w-full" variant="subtle" v-model="formData.streetNumber"
-                                            placeholder="23" size="lg" />
-                                    </div>
-                                </div>
-
-                                <div class="grid sm:grid-cols-3 gap-4">
-                                    <div class="space-y-1">
-                                        <label class="text-sm">{{ $t('checkout.delivery.houseNumber') }}</label>
-                                        <UInput class="w-full" variant="subtle" v-model="formData.houseNumber"
-                                            placeholder="23" size="lg" />
-                                    </div>
-                                    <div class="space-y-1">
-                                        <label class="text-sm">{{ $t('checkout.delivery.zipCode') }}<span
-                                                class="text-red-500">*</span></label>
-                                        <UInput class="w-full" variant="subtle" v-model="formData.zipCode"
-                                            placeholder="12-345" size="lg" />
-                                    </div>
-                                    <div class="space-y-1">
-                                        <label class="text-sm">{{ $t('checkout.delivery.city') }}<span
-                                                class="text-red-500">*</span></label>
-                                        <UInput class="w-full" variant="subtle" v-model="formData.city"
-                                            placeholder="Warszawa" size="lg" />
-                                    </div>
-                                </div>
-                                <UButton class="w-full cursor-pointer" color="primary" @click="next">{{
-                                    $t('checkout.continue') }}</UButton>
-                            </div>
+                            <CheckoutDeliveryDpdForm v-if="item.value === 'dpd' && selectedRadio === 'dpd'"
+                                @next="next" />
 
                             <!-- InPost additional content -->
-                            <div v-if="item.value === 'inpost' && selectedRadio === 'inpost'"
-                                class="flex flex-col gap-4 border rounded-md bg-muted/50 p-4 mt-3">
-                                <div class="flex flex-row items-center gap-2">
-                                    <Box class="size-4" />
-                                    <p class="text-md">{{ $t('checkout.delivery.selectLocker') }}</p>
-                                </div>
-                                <p class="text-sm">{{ $t('checkout.delivery.enterAddressOrZipCodeTitle') }} <span
-                                        class="text-red-500">*</span></p>
-                                <UInput size="lg" class="w-full rounded-md"
-                                    placeholder="np. Warszawa, ul. Marszałkowska 1" variant="subtle">
-                                    <template #leading>
-                                        <Search class="size-4 text-muted-foreground" />
-                                    </template>
-                                </UInput>
-                                <p class="text-xs text-muted-foreground">{{
-                                    $t('checkout.delivery.enterAddressToSeeLockerLocations')
-                                }}
-                                </p>
-                                <div
-                                    class="flex items-center justify-center w-full border border-dashed rounded-md p-1 overflow-y-auto">
-                                    TODO: INPOST MAP
-                                </div>
-                                <div
-                                    class="flex items-center justify-center w-full border border-dashed rounded-md p-1 overflow-y-auto">
-                                    TODO: INPOST LIST OF LOCATIONS
-                                </div>
-                                <UButton class="w-full cursor-pointer" color="primary" @click="next">{{
-                                    $t('checkout.continue') }}</UButton>
-                            </div>
+                            <CheckoutDeliveryInpostForm v-if="item.value === 'inpost' && selectedRadio === 'inpost'"
+                                @next="next" />
                         </template>
                     </RadioItem>
                 </div>

@@ -30,7 +30,7 @@ const routes = [
   {
     path: '/faq',
     name: 'faq',
-    component: () => import('@/views/Home.vue')
+    component: () => import('@/views/Faq.vue')
   },
   {
     path: '/contact',
@@ -71,6 +71,11 @@ const routes = [
     path: '/order-confirmation',
     name: 'order-confirmation',
     component: () => import('@/views/Confirmation.vue')
+  },
+  {
+    path: '/compatibility',
+    name: 'compatibility',
+    component: () => import('@/views/Compatibility.vue')
   }
 ]
 

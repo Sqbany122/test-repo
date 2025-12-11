@@ -151,7 +151,6 @@ const { data, isLoading, error, refetch } = getProductsCollection(selectedFilter
 const products = computed(() => data.value || [])
 
 const { data: similarProductsData, isLoading: similarProductsLoading, error: similarProductsError } = getProductsCollection()
-const similarProducts = computed(() => similarProductsData.value || [])
 
 const { data: filtersData, isLoading: filtersLoading, error: filtersError } = getProductsFilters()
 const filters = computed(() => filtersData.value || [])

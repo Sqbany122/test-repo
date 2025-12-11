@@ -31,6 +31,10 @@
     { "id": 1, "value_en": "Physical", "value_pl": "Fizyczna" },
     { "id": 2, "value_en": "eSIM", "value_pl": "eSIM" }
   ],
+  "additionalType": [
+    { "id": 1, "value_en": "Physical", "value_pl": "Fizyczna" },
+    { "id": 2, "value_en": "eSIM", "value_pl": "eSIM" }
+  ],
   "operator": [
     { "id": 1, "value_en": "T-Mobile", "value_pl": "T-Mobile" },
     { "id": 2, "value_en": "AT&T", "value_pl": "AT&T" },

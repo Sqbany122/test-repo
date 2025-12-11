@@ -86,7 +86,7 @@ export const getProductsCollection = (filters = {}, sorting = 'price-asc') => {
                 const currentLocale = locale.value
 
                 // Keys to map from dict
-                const dictKeys = ['location', 'type', 'operator', 'coverage', 'duration', 'function']
+                const dictKeys = ['location', 'type', 'additionalType', 'operator', 'coverage', 'duration', 'function']
 
                 dictKeys.forEach(key => {
                     if (newProduct[key] !== undefined && dictData[key]) {

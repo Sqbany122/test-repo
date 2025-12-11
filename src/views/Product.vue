@@ -20,8 +20,11 @@
                     </div>
                     <div class="mb-6">
                         <div class="flex items-baseline gap-2 mb-2"><span class="text-4xl text-black">{{ product.price
-                                }} zł</span><span class="text-muted-foreground">/ 7 dni</span></div>
+                        }} zł</span><span class="text-muted-foreground">/ 7 dni</span></div>
                         <p class="text-sm text-muted-foreground">{{ $t('product.pricePerCard') }}</p>
+                    </div>
+                    <div v-if="product.variants && product.variants.length > 1" class="mb-6">
+                        <ProductCardType :variants="product.variants" :selectedVariant="product.type" />
                     </div>
                     <div class="mb-6">
                         <h3 class="mb-3 text-black">{{ $t('product.whatIsIncluded') }}</h3>
@@ -60,8 +63,8 @@
 </template>
 
 <script setup>
-import { getProduct } from '@/services/product/getProduct'
-import { computed, onMounted, ref } from 'vue'
+import { useQuery } from '@tanstack/vue-query'
+import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useCartStore } from '@/stores/cart'
 import ProductPropertyBox from '@/components/product/ProductPropertyBox.vue'
@@ -71,6 +74,7 @@ import ProductFeatureList from '@/components/product/ProductFeatureList.vue'
 import GoBackButton from '@/components/layout/GoBackButton.vue'
 import AddToCartButton from '@/components/product/AddToCartButton.vue'
 import ProductsCartDrawer from '@/components/products/ProductsCartDrawer.vue'
+import ProductCardType from '@/components/product/ProductCardType.vue'
 
 const route = useRoute()
 
@@ -85,7 +89,18 @@ const handleAddToCart = async () => {
     isDrawerOpen.value = true
 }
 
-const { data: productData, isLoading: isProductLoading, error: productError } = getProduct(route.params.id)
+const { data: productData, isLoading: isProductLoading, error: productError } = useQuery({
+    queryKey: computed(() => ['product', route.params.id]),
+    queryFn: async () => {
+        const data = await fetch(`/test_api/product_${route.params.id}.json`)
+            .then(res => res.json())
+        if (data.status === 'success') {
+            return data.product
+        } else {
+            throw new Error('Failed to fetch product')
+        }
+    }
+})
 
 const product = computed(() => productData.value || {})
 </script>

@@ -7,6 +7,8 @@
           <h3 class="mb-1 text-black">{{ product.name }}</h3>
           <div class="flex items-center gap-2">
             <UBadge>{{ product.type }}</UBadge>
+            <span v-if="product.additionalType" class="text-xs text-muted-foreground">+ dostępna {{
+              product.additionalType }}</span>
           </div>
         </div>
       </div>

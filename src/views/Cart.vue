@@ -52,7 +52,7 @@
                         </div>
                     </div>
                 </UCard>
-                <UCard class="bg-muted rounded-xl flex flex-col gap-6">
+                <UCard v-if="!isAuthenticated || cartItemsCount === 1" class="bg-muted rounded-xl flex flex-col gap-6">
                     <template #header>
                         <div class="flex flex-row items-center gap-2">
                             <Gift class="size-5 text-primary" />
@@ -60,7 +60,7 @@
                         </div>
                     </template>
                     <div class="flex flex-col gap-3 px-6 pb-6">
-                        <div class="flex flex-row gap-3 bg-white rounded-lg p-4">
+                        <div v-if="!isAuthenticated" class="flex flex-row gap-3 bg-white rounded-lg p-4">
                             <div class="flex-1">
                                 <div class="flex flex-row items-center gap-2">
                                     <UserPlus class="size-4" />

@@ -193,15 +193,12 @@
 
 <script setup>
 import { CircleCheck, Smartphone, CircleAlert, Mail, User, Phone, Truck, CreditCard, Home } from 'lucide-vue-next'
-import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { useOrderQuery } from '@/services/order/useOrderQuery'
 
 const router = useRouter()
 
 const { data: order, isLoading, isError } = useOrderQuery()
-
-const products = computed(() => order?.products)
 
 const navigateToHome = () => {
     router.push('/')

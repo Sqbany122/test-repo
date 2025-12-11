@@ -255,7 +255,7 @@
       "streetNumber": "Numer domu",
       "houseNumber": "Numer mieszkania",
       "zipCode": "Kod pocztowy",
-      "city": "Miejscowość",
+      "city": "Miasto",
       "searchAddress": "np. Warszawa, ul. Marszałkowska 1",
       "searchAddressHint": "Wpisz adres, aby zobaczyć paczkomaty w pobliżu",
       "nearbyLockers": "TODO: INPOST MAP",

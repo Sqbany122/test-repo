@@ -1,0 +1,41 @@
+{
+    "product": {
+        "id": 3,
+        "name": "USA Budget 3GB",
+        "type": "eSIM",
+        "variants": [
+            {
+                "id": 1,
+                "type": "Fizyczna",
+                "price": 69
+            },
+            {
+                "id": 3,
+                "type": "eSIM",
+                "price": 59
+            }
+        ],
+        "location": "USA",
+        "duration": "7 dni",
+        "dataAmount": "100 GB",
+        "coverage": "Miasta",
+        "operator": "Sprint",
+        "price": 59,
+        "tags": ["Budget Friendly"],
+        "additionalItems": [
+          {
+            "id": 1,
+            "name": "Ubezpieczenie podróżne",
+            "description": "Ochrona na wypadek problemów z połączeniem",
+            "price": 29
+          },
+          {
+            "id": 2,
+            "name": "+5GB dodatkowych danych",
+            "description": "Dodatkowy pakiet danych",
+            "price": 49
+          }
+        ]
+    },
+    "status": "success"
+}

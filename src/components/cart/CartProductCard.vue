@@ -61,38 +61,127 @@
                         product.name
                 }) }}</p>
             </div>
-            <UButton size="sm" class="rounded-md px-3 py-2 bg-card text-primary font-bold" @click="openModal">
+            <UButton size="sm" class="rounded-md px-3 py-2 bg-card text-primary font-bold"
+                @click="openCompatibilityModal">
                 {{ $t('cart.productCard.addSameCardButton') }}
             </UButton>
         </div>
     </UCard>
-    <AddSameCardModal :isOpen="isOpen" :product="product" @update:isOpen="isOpen = $event" @close="close" />
+    <CompatibilityModal v-model:isOpen="isCompatibilityModalOpen" @close="isCompatibilityModalOpen = false"
+        @check="handleCheck">
+        <template #results>
+            <div v-if="phoneCompatibility && searchQueryModel" class="flex flex-col gap-6 mt-6">
+                <div class="flex flex-row items-center gap-4">
+                    <CircleCheck class="size-8 text-green-600" />
+                    <div class="flex flex-col gap-1">
+                        <h3 class="text-md font-semibold">Kompatybilny</h3>
+                        <p class="text-sm text-muted-foreground">{{ searchQueryModel }}</p>
+                    </div>
+                </div>
+                <div class="flex flex-row gap-2 bg-green-500/10 rounded-md p-4">
+                    <CircleCheck class="size-4" />
+                    <div class="flex flex-col gap-1">
+                        <h3 class="text-sm">Twój telefon obsługuje tę kartę!</h3>
+                        <p class="text-sm text-muted-foreground">{{ searchQueryModel }} jest kompatybilny z tym
+                            produktem.</p>
+                    </div>
+                </div>
+                <div class="flex flex-row items-center gap-2">
+                    <UButton size="md" class="px-3 rounded-md w-2/3" @click="handleAddToCart">Dodaj kartę {{
+                        product.name }}
+                    </UButton>
+                    <UButton size="md" class="px-3 rounded-md w-1/3" variant="outline" @click="openCompatibilityModal">
+                        Sprawdź
+                        inny</UButton>
+                </div>
+            </div>
+            <div v-else-if="!phoneCompatibility && searchQueryModel" class="flex flex-col gap-6 pt-6 border-t">
+                <div class="flex flex-row items-center gap-4">
+                    <CircleX class="size-8 text-red-600" />
+                    <div class="flex flex-col gap-1">
+                        <h3 class="text-md font-semibold">Niekompatybilny</h3>
+                        <p class="text-sm text-muted-foreground">{{ searchQueryModel }}</p>
+                    </div>
+                </div>
+                <UAlert color="red" class="bg-red-500/10 rounded-md p-4">
+                    <template #leading>
+                        <CircleX class="size-4" />
+                    </template>
+                    <template #title>
+                        <h3 class="text-sm">Ten telefon nie obsługuje tej karty</h3>
+                    </template>
+                    <template #description>
+                        <p class="text-sm text-muted-foreground">{{ searchQueryModel }} nie wspiera technologii eSIM.
+                            Poniżej znajdziesz kompatybilne alternatywy.</p>
+                    </template>
+                </UAlert>
+                <h4 class="flex items-center gap-2">
+                    <Sparkles class="size-5 text-primary" />
+                    Polecane alternatywy dla {{ searchQueryModel }}
+                </h4>
+                <div class="space-y-3">
+                    <ProductCardMinimal v-for="product in recommendedProductsData" :key="product.id" :product="product"
+                        :handleAddToCart="handleAddToCart" />
+                </div>
+                <UButton variant="outline" class="w-50 rounded-md" @click="openCompatibilityModal">
+                    Sprawdź inny telefon
+                </UButton>
+            </div>
+        </template>
+    </CompatibilityModal>
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import { useCartStore } from '@/stores/cart'
-import { Trash2, Gift, UserPlus, Smartphone } from 'lucide-vue-next'
+import { Trash2, Gift, UserPlus, Smartphone, CircleCheck, CircleX, Sparkles } from 'lucide-vue-next'
+import CompatibilityModal from '@/components/compatibility/CompatibilityModal.vue'
+import { useProductsFiltersStore } from '@/stores/productsFilters'
+import { getProductsCollection } from '@/services/product/getProductsCollection'
+import ProductCardMinimal from '@/components/products/ProductCardMinimal.vue'
+import { useAppToast } from '@/composables/useAppToast'
 
-defineProps({
+const props = defineProps({
     product: {
         type: Object,
         required: true
     }
 })
 
+const { showInfoToast } = useAppToast()
+
 const removeItem = (cartItemId) => {
     useCartStore().removeItem(cartItemId)
 }
 
 // MODAL
-const isOpen = ref(false)
+const isCompatibilityModalOpen = ref(false)
+const phoneCompatibility = ref(false)
+const searchQueryModel = ref('')
+const productsFiltersStore = useProductsFiltersStore()
 
-const close = () => {
-    isOpen.value = false
+const { data: recommendedProductsData, isLoading: recommendedProductsLoading, error: recommendedProductsError } = getProductsCollection()
+
+const openCompatibilityModal = () => {
+    isCompatibilityModalOpen.value = true
+    phoneCompatibility.value = false
+    searchQueryModel.value = ''
 }
 
-const openModal = () => {
-    isOpen.value = true
+const handleCheck = (query) => {
+    searchQueryModel.value = query
+    if (query.toLowerCase() === 'iphone 13') {
+        phoneCompatibility.value = true
+    } else {
+        phoneCompatibility.value = false
+    }
+
+}
+
+const handleAddToCart = () => {
+    useCartStore().addItem({ ...props.product, sameCardForDifferentDevice: searchQueryModel.value })
+    productsFiltersStore.setPhoneFilter(searchQueryModel.value)
+    isCompatibilityModalOpen.value = false
+    showInfoToast(`Dodano ${props.product.name} dla ${searchQueryModel.value}`)
 }
 </script>

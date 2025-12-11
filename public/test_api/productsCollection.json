@@ -4,13 +4,14 @@
         "id": 1,
         "name": "USA Budget 3GB",
         "type": 1,
+        "additionalType": 2,
         "location": 15,
         "duration": 1,
         "dataAmount": 100,
         "coverage": 1,
         "operator": 4,
         "function": 1,
-        "price": 59,
+        "price": 69,
         "tags": ["Budget Friendly"]
       },
       {
@@ -24,6 +25,20 @@
         "operator": 1,
         "price": 129,
         "tags": ["Popular", "Fast 5G"]
+      },
+      {
+        "id": 3,
+        "name": "USA Budget 3GB",
+        "type": 2,
+        "additionalType": 1,
+        "location": 15,
+        "duration": 1,
+        "dataAmount": 100,
+        "coverage": 1,
+        "operator": 4,
+        "function": 1,
+        "price": 59,
+        "tags": ["Budget Friendly"]
       }
     ],
     "metadata": {
