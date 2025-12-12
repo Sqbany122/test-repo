@@ -1,0 +1,44 @@
+{
+    "reviews": [
+        {
+            "id": 1,
+            "rating": 5,
+            "author": {
+                "id": 1,
+                "name": "John Doe",
+                "avatar": null
+            },
+            "title": "Świetna obsługa i natychmiastowa aktywacja!",
+            "description": "Kupiłam kartę eSIM na wyjazd do Nowego Jorku i jestem zachwycona! Kod QR dotarł w ciągu 5 minut, aktywacja była błyskawiczna.",
+            "createdAt": "2025.12.12"
+        },
+        {
+            "id": 2,
+            "rating": 4,
+            "author": {
+                "id": 2,
+                "name": "Jane Doe",
+                "avatar": null
+            },
+            "title": "Najlepsza cena na rynku",
+            "description": "Porównywałem oferty wielu dostawców i KartySIMusa.pl ma najlepsze ceny. Kartę używałem przez 2 tygodnie w Kalifornii - zero problemów.",
+            "createdAt": "2025.12.12"
+        },
+        {
+            "id": 3,
+            "rating": 3,
+            "author": {
+                "id": 3,
+                "name": "Jim Doe",
+                "avatar": null
+            },
+            "title": "Idealne rozwiązanie dla podróży służbowych",
+            "description": "Regularnie podróżuję służbowo do USA i Kanady. Ta karta działa w obu krajach bez dodatkowych opłat. Świetny zasięg T-Mobile, szybki internet 5G.",
+            "createdAt": "2025.12.12"
+        }
+    ],
+    "metadata": {
+        "totalCount": 1,
+        "timestamp": "2025-01-01"
+    }
+}

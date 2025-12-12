@@ -23,7 +23,8 @@
             </div>
             <div class="space-y-1">
                 <label class="text-sm">{{ $t('checkout.delivery.zipCode') }}<span class="text-red-500">*</span></label>
-                <UInput class="w-full" variant="subtle" v-model="formData.zipCode" placeholder="12-345" size="lg" />
+                <UInput class="w-full" v-maska="'##-###'" variant="subtle" v-model="formData.zipCode"
+                    placeholder="12-345" size="lg" />
             </div>
             <div class="space-y-1">
                 <label class="text-sm">{{ $t('checkout.delivery.city') }}<span class="text-red-500">*</span></label>
@@ -42,6 +43,7 @@ import { useCheckoutStore } from '@/stores/checkout'
 import { storeToRefs } from 'pinia'
 import { useAppToast } from '@/composables/useAppToast'
 import { useI18n } from 'vue-i18n'
+import { vMaska } from 'maska/vue'
 
 const i18n = useI18n()
 const { showInfoToast } = useAppToast()

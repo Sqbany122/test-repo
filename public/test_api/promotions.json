@@ -1,0 +1,28 @@
+{
+    "promotions": [
+        {
+            "id": 1,
+            "name": "Promocja specjalna",
+            "description": "Promocja specjalna",
+            "code": "FLASH25",
+            "discount": 25,
+            "endDate": "2025.12.31"
+        },
+        {
+            "id": 2,
+            "name": "Promocja letnia",
+            "description": "Promocja letnia",
+            "code": "FLASH20",
+            "discount": 20,
+            "endDate": "2026.06.01"
+        },
+        {
+            "id": 3,
+            "name": "Promocja zimowa",
+            "description": "Promocja zimowa",
+            "code": "FLASH15",
+            "discount": 15,
+            "endDate": "2025.12.31"
+        }
+    ]
+}

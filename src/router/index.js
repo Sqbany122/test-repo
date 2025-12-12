@@ -18,11 +18,6 @@ const routes = [
     component: () => import('@/views/Configurator.vue')
   },
   {
-    path: '/promotions',
-    name: 'promotions',
-    component: () => import('@/views/Home.vue')
-  },
-  {
     path: '/coverage-map',
     name: 'coverage-map',
     component: () => import('@/views/CoverageMap.vue')
@@ -76,6 +71,11 @@ const routes = [
     path: '/compatibility',
     name: 'compatibility',
     component: () => import('@/views/Compatibility.vue')
+  },
+  {
+    path: '/promotions',
+    name: 'promotions',
+    component: () => import('@/views/Promotions.vue')
   }
 ]
 

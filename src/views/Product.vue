@@ -52,10 +52,10 @@
                 </div>
             </div>
             <div class="mt-12">
-                <span>TODO: Add opinions section</span>
+                <ProductReviews :productId="route.params.id" :productName="product.name" />
             </div>
             <div class="mt-16 max-w-4xl mx-auto">
-                <span>TODO: Add all you need to know section</span>
+                <AllYouNeedToKnow />
             </div>
         </div>
     </div>
@@ -75,6 +75,8 @@ import GoBackButton from '@/components/layout/GoBackButton.vue'
 import AddToCartButton from '@/components/product/AddToCartButton.vue'
 import ProductsCartDrawer from '@/components/products/ProductsCartDrawer.vue'
 import ProductCardType from '@/components/product/ProductCardType.vue'
+import ProductReviews from '@/components/product/ProductReviews.vue'
+import AllYouNeedToKnow from '@/components/product/AllYouNeedToKnow.vue'
 
 const route = useRoute()
 
