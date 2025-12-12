@@ -4,7 +4,6 @@ import Navbar from '@/components/layout/Navbar.vue'
 import Footer from '@/components/layout/Footer.vue'
 </script>
 
-
 <template>
   <UApp>
     <div
@@ -23,5 +22,12 @@ import Footer from '@/components/layout/Footer.vue'
   </UApp>
 </template>
 
+<style>
+/* GLOBALNY IMPORT FONTU ONEST */
+@import url("https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700;800&display=swap");
 
-<style scoped></style>
+/* GLOBALNE USTAWIENIE FONTU DLA CAŁEJ APLIKACJI */
+html, body {
+  font-family: 'Onest', sans-serif;
+}
+</style>
