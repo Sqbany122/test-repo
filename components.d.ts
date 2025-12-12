@@ -40,6 +40,7 @@ declare module 'vue' {
     DrawerCartItem: typeof import('./src/components/cart/DrawerCartItem.vue')['default']
     DrawerRecentlyAddedItem: typeof import('./src/components/cart/DrawerRecentlyAddedItem.vue')['default']
     FeaturesSection: typeof import('./src/components/sections/FeaturesSection.vue')['default']
+    'FeaturesSection(terminated)': typeof import('./src/components/sections/FeaturesSection(terminated).vue')['default']
     Footer: typeof import('./src/components/layout/Footer.vue')['default']
     GoBackButton: typeof import('./src/components/layout/GoBackButton.vue')['default']
     HeroSection: typeof import('./src/components/sections/HeroSection.vue')['default']

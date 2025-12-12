@@ -1,7 +1,6 @@
 <template>
   <section class="py-24">
     <div class="max-w-screen-xl mx-auto px-4 space-y-16">
-
       <!-- TITLE -->
       <h2
         class="
@@ -14,7 +13,6 @@
       >
         Odwiedź nasze social media
       </h2>
-
       <!-- GRID -->
       <div
         class="
@@ -32,6 +30,9 @@
             rounded-[28px]
             overflow-hidden
             bg-[#EEF1F7]
+            transition-shadow duration-300
+            hover:shadow-[0_12px_32px_rgba(28,51,127,0.15)]
+            cursor-pointer
           "
         >
           <img
@@ -41,8 +42,7 @@
           />
         </div>
       </div>
-
-      <!-- SOCIAL LINKS -->
+      <!-- SOCIAL  LINKS -->
       <div class="pt-8 space-y-4 text-center">
         <p
           class="
@@ -53,7 +53,6 @@
         >
           Znajdziesz nas tutaj:
         </p>
-
         <div class="flex justify-center gap-6">
           <!-- Facebook -->
           <a
@@ -71,7 +70,6 @@
               />
             </svg>
           </a>
-
           <!-- Instagram -->
           <a
             href="#"
@@ -88,7 +86,6 @@
               />
             </svg>
           </a>
-
           <!-- X / Twitter -->
           <a
             href="#"
@@ -107,7 +104,6 @@
           </a>
         </div>
       </div>
-
     </div>
   </section>
 </template>

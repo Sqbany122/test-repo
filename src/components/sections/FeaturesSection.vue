@@ -27,14 +27,14 @@
             hover:shadow-[0_18px_40px_rgba(28,51,127,0.22)]
           "
         >
-          <!-- TITLE -->
+          <!-- TITLE - ->
           <h3
             class="font-onest text-[20px] font-[700] leading-[26px] text-[#1C337F]"
           >
             {{ feature.title }}
           </h3>
 
-          <!-- DESCRIPTION -->
+          <-- DESCR IPTION -->
           <p
             class="mt-3
                    font-onest text-[14px]

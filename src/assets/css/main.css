@@ -2,8 +2,90 @@
 @import "@nuxt/ui";
 
 :root {
+  /* ========================================
+     KOLORY Z FIGMY - PRIMARY (niebieski)
+     ======================================== */
+  --color-primary-50: #E8EAF6;
+  --color-primary-100: #C5CAE9;
+  --color-primary-200: #9FA8DA;
+  --color-primary-300: #7986CB;
+  --color-primary-400: #5C6BC0;
+  --color-primary-500: #3F51B5;
+  --color-primary-600: #3949AB;
+  --color-primary-700: #303F9F;
+  --color-primary-800: #283593;
+  --color-primary-900: #1A237E;
+
+  /* ========================================
+     KOLORY Z FIGMY - SECONDARY (różowy/czerwony)
+     ======================================== */
+  --color-secondary-50: #FCE4EC;
+  --color-secondary-100: #F8BBD0;
+  --color-secondary-200: #F48FB1;
+  --color-secondary-300: #F06292;
+  --color-secondary-400: #EC407A;
+  --color-secondary-500: #E91E63;
+  --color-secondary-600: #D81B60;
+  --color-secondary-700: #C2185B;
+  --color-secondary-800: #AD1457;
+  --color-secondary-900: #880E4F;
+
+  /* ========================================
+     KOLORY Z FIGMY - TRIARY (różowy jasny)
+     ======================================== */
+  --color-triary-50: #FFF0F3;
+  --color-triary-100: #FFE1E8;
+  --color-triary-200: #FFC4D3;
+  --color-triary-300: #FFA6BE;
+  --color-triary-400: #FF89A9;
+  --color-triary-500: #FF6B94;
+  --color-triary-600: #E6608E;
+  --color-triary-700: #CC5588;
+  --color-triary-800: #B34A82;
+  --color-triary-900: #993F7C;
+
+  /* ========================================
+     GRAYSCALE
+     ======================================== */
+  --color-gray-50: #FAFAFA;
+  --color-gray-100: #F5F5F5;
+  --color-gray-200: #EEEEEE;
+  --color-gray-300: #E0E0E0;
+  --color-gray-400: #BDBDBD;
+  --color-gray-500: #9E9E9E;
+  --color-gray-600: #757575;
+  --color-gray-700: #616161;
+  --color-gray-800: #424242;
+  --color-gray-900: #212121;
+
+  /* ========================================
+     SEMANTIC COLORS
+     ======================================== */
+  /* Warning */
+  --color-warning-light: #FFF9E6;
+  --color-warning-normal: #FFBA00;
+  --color-warning-dark: #CC9500;
+
+  /* Success */
+  --color-success-light: #E8F5E9;
+  --color-success-normal: #00C853;
+  --color-success-dark: #00A043;
+
+  /* Error */
+  --color-error-light: #FFEBEE;
+  --color-error-normal: #FF3B30;
+  --color-error-dark: #CC2F26;
+
+  /* Info */
+  --color-info-light: #E3F2FD;
+  --color-info-normal: #2196F3;
+  --color-info-dark: #1976D2;
+
+  /* ========================================
+     SYSTEM COLORS (istniejące - ZOSTAW)
+     ======================================== */
   --muted: #ececf0;
-  --color-primary: #000;
+  --color-primary: #1C337F;
   --color-primary-foreground: #ffffff;
   --color-accent: #f1f5f9;
   --color-accent-foreground: #0f172a;
@@ -11,19 +93,268 @@
   --color-background: #ffffff;
   --color-foreground: #0f172a;
   --color-border-subtle: #0000001a;
-  --spacing: .25rem;
-  --radius: 0.625rem;
   --card: #fff;
   --border: #0000001a;
   --muted-foreground: #717182;
   --input-background: #f3f3f5;
   --input: transparent;
-  --ring: #000;
+  --ring: #1C337F;
+
+  /* ========================================
+     TYPOGRAFIA Z FIGMY
+     ======================================== */
+  /* Titles (Nagłówki) */
+  --font-size-h1: 48px;
+  --line-height-h1: 120%;
+  --font-size-h2: 36px;
+  --line-height-h2: 120%;
+  --font-size-h3: 30px;
+  --line-height-h3: 125%;
+  --font-size-h4: 28px;
+  --line-height-h4: 125%;
+  --font-size-h5: 24px;
+  --line-height-h5: 130%;
+  --font-size-h6: 20px;
+  --line-height-h6: 130%;
+
+  /* Subtitles */
+  --font-size-s1: 30px;
+  --line-height-s1: 135%;
+  --font-size-s2: 24px;
+  --line-height-s2: 140%;
+  --font-size-s3: 20px;
+  --line-height-s3: 145%;
+  --font-size-s4: 18px;
+  --line-height-s4: 150%;
+  --font-size-s5: 16px;
+  --line-height-s5: 150%;
+  --font-size-s6: 14px;
+  --line-height-s6: 160%;
+
+  /* Body text */
+  --font-size-body-large: 18px;
+  --line-height-body-large: 150%;
+  --font-size-body-base: 16px;
+  --line-height-body-base: 150%;
+  --font-size-body-small: 14px;
+  --line-height-body-small: 150%;
+
+  /* Buttons */
+  --font-size-button-base: 18px;
+  --line-height-button-base: 150%;
+  --font-size-button-small: 16px;
+  --line-height-button-small: 150%;
+
+  /* Labels */
+  --font-size-label-small: 14px;
+  --line-height-label-small: 120%;
+  --font-size-label-extra-small: 12px;
+  --line-height-label-extra-small: 120%;
+
+  /* Font weights */
+  --font-weight-bold: 700;
+  --font-weight-semibold: 600;
   --font-weight-medium: 500;
-  --text-sm--line-height: calc(1.25 / .875);
+  --font-weight-regular: 400;
+
+  /* ========================================
+     SPACING & LAYOUT
+     ======================================== */
+  --spacing: .25rem;
+  --radius: 0.625rem;
   --container-lg: 32rem;
 }
 
+/* ========================================
+   TYPOGRAPHY UTILITIES
+   ======================================== */
+.text-h1 {
+  font-size: var(--font-size-h1);
+  line-height: var(--line-height-h1);
+  font-weight: var(--font-weight-bold);
+}
+
+.text-h2 {
+  font-size: var(--font-size-h2);
+  line-height: var(--line-height-h2);
+  font-weight: var(--font-weight-bold);
+}
+
+.text-h3 {
+  font-size: var(--font-size-h3);
+  line-height: var(--line-height-h3);
+  font-weight: var(--font-weight-bold);
+}
+
+.text-h4 {
+  font-size: var(--font-size-h4);
+  line-height: var(--line-height-h4);
+  font-weight: var(--font-weight-bold);
+}
+
+.text-h5 {
+  font-size: var(--font-size-h5);
+  line-height: var(--line-height-h5);
+  font-weight: var(--font-weight-bold);
+}
+
+.text-h6 {
+  font-size: var(--font-size-h6);
+  line-height: var(--line-height-h6);
+  font-weight: var(--font-weight-bold);
+}
+
+.text-subtitle-1 {
+  font-size: var(--font-size-s1);
+  line-height: var(--line-height-s1);
+  font-weight: var(--font-weight-semibold);
+}
+
+.text-subtitle-2 {
+  font-size: var(--font-size-s2);
+  line-height: var(--line-height-s2);
+  font-weight: var(--font-weight-semibold);
+}
+
+.text-subtitle-3 {
+  font-size: var(--font-size-s3);
+  line-height: var(--line-height-s3);
+  font-weight: var(--font-weight-semibold);
+}
+
+.text-body-large {
+  font-size: var(--font-size-body-large);
+  line-height: var(--line-height-body-large);
+  font-weight: var(--font-weight-regular);
+}
+
+.text-body-base {
+  font-size: var(--font-size-body-base);
+  line-height: var(--line-height-body-base);
+  font-weight: var(--font-weight-regular);
+}
+
+.text-body-small {
+  font-size: var(--font-size-body-small);
+  line-height: var(--line-height-body-small);
+  font-weight: var(--font-weight-regular);
+}
+
+/* ========================================
+   COLOR UTILITIES - PRIMARY
+   ======================================== */
+.bg-primary {
+  background-color: var(--color-primary);
+}
+
+.bg-primary-600 {
+  background-color: var(--color-primary-600);
+}
+
+.bg-primary-700 {
+  background-color: var(--color-primary-700);
+}
+
+.bg-primary-800 {
+  background-color: var(--color-primary-800);
+}
+
+.text-primary {
+  color: var(--color-primary);
+}
+
+.text-primary-foreground {
+  color: var(--color-primary-foreground);
+}
+
+.border-primary {
+  border-color: var(--color-primary);
+}
+
+/* ========================================
+   COLOR UTILITIES - SECONDARY
+   ======================================== */
+.bg-secondary {
+  background-color: var(--color-secondary-600);
+}
+
+.bg-secondary-600 {
+  background-color: var(--color-secondary-600);
+}
+
+.bg-secondary-700 {
+  background-color: var(--color-secondary-700);
+}
+
+.bg-secondary-800 {
+  background-color: var(--color-secondary-800);
+}
+
+.text-secondary {
+  color: var(--color-secondary-600);
+}
+
+.border-secondary {
+  border-color: var(--color-secondary-600);
+}
+
+/* ========================================
+   COLOR UTILITIES - TRIARY
+   ======================================== */
+.bg-triary {
+  background-color: var(--color-gray-900);
+}
+
+.bg-triary-hover {
+  background-color: var(--color-gray-800);
+}
+
+.text-triary {
+  color: var(--color-gray-900);
+}
+
+.border-triary {
+  border-color: var(--color-gray-900);
+}
+
+/* ========================================
+   SEMANTIC COLOR UTILITIES
+   ======================================== */
+.bg-success {
+  background-color: var(--color-success-normal);
+}
+
+.bg-error {
+  background-color: var(--color-error-normal);
+}
+
+.bg-warning {
+  background-color: var(--color-warning-normal);
+}
+
+.bg-info {
+  background-color: var(--color-info-normal);
+}
+
+.text-success {
+  color: var(--color-success-normal);
+}
+
+.text-error {
+  color: var(--color-error-normal);
+}
+
+.text-warning {
+  color: var(--color-warning-normal);
+}
+
+.text-info {
+  color: var(--color-info-normal);
+}
+
+/* ========================================
+   EXISTING UTILITIES (ZOSTAW)
+   ======================================== */
 * {
   border-color: var(--color-border-subtle);
 }
@@ -58,7 +389,7 @@
 
 .focus-visible\:ring-ring\/50:focus-visible {
   --tw-ring-color: color-mix(in srgb, var(--ring) 50%, transparent);
-  box-shadow: 0 0 0 var(--tw-ring-offset-width, 0px) var(--tw-ring-offset-color, transparent), 
+  box-shadow: 0 0 0 var(--tw-ring-offset-width, 0px) var(--tw-ring-offset-color, transparent),
               0 0 0 calc(3px + var(--tw-ring-offset-width, 0px)) var(--tw-ring-color);
 }
 
@@ -72,10 +403,6 @@ body {
 
 button:hover {
   cursor: pointer;
-}
-
-.bg-primary {
-  background-color: var(--color-primary);
 }
 
 .bg-primary\/5 {
@@ -118,14 +445,6 @@ button:hover {
 
 .bg-card {
   background-color: var(--card);
-}
-
-.text-primary {
-  color: var(--color-primary);
-}
-
-.text-primary-foreground {
-  color: var(--color-primary-foreground);
 }
 
 .hover\:text-primary:hover {
@@ -201,4 +520,6 @@ a {
 
 main {
   min-height: calc(100vh - 80px);
+
+
 }

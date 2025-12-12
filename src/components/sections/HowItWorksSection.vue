@@ -3,7 +3,21 @@
     class="relative py-28 overflow-hidden"
     style="background: linear-gradient(180deg, #F7D2DB 0%, #FBE8ED 100%);"
   >
-    <div class="max-w-screen-xl mx-auto px-4 space-y-24">
+    <!-- DECORATIVE DOTS -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden">
+      <!-- Top left small pink -->
+      <div class="absolute top-12 left-40 w-5 h-5 rounded-full bg-[#F4A6BA] opacity-50"></div>
+      <!-- Top right medium pink -->
+      <div class="absolute top-24 right-32 w-8 h-8 rounded-full bg-[#F4A6BA] opacity-60"></div>
+      <!-- Right middle large pink -->
+      <div class="absolute top-1/2 right-16 w-24 h-24 rounded-full bg-[#F4A6BA] opacity-40"></div>
+      <!-- Bottom left large pink -->
+      <div class="absolute bottom-24 left-16 w-20 h-20 rounded-full bg-[#F4A6BA] opacity-50"></div>
+      <!-- Bottom right small pink -->
+      <div class="absolute bottom-32 right-96 w-6 h-6 rounded-full bg-[#F4A6BA] opacity-55"></div>
+    </div>
+
+    <div class="max-w-screen-xl mx-auto px-4 space-y-24 relative z-10">
 
       <!-- MAIN CONTAINER -->
       <div
@@ -30,9 +44,9 @@
 
         <div class="grid gap-20 lg:grid-cols-2 items-center">
           <!-- LEFT -->
-          <div class="space-y-16 max-w-md">
+          <div class="space-y-6 max-w-md">
             <div
-              v-for="(step, index) in steps"
+              v-for="step in steps"
               :key="step.title"
               class="relative"
             >
@@ -61,23 +75,10 @@
                   </div>
                 </div>
               </div>
-
-              <!-- ARROW -->
-              <div
-                v-if="index < steps.length - 1"
-                class="
-                  absolute left-1/2 -translate-x-1/2
-                  -bottom-10
-                  text-white text-xl
-                  pointer-events-none
-                "
-              >
-                ↓
-              </div>
             </div>
           </div>
 
-          <!-- RIGHT IMAGE -->
+          <!-- RIGHT  IMAGE -->
           <div class="flex justify-center">
             <img
               src="@/assets/images/how-it-works.png"
@@ -101,13 +102,15 @@
             class="
               mt-4
               h-[48px] px-10
-              rounded-[14px]
+              rounded-[20px]
+              font-medium
+              transition-all
+              !bg-transparent
               !border-2 !border-[#1C337F]
-              font-onest font-[700]
-              text-[#1C337F]
-              transition-colors
-              hover:bg-[#1C337F]
-              hover:text-white
+              !text-[#1C337F]
+              hover:!bg-[#1C337F]
+              hover:!text-white
+              hover:!border-[#1C337F]
             "
           >
             Zobacz tutoriale w Akademii Pana Kajetana

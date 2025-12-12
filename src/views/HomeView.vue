@@ -1,6 +1,5 @@
 <template>
   <HeroSection />
-  <FeaturesSection />
   <AdSection variant="pink"/>
   <TravelSupportSection />
   <HowItWorksSection />
@@ -15,7 +14,6 @@
 
 <script setup>
 import HeroSection from '@/components/sections/HeroSection.vue'
-import FeaturesSection from '@/components/sections/FeaturesSection.vue'
 import AdSection from '@/components/sections/AdSection.vue'
 import TravelSupportSection from '@/components/sections/TravelSupportSection.vue'
 import HowItWorksSection from '@/components/sections/HowItWorksSection.vue'

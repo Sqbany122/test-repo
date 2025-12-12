@@ -8,11 +8,12 @@
         :class="wrapperClass"
         class="
           relative overflow-hidden
-          rounded-[28px]
-          px-10 py-10
-          md:px-14 md:py-12
-          flex items-center justify-between gap-10
+          max-w-[1214px] mx-auto
+          rounded-[24px]
+          px-12 py-12
+          flex items-center justify-between
         "
+        style="gap: 68px;"
       >
         <!-- LEFT -->
         <div class="max-w-xl">
@@ -27,13 +28,11 @@
           >
             Tylko online
           </span>
-
           <h2
             class="font-onest text-[36px] font-[700] leading-[1.2] text-white"
           >
             Kup USA Budget 3 GB
           </h2>
-
           <p
             class="mt-2
                    font-onest text-[18px]
@@ -42,24 +41,23 @@
           >
             i zyskaj dodatkowe 7 dni za darmo
           </p>
-
           <!-- BUTTON -->
           <button
             :class="buttonClass"
+            :style="buttonStyle"
             class="
               mt-6
               h-[46px] px-8
-              rounded-full
-              font-onest font-[700] text-[15px]
-
-              border-2 border-transparent
-              transition-colors duration-200
+              rounded-[20px]
+              font-medium
+              border-2
+              transition-all duration-200
+              !bg-white
             "
           >
             Sprawdź
           </button>
         </div>
-
         <!-- RIGHT -->
         <div class="hidden md:block relative">
           <div
@@ -74,19 +72,15 @@
           >
             📱 eSIM
           </div>
-
-          <div
+          <img
+            src="@/assets/images/ad-image.png"
+            alt="eSIM Card"
             class="
-              w-[240px] h-[320px]
-              rounded-[24px]
-              bg-white/10
-              backdrop-blur
-              flex items-center justify-center
-              text-white/50
+              w-[378px] h-[295px]
+              object-contain
             "
-          >
-            image
-          </div>
+            style="mix-blend-mode: luminosity;"
+          />
         </div>
       </div>
     </div>
@@ -111,30 +105,21 @@ const sectionBgClass = computed(() =>
 
 const wrapperClass = computed(() =>
   props.variant === 'pink'
-    ? 'bg-[linear-gradient(135deg,#E12B62_0%,#B51246_100%)] shadow-[0_20px_48px_rgba(0,0,0,0.35)]'
-    : 'bg-[linear-gradient(135deg,#273E8E_0%,#1C337F_100%)] shadow-[0_20px_48px_rgba(0,0,0,0.35)]'
+    ? 'bg-[linear-gradient(135deg,#DE2458_0%,#C72654_100%)] shadow-[0_20px_80px_rgba(0,0,0,0.35)]'
+    : 'bg-[linear-gradient(135deg,#273E8E_0%,#1C337F_100%)] shadow-[0_20px_80px_rgba(0,0,0,0.35)]'
 )
 
 /**
- * ✅ NEGATIVE HOVER BUTTON
+ * BUTTON WITH MAIN.CSS CLASSES
  */
 const buttonClass = computed(() =>
   props.variant === 'pink'
-    ? `
-      bg-white
-      text-[#B51246]
-
-      hover:bg-[#B51246]
-      hover:text-white
-      hover:border-white
-    `
-    : `
-      bg-white
-      text-[#1C337F]
-
-      hover:bg-[#1C337F]
-      hover:text-white
-      hover:border-white
-    `
+    ? '!text-[#B51246] hover:!bg-[#B51246] hover:!text-white !border-transparent hover:!border-white'
+    : '!text-[#1C337F] hover:!bg-[#1C337F] hover:!text-white !border-transparent hover:!border-white'
 )
+
+const buttonStyle = computed(() => ({
+  fontSize: '15px',
+  backgroundColor: props.variant === 'pink' ? '#ffffff' : '#ffffff',
+}))
 </script>

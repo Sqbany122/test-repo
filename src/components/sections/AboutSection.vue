@@ -2,7 +2,7 @@
   <section
     class="
       relative py-28
-      bg-[radial-gradient(circle_at_20%_50%,#F9F3EE_0%,#F4F6FB_45%,#FFFFFF_100%)]
+      bg-[linear-gradient(180deg,#D1D6E5_0%,#F8F3ED_100%)]
     "
   >
     <div
@@ -12,7 +12,7 @@
         md:grid-cols-2
       "
     >
-      <!-- IMAGE – ORYGINALNY KSZTAŁT PNG -->
+      <!-- IMAGE -->
       <div
         class="
           hidden md:flex
@@ -22,7 +22,7 @@
         "
       >
         <img
-          :src="aboutImage"
+          src="@/assets/images/about.png"
           alt="O nas"
           class="
             w-[420px]
@@ -112,23 +112,24 @@
           </div>
         </div>
 
-        <!-- CTA – BORDER WYMUSZONY -->
-        <UButton
+        <!-- CTA  BUTTON -->
+        <button
           class="
             h-[48px]
             px-8
-            rounded-full
-            border-2 !border-[#1C337F]
-            bg-transparent
-            font-onest font-[700]
-            text-[#1C337F]
-            hover:bg-[#1C337F]
-            hover:text-white
-            transition-colors
+            rounded-[20px]
+            font-medium
+            transition-all
+            !bg-transparent
+            !border-2 !border-[#1C337F]
+            !text-[#1C337F]
+            hover:!bg-[#1C337F]
+            hover:!text-white
+            hover:!border-[#1C337F]
           "
         >
           Dowiedz się więcej
-        </UButton>
+        </button>
 
       </div>
     </div>
@@ -137,7 +138,6 @@
 
 <script setup>
 import { ref } from 'vue'
-import aboutImage from '@/assets/images/about.png'
 
 const openIndex = ref(1)
 
@@ -173,3 +173,4 @@ const items = [
   }
 ]
 </script>
+

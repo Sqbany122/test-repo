@@ -39,7 +39,7 @@
         <!-- ITEM 1 -->
         <div class="flex flex-col items-center text-center h-full">
           <!-- IMAGE WITH AURA -->
-          <div class="relative mb-8 w-[200px] h-[200px]">
+          <div class="relative mb-8 w-[280px] h-[280px]">
             <div
               class="absolute inset-0 rounded-full bg-[#E9ECF4]"
             />
@@ -68,12 +68,11 @@
               mt-8
               h-[46px] px-8
               rounded-[14px]
-              bg-[#1C337F]
-              border-2 border-[#1C337F]
-              text-white text-sm font-[600]
-              transition-colors
-              hover:bg-transparent
-              hover:text-[#1C337F]
+              font-medium
+              transition-all
+              !bg-[#1C337F] !text-white
+              !border-2 !border-[#1C337F]
+              hover:!bg-transparent hover:!text-[#1C337F] hover:!border-[#1C337F]
             "
           >
             Sprawdź telefon
@@ -82,7 +81,7 @@
 
         <!-- ITEM 2 -->
         <div class="flex flex-col items-center text-center h-full">
-          <div class="relative mb-8 w-[200px] h-[200px]">
+          <div class="relative mb-8 w-[280px] h-[280px]">
             <div
               class="absolute inset-0 rounded-full bg-[#E9ECF4]"
             />
@@ -111,21 +110,20 @@
               mt-8
               h-[46px] px-8
               rounded-[14px]
-              bg-[#1C337F]
-              border-2 border-[#1C337F]
-              text-white text-sm font-[600]
-              transition-colors
-              hover:bg-transparent
-              hover:text-[#1C337F]
+              font-medium
+              transition-all
+              !bg-[#1C337F] !text-white
+              !border-2 !border-[#1C337F]
+              hover:!bg-transparent hover:!text-[#1C337F] hover:!border-[#1C337F]
             "
           >
             Eksploruj mapę
           </button>
         </div>
 
-        <!-- ITEM 3 -->
+        <!-- ITEM  3 -->
         <div class="flex flex-col items-center text-center h-full">
-          <div class="relative mb-8 w-[200px] h-[200px]">
+          <div class="relative mb-8 w-[280px] h-[280px]">
             <div
               class="absolute inset-0 rounded-full bg-[#E9ECF4]"
             />
@@ -154,12 +152,11 @@
               mt-8
               h-[46px] px-8
               rounded-[14px]
-              bg-[#1C337F]
-              border-2 border-[#1C337F]
-              text-white text-sm font-[600]
-              transition-colors
-              hover:bg-transparent
-              hover:text-[#1C337F]
+              font-medium
+              transition-all
+              !bg-[#1C337F] !text-white
+              !border-2 !border-[#1C337F]
+              hover:!bg-transparent hover:!text-[#1C337F] hover:!border-[#1C337F]
             "
           >
             Doładuj numer
