@@ -1,56 +1,115 @@
 <template>
     <UPageCard class="rounded-3xl">
         <div class="flex flex-col gap-6">
-            <div>
-                <h3 class="text-xl font-bold">{{ $t('configurator.step1.title') }}</h3>
-                <span class="text-muted-foreground text-sm">{{ $t('configurator.step1.description') }}</span>
-            </div>
-            <div class="flex flex-col gap-2">
-                <div class="flex flex-row items-end gap-2">
-                    <UFormField :label="$t('configurator.step1.phoneModel')" class="w-full">
-                        <UInput size="lg" class="w-full h-full"
-                            :placeholder="$t('configurator.step1.phoneModelPlaceholder')" v-model="phoneModel"
-                            @update:model-value="setPhoneModel" />
-                    </UFormField>
-                    <UButton size="lg" class="gap-4 px-2 py-0" :disabled="!phoneModel" @click="checkCompatibility">
-                        <Search class="size-4" />
-                        {{ $t('configurator.step1.check') }}
-                    </UButton>
+            <!-- TITLE WITH ICON -->
+            <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-xl bg-secondary/10 flex items-center justify-center flex-shrink-0">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M17 2H7C5.89543 2 5 2.89543 5 4V20C5 21.1046 5.89543 22 7 22H17C18.1046 22 19 21.1046 19 20V4C19 2.89543 18.1046 2 17 2Z" stroke="currentColor" class="text-secondary" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 18H12.01" stroke="currentColor" class="text-secondary" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div>
+                    <h3 class="font-onest text-[20px] font-semibold leading-[130%] text-primary">{{ $t('configurator.step1.title') }}</h3>
+                    <span class="font-onest text-[14px] font-normal leading-[150%] text-muted-foreground">{{ $t('configurator.step1.description') }}</span>
                 </div>
             </div>
-            <USeparator />
-            <div v-if="!isMobile" class="flex flex-row gap-2 items-center justify-between">
-                <div>
-                    <div class="flex flex-row gap-2 items-center">
-                        <Search class="size-5" />
-                        <h3 class="text-md">{{ $t('configurator.step1.scan') }}</h3>
+
+            <!-- INPUT WITH BUTTON -->
+            <div class="flex flex-col gap-2">
+                <label class="form-label">{{ $t('configurator.step1.phoneModel') }}</label>
+                <div class="flex flex-row gap-2">
+                    <div class="form-group w-full mb-0">
+                        <input
+                            type="text"
+                            class="input-base input-md w-full input-rounded-xl"
+                            :placeholder="$t('configurator.step1.phoneModelPlaceholder')"
+                            v-model="phoneModel"
+                            @update:model-value="setPhoneModel"
+                        />
                     </div>
-                    <span class="text-muted-foreground text-sm">{{ $t('configurator.step1.scanDescription') }}</span>
-                    <p class="text-muted-foreground text-sm">{{ $t('configurator.step1.scanStep1') }}</p>
-                    <p class="text-muted-foreground text-sm">{{ $t('configurator.step1.scanStep2') }}</p>
+                    <button
+                        type="button"
+                        :style="phoneModel ? 'border: 2px solid #1C337F;' : 'border: none;'"
+                        class="flex items-center justify-center gap-2 whitespace-nowrap h-[48px] px-6
+                               rounded-[20px]
+                               bg-transparent
+                               font-medium
+                               transition-all duration-200"
+                        :class="phoneModel
+                          ? 'text-[#1C337F] hover:bg-[#1C337F] hover:text-white cursor-pointer'
+                          : 'text-[#A4ADCB] cursor-not-allowed opacity-50'"
+                        :disabled="!phoneModel"
+                        @click="checkCompatibility"
+                    >
+                        <Search class="size-4" />
+                        <span>{{ $t('configurator.step1.check') }}</span>
+                    </button>
+                </div>
+                <span class="input-caption">{{ $t('configurator.step1.phoneModelHelper', 'np. iPhone 14 Pro, Samsung Galaxy S23') }}</span>
+            </div>
+
+            <USeparator />
+
+            <!-- SCAN SECTION - DESKTOP -->
+            <div v-if="!isMobile" class="flex flex-row gap-6 items-start justify-between">
+                <div class="flex-1">
+                    <div class="flex flex-row gap-2 items-center mb-3">
+                        <Search class="size-5 text-primary" />
+                        <h3 class="font-onest text-[16px] font-semibold leading-[150%] text-primary">{{ $t('configurator.step1.scan') }}</h3>
+                    </div>
+                    <p class="font-onest text-[14px] font-normal leading-[150%] text-muted-foreground mb-2">
+                        {{ $t('configurator.step1.scanDescription') }}
+                    </p>
+                    <ol class="list-decimal list-inside space-y-1">
+                        <li class="font-onest text-[14px] font-normal leading-[150%] text-muted-foreground">
+                            {{ $t('configurator.step1.scanStep1') }}
+                        </li>
+                        <li class="font-onest text-[14px] font-normal leading-[150%] text-muted-foreground">
+                            {{ $t('configurator.step1.scanStep2') }}
+                        </li>
+                    </ol>
                 </div>
                 <div class="flex flex-col items-center gap-2">
-                    <div class="border-2 border-muted rounded-xl p-3">
+                    <div class="border-2 border-primary-200 rounded-xl p-3 bg-white">
                         <img src="@/assets/images/qr.png" :alt="$t('configurator.step1.scan')" width="140"
                             height="140" />
                     </div>
-                    <p class="text-muted-foreground text-xs">{{ $t('configurator.step1.qrCodeText') }}</p>
+                    <p class="font-onest text-[12px] font-normal leading-[160%] text-muted-foreground text-center">
+                        {{ $t('configurator.step1.qrCodeText') }}
+                    </p>
                 </div>
             </div>
-            <div v-else class="flex flex-col gap-2">
-                <h3 class="text-sm">{{ $t('configurator.step1.detectPhone') }}</h3>
-                <UButton size="lg" class="gap-4 px-4 py-0 justify-start" variant="outline" @click="detectPhone">
-                    <Scan class="size-5" />
-                    <span class="text-sm">{{ $t('configurator.step1.detectPhoneButton') }}</span>
-                </UButton>
+
+            <!-- SCAN SECTION - MOBILE -->
+            <div v-else class="flex flex-col gap-3">
+                <h3 class="font-onest text-[16px] font-semibold leading-[150%] text-primary">{{ $t('configurator.step1.detectPhone') }}</h3>
+                <button
+                    class="input-base input-md flex items-center gap-3 justify-start hover:bg-primary-50 transition-colors"
+                    @click="detectPhone"
+                >
+                    <Scan class="size-5 text-primary" />
+                    <span class="font-onest text-[14px] font-medium text-primary">{{ $t('configurator.step1.detectPhoneButton') }}</span>
+                </button>
             </div>
+
+            <!-- INFO ALERT -->
             <div class="flex flex-col">
-                <UAlert class="bg-muted/50 py-2 px-4 text-black" :title="$t('configurator.step1.checkCompatibility')"
-                    icon="i-heroicons-information-circle-20-solid">
-                    <p class="text-muted-foreground text-sm">{{ $t('configurator.step1.checkCompatibilityDescription')
-                    }}</p>
-                </UAlert>
+                <div class="bg-primary-50 rounded-[20px] py-3 px-4 flex gap-3">
+                    <svg class="size-5 text-primary flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+                    </svg>
+                    <div>
+                        <h4 class="font-onest text-[14px] font-semibold leading-[150%] text-[#1F2937] mb-1">
+                            {{ $t('configurator.step1.checkCompatibility') }}
+                        </h4>
+                        <p class="font-onest text-[14px] font-normal leading-[150%] text-[#1F2937]">
+                            {{ $t('configurator.step1.checkCompatibilityDescription') }}
+                        </p>
+                    </div>
+                </div>
             </div>
+
             <USeparator size="xs" />
         </div>
         <slot name="footer" />

@@ -1,58 +1,106 @@
 <template>
     <UContainer class="max-w-screen-md space-y-6">
+        <!-- HEADER -->
         <div class="flex justify-between items-center">
             <div>
-                <h1 class="text-3xl font-bold">{{ $t('configurator.title') }}</h1>
-                <span class="text-muted-foreground text-sm">{{ $t('configurator.description') }}</span>
+                <h1 class="font-onest text-[30px] font-bold leading-[125%] text-primary">{{ $t('configurator.title') }}</h1>
+                <span class="font-onest text-[14px] font-normal leading-[150%] text-muted-foreground">{{ $t('configurator.description') }}</span>
             </div>
-            <div v-show="step < 4" class="flex items-center gap-2">
-                <div class="flex items-center gap-2">
-                    <div class="size-10 rounded-2xl flex items-center justify-center"
-                        :class="step >= 1 ? 'bg-success' : 'bg-primary'">
-                        <span class=" text-white text-lg">1</span>
+
+            <!-- STEP INDICATORS -->
+            <div v-show="step < 4" class="flex items-center gap-[2px]">
+                <div class="flex items-center gap-[2px]">
+                    <div class="w-[38px] h-[33px] rounded-[24px] flex items-center justify-center"
+                        :class="step >= 1 ? 'bg-[#495B98]' : 'bg-[#1C337F]'">
+                        <span class="font-onest font-normal"
+                            :class="step >= 1 ? 'text-white text-[14px] leading-[150%]' : 'text-white text-[16px] font-semibold'">1</span>
                     </div>
                     <Ellipsis class="size-4 text-muted-foreground" />
                 </div>
-                <div class="flex items-center gap-2">
-                    <div class="size-10 rounded-2xl flex items-center justify-center"
-                        :class="step >= 2 ? 'bg-success' : step < 1 ? 'bg-muted' : 'bg-primary'">
-                        <span class="text-white text-lg">2</span>
+                <div class="flex items-center gap-[2px]">
+                    <div class="w-[41px] h-[33px] rounded-[24px] flex items-center justify-center"
+                        :class="step >= 2 ? 'bg-[#495B98]' : step < 1 ? 'bg-white border border-[#7684B2]' : 'bg-[#1C337F]'">
+                        <span class="font-onest font-normal"
+                            :class="step >= 2 ? 'text-white text-[14px] leading-[150%]' : step < 1 ? 'text-[#7684B2] text-[14px] leading-[150%]' : 'text-white text-[16px] font-semibold'">2</span>
                     </div>
                     <Ellipsis class="size-4 text-muted-foreground" />
                 </div>
-                <div class="flex items-center gap-2">
-                    <div class="size-10 rounded-2xl flex items-center justify-center"
-                        :class="step >= 3 ? 'bg-success' : step < 2 ? 'bg-muted' : 'bg-primary'">
-                        <span class="text-white text-lg">3</span>
+                <div class="flex items-center gap-[2px]">
+                    <div class="w-[41px] h-[33px] rounded-[24px] flex items-center justify-center"
+                        :class="step >= 3 ? 'bg-[#495B98]' : step < 2 ? 'bg-white border border-[#7684B2]' : 'bg-[#1C337F]'">
+                        <span class="font-onest font-normal"
+                            :class="step >= 3 ? 'text-white text-[14px] leading-[150%]' : step < 2 ? 'text-[#7684B2] text-[14px] leading-[150%]' : 'text-white text-[16px] font-semibold'">3</span>
                     </div>
                     <Ellipsis class="size-4 text-muted-foreground" />
                 </div>
-                <div class="flex items-center gap-2">
-                    <div class="size-10 rounded-2xl flex items-center justify-center"
-                        :class="step >= 4 ? 'bg-success' : step < 3 ? 'bg-muted' : 'bg-primary'">
-                        <span class="text-white text-lg">4</span>
+                <div class="flex items-center gap-[2px]">
+                    <div class="w-[41px] h-[33px] rounded-[24px] flex items-center justify-center"
+                        :class="step >= 4 ? 'bg-[#495B98]' : step < 3 ? 'bg-white border border-[#7684B2]' : 'bg-[#1C337F]'">
+                        <span class="font-onest font-normal"
+                            :class="step >= 4 ? 'text-white text-[14px] leading-[150%]' : step < 3 ? 'text-[#7684B2] text-[14px] leading-[150%]' : 'text-white text-[16px] font-semibold'">4</span>
                     </div>
                 </div>
             </div>
         </div>
+
+        <!-- STEP CONTENT -->
         <div>
             <component :is="currentStep.component">
                 <template #footer>
                     <!-- Show navigation footer for steps 0-3, hide on summary (step 4) -->
                     <div v-if="step < 4" class="flex items-center justify-between gap-2">
-                        <UButton v-if="step === 0" variant="outline" @click="router.push('/')">
+                        <!-- BACK / CLOSE BUTTON -->
+                        <button
+                            v-if="step === 0"
+                            type="button"
+                            style="border: 2px solid #1C337F;"
+                            class="flex items-center justify-center gap-2 h-[48px] px-6
+                                   rounded-[20px]
+                                   bg-transparent
+                                   text-[#1C337F]
+                                   hover:bg-[#1C337F] hover:text-white
+                                   font-medium
+                                   transition-all duration-200
+                                   cursor-pointer"
+                            @click="router.push('/')"
+                        >
                             {{ $t('configurator.close') }}
-                        </UButton>
-                        <UButton v-else @click="previousStep" variant="outline">
+                        </button>
+                        <button
+                            v-else
+                            type="button"
+                            style="border: 2px solid #1C337F;"
+                            class="flex items-center justify-center gap-2 h-[48px] px-6
+                                   rounded-[20px]
+                                   bg-transparent
+                                   text-[#1C337F]
+                                   hover:bg-[#1C337F] hover:text-white
+                                   font-medium
+                                   transition-all duration-200
+                                   cursor-pointer"
+                            @click="previousStep"
+                        >
                             <ArrowLeft class="size-4" />
                             {{ $t('configurator.back') }}
-                        </UButton>
+                        </button>
+
+                        <!-- NEXT BUTTON -->
                         <div class="flex items-center gap-2">
-                            <!-- Show validation message if step is invalid -->
-                            <UButton @click="nextStep" :disabled="isNextButtonDisabled">
+                            <button
+                                type="button"
+                                class="flex items-center justify-center gap-2 h-[48px] px-6
+                                       rounded-[20px]
+                                       font-medium
+                                       transition-all duration-200"
+                                :class="isNextButtonDisabled
+                                    ? 'bg-[#D1D6E5] text-[#A4ADCB] cursor-not-allowed border-none'
+                                    : 'bg-[#1C337F] text-white hover:bg-[#162865] active:bg-[#132358] cursor-pointer hover:shadow-[0_2px_8px_rgba(28,51,127,0.3)]'"
+                                :disabled="isNextButtonDisabled"
+                                @click="nextStep"
+                            >
                                 {{ nextButtonText }}
-                                <ArrowRight class="size-4 ml-2" />
-                            </UButton>
+                                <ArrowRight class="size-4" />
+                            </button>
                         </div>
                     </div>
                 </template>

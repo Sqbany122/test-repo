@@ -39,15 +39,7 @@
       <div class="space-y-10">
 
         <!-- TITLE -->
-        <h2
-          class="
-            font-onest
-            text-[40px]
-            font-[700]
-            leading-[1.2]
-            text-[#1C337F]
-          "
-        >
+        <h2 class="text-h2 text-primary">
           Dowiedz się więcej o nas
         </h2>
 
@@ -58,10 +50,12 @@
             :key="item.title"
             class="
               bg-white
-              rounded-[20px]
+              rounded-xl
               px-6 py-5
               shadow-[0_12px_32px_rgba(28,51,127,0.12)]
               cursor-pointer
+              transition-all
+              hover:shadow-[0_16px_40px_rgba(28,51,127,0.16)]
             "
             @click="toggle(index)"
           >
@@ -70,8 +64,10 @@
                 class="
                   font-onest
                   text-[16px]
-                  font-[700]
-                  text-[#1C337F]
+                  font-semibold
+                  leading-[24px]
+                  tracking-[-0.31px]
+                  text-primary
                 "
               >
                 {{ item.title }}
@@ -79,7 +75,7 @@
 
               <span
                 class="
-                  text-[#1C337F]
+                  text-primary
                   transition-transform duration-300
                 "
                 :class="{ 'rotate-180': openIndex === index }"
@@ -100,9 +96,12 @@
               <p
                 class="
                   overflow-hidden
-                  text-[14px]
-                  leading-[22px]
-                  text-[#1C337F]/70
+                  font-onest
+                  text-[16px]
+                  font-normal
+                  leading-[20px]
+                  tracking-[-0.15px]
+                  text-[#1C337F]
                   max-w-xl
                 "
               >
@@ -173,4 +172,3 @@ const items = [
   }
 ]
 </script>
-

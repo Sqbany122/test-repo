@@ -2,19 +2,32 @@
     <UPageCard class="rounded-3xl">
         <div>
             <div class="flex flex-col gap-6">
+                <!-- TITLE -->
                 <div>
-                    <h3 class="text-xl font-bold">{{ $t('configurator.step4.title') }}</h3>
-                    <span class="text-muted-foreground text-sm">{{ $t('configurator.step4.description') }}</span>
+                    <h3 class="font-onest text-[20px] font-semibold leading-[130%] text-primary">{{ $t('configurator.step4.title') }}</h3>
+                    <span class="font-onest text-[14px] font-normal leading-[150%] text-muted-foreground">{{ $t('configurator.step4.description') }}</span>
                 </div>
+
+                <!-- IMPORTANT FUNCTIONS CHECKBOXES -->
                 <div class="grid grid-cols-2 gap-3">
                     <UCheckbox v-for="item in importantFunctionsItems" variant="card" class="w-full cursor-pointer"
                         :label="item.label" :description="item.description"
                         :model-value="selectedImportantFunctions.includes(item.value)"
                         @update:model-value="toggleImportantFunction(item)" />
                 </div>
+
+                <!-- INFO ALERT -->
                 <div class="flex flex-col gap-2">
-                    <UAlert variant="subtle" class="py-2 px-4 text-black"
-                        :title="$t('configurator.step4.selectImportantFunctionsDescription')" />
+                    <div class="bg-primary-50 rounded-[20px] py-3 px-4 flex gap-3">
+                        <svg class="size-5 text-primary flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+                        </svg>
+                        <div>
+                            <p class="font-onest text-[14px] font-normal leading-[150%] text-[#1F2937]">
+                                {{ $t('configurator.step4.selectImportantFunctionsDescription') }}
+                            </p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -50,11 +63,13 @@ const importantFunctionsItems = computed(() => {
 const toggleImportantFunction = (item) => {
     const currentSelection = [...selectedImportantFunctions.value]
     const index = currentSelection.indexOf(item.value)
+
     if (index > -1) {
         currentSelection.splice(index, 1)
     } else {
         currentSelection.push(item.value)
     }
+
     selectedImportantFunctions.value = currentSelection
 }
 </script>

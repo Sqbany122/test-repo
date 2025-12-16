@@ -1,8 +1,5 @@
 <template>
-  <footer
-    class="text-white"
-    style="background: linear-gradient(180deg, #495B98 0%, #192D72 100%);"
-  >
+  <footer class="text-white bg-gradient-primary">
     <div class="max-w-[1920px] mx-auto px-[264px] py-16 space-y-12">
       <!-- TOP -->
       <div
@@ -10,7 +7,7 @@
                md:flex-row md:items-center md:justify-between"
       >
         <img src="@/assets/images/logo-white.png" alt="KartySimusa" class="h-8" />
-        <div class="flex flex-wrap items-center gap-6 text-sm text-white/80">
+        <div class="flex flex-wrap items-center gap-6 text-body-small text-white/80">
           <div class="flex items-center gap-2">
             📞 +48 123 456 789
           </div>
@@ -27,11 +24,10 @@
           </a>
         </div>
       </div>
-
       <!-- LINKS -->
-      <div class="grid gap-12 md:grid-cols-4 text-sm">
+      <div class="grid gap-12 md:grid-cols-4 text-body-small">
         <div>
-          <h3 class="font-medium mb-4">Pomoc</h3>
+          <h3 class="text-subtitle-3 mb-4">Pomoc</h3>
           <ul class="space-y-2 text-white/70">
             <li><a href="#" class="hover:text-white transition-colors">FAQ</a></li>
             <li><a href="#" class="hover:text-white transition-colors">Akademia Pana Kajetana</a></li>
@@ -40,7 +36,7 @@
           </ul>
         </div>
         <div>
-          <h3 class="font-medium mb-4">Zakupy</h3>
+          <h3 class="text-subtitle-3 mb-4">Zakupy</h3>
           <ul class="space-y-2 text-white/70">
             <li><a href="#" class="hover:text-white transition-colors">Sklep</a></li>
             <li><a href="#" class="hover:text-white transition-colors">Promocje</a></li>
@@ -49,7 +45,7 @@
           </ul>
         </div>
         <div>
-          <h3 class="font-medium mb-4">Informacje</h3>
+          <h3 class="text-subtitle-3 mb-4">Informacje</h3>
           <ul class="space-y-2 text-white/70">
             <li><a href="#" class="hover:text-white transition-colors">Opinie klientów</a></li>
             <li><a href="#" class="hover:text-white transition-colors">Regulamin</a></li>
@@ -59,7 +55,7 @@
         </div>
         <div class="space-y-8">
           <div>
-            <h3 class="font-medium mb-3">
+            <h3 class="text-subtitle-3 mb-3">
               Bezpieczne płatności od:
             </h3>
             <div class="flex gap-3">
@@ -69,16 +65,15 @@
             </div>
           </div>
           <div>
-            <h3 class="font-medium mb-3">
+            <h3 class="text-subtitle-3 mb-3">
               Karty dostarcza:
             </h3>
             <div class="h-8 w-20 rounded-xl bg-white" />
           </div>
         </div>
       </div>
-
       <!-- BOTTOM -->
-      <div class="pt-6 border-t border-white text-xs text-white/60">
+      <div class="pt-6 border-t border-white text-label-extra-small text-white/60">
         © 2025 KartySIMusa.pl. Wszystkie prawa zastrzeżone.
       </div>
     </div>

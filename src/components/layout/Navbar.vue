@@ -6,7 +6,7 @@
                rounded-[48px]
                h-[90px] px-6
                flex items-center justify-between gap-6
-               border border-[#D1D6E5]"
+               border border-primary-200"
         style="box-shadow: 0px 0px 40px 4px rgba(28, 51, 127, 0.1);"
       >
         <!-- LOGO -->
@@ -15,7 +15,7 @@
         </RouterLink>
 
         <!-- NAV LINKS - Desktop -->
-        <nav class="hidden lg:flex items-center gap-6 text-base font-medium text-primary ml-8">
+        <nav class="hidden lg:flex items-center gap-6 text-body-base text-primary ml-8">
           <RouterLink
             to="/products"
             class="hover:text-primary/80 transition-colors"
@@ -45,13 +45,13 @@
         <!-- RIGHT ACTIONS -->
         <div class="hidden lg:flex items-center gap-4 ml-auto">
           <!-- HELP -->
-          <div class="flex items-center gap-2 text-sm text-primary">
+          <div class="flex items-center gap-2 text-primary">
             <div class="w-6 h-6 rounded-full border-2 border-secondary flex items-center justify-center flex-shrink-0">
               <HelpCircle class="h-4 w-4 text-secondary" />
             </div>
             <div class="leading-tight">
-              <div class="font-medium text-sm">Masz pytanie?</div>
-              <div class="text-xs text-primary">
+              <div class="text-body-base font-semibold">Masz pytanie?</div>
+              <div class="text-body-small font-medium" style="line-height: 120%;">
                 Zadzwoń +48 000 000 000
               </div>
             </div>
@@ -59,7 +59,8 @@
 
           <!-- CTA -->
           <button
-            class="rounded-[20px] px-8 py-3 bg-primary text-white hover:bg-primary/90 transition-colors font-medium text-base"
+            class="rounded-[20px] px-8 py-3 bg-primary text-white hover:bg-primary/90 transition-colors font-bold"
+            style="font-size: 16px; line-height: 150%; letter-spacing: 1%;"
           >
             Dodaduj
           </button>
@@ -80,13 +81,13 @@
                 v-if="isSearchOpen"
                 class="absolute top-full right-0 mt-4 w-80 bg-white rounded-2xl shadow-xl border border-gray-200 p-4 z-50"
               >
-                <form @submit.prevent="handleSearch" class="flex gap-2">
+                <form @submit.prevent="handleSearch" class="input-group">
                   <input
                     ref="searchInput"
                     v-model="searchQuery"
                     type="text"
                     placeholder="Szukaj produktów..."
-                    class="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm"
+                    class="input-base input-md flex-1"
                   />
                   <button
                     type="submit"
@@ -107,14 +108,14 @@
               aria-label="Konto"
             >
               <User class="h-5 w-5" />
+              <!-- Tylko czerwona kropka, bez liczby -->
               <span
                 v-if="userNotifications > 0"
                 class="absolute top-0 right-0
-                       bg-secondary text-white text-[10px] font-bold
-                       h-4 min-w-[16px] px-1
-                       rounded-full flex items-center justify-center"
+                       bg-secondary
+                       h-3 w-3
+                       rounded-full"
               >
-                {{ userNotifications }}
               </span>
             </button>
 
@@ -125,14 +126,14 @@
                 class="absolute top-full right-0 mt-4 w-56 bg-white rounded-2xl shadow-xl border border-gray-200 overflow-hidden z-50"
               >
                 <div class="px-4 py-3 border-b border-gray-200 bg-gray-50">
-                  <p class="text-xs text-gray-500">Witaj ponownie!</p>
-                  <p class="text-sm font-medium text-primary">user@example.com</p>
+                  <p class="text-label-extra-small text-gray-500">Witaj ponownie!</p>
+                  <p class="text-body-small font-medium text-primary">user@example.com</p>
                 </div>
                 <ul class="py-2">
                   <li>
                     <RouterLink
                       to="/account"
-                      class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
+                      class="block px-4 py-2 text-body-small text-gray-700 hover:bg-gray-50 transition-colors"
                       @click="closeUserMenu"
                     >
                       Moje konto
@@ -141,7 +142,7 @@
                   <li>
                     <RouterLink
                       to="/orders"
-                      class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
+                      class="block px-4 py-2 text-body-small text-gray-700 hover:bg-gray-50 transition-colors"
                       @click="closeUserMenu"
                     >
                       Zamówienia
@@ -150,7 +151,7 @@
                   <li>
                     <RouterLink
                       to="/wishlist"
-                      class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
+                      class="block px-4 py-2 text-body-small text-gray-700 hover:bg-gray-50 transition-colors"
                       @click="closeUserMenu"
                     >
                       Lista życzeń
@@ -159,7 +160,7 @@
                   <li class="border-t border-gray-200 mt-2 pt-2">
                     <button
                       @click="handleLogout"
-                      class="block w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition-colors"
+                      class="block w-full text-left px-4 py-2 text-body-small text-red-600 hover:bg-red-50 transition-colors"
                     >
                       Wyloguj się
                     </button>
@@ -180,9 +181,10 @@
               <span
                 v-if="cartItemsCount > 0"
                 class="absolute top-0 right-0
-                       bg-secondary text-white text-[10px] font-bold
+                       bg-secondary text-white font-semibold
                        h-4 min-w-[16px] px-1
                        rounded-full flex items-center justify-center"
+                style="font-size: 12px; line-height: 130%;"
               >
                 {{ cartItemsCount }}
               </span>
@@ -197,7 +199,7 @@
                 <!-- Empty Cart -->
                 <div v-if="cartItems.length === 0" class="p-8 text-center">
                   <ShoppingCart class="h-12 w-12 mx-auto text-gray-300 mb-3" />
-                  <p class="text-gray-600 text-sm">Twój koszyk jest pusty</p>
+                  <p class="text-gray-600 text-body-small">Twój koszyk jest pusty</p>
                 </div>
 
                 <!-- Cart Items -->
@@ -214,13 +216,13 @@
                         class="w-16 h-16 object-cover rounded-lg flex-shrink-0"
                       />
                       <div class="flex-1 min-w-0">
-                        <h4 class="text-sm font-medium text-gray-900 truncate">
+                        <h4 class="text-body-small font-medium text-gray-900 truncate">
                           {{ item.name }}
                         </h4>
-                        <p class="text-xs text-gray-500 mt-1">
+                        <p class="text-label-extra-small text-gray-500 mt-1">
                           Ilość: {{ item.quantity }}
                         </p>
-                        <p class="text-sm font-semibold text-primary mt-1">
+                        <p class="text-body-small font-semibold text-primary mt-1">
                           {{ formatPrice(item.price * item.quantity) }}
                         </p>
                       </div>
@@ -236,15 +238,15 @@
 
                   <!-- Cart Summary -->
                   <div class="border-t border-gray-200 bg-gray-50 p-4 space-y-3">
-                    <div class="flex justify-between items-center text-sm">
+                    <div class="flex justify-between items-center text-body-small">
                       <span class="text-gray-600">Suma częściowa:</span>
                       <span class="font-medium">{{ formatPrice(subtotal) }}</span>
                     </div>
-                    <div class="flex justify-between items-center text-sm">
+                    <div class="flex justify-between items-center text-body-small">
                       <span class="text-gray-600">Dostawa:</span>
                       <span class="font-medium">{{ formatPrice(shipping) }}</span>
                     </div>
-                    <div class="flex justify-between items-center text-base font-bold border-t border-gray-300 pt-3">
+                    <div class="flex justify-between items-center text-body-base font-bold border-t border-gray-300 pt-3">
                       <span>Razem:</span>
                       <span class="text-primary">{{ formatPrice(total) }}</span>
                     </div>
@@ -282,36 +284,36 @@
         <nav class="p-6 space-y-1">
           <RouterLink
             to="/products"
-            class="block py-3 px-4 text-primary hover:bg-gray-50 rounded-xl transition-colors font-medium"
+            class="block py-3 px-4 text-primary hover:bg-gray-50 rounded-xl transition-colors text-body-base font-medium"
             @click="closeMobileMenu"
           >
             Sklep
           </RouterLink>
           <RouterLink
             to="/promotions"
-            class="block py-3 px-4 text-primary hover:bg-gray-50 rounded-xl transition-colors font-medium"
+            class="block py-3 px-4 text-primary hover:bg-gray-50 rounded-xl transition-colors text-body-base font-medium"
             @click="closeMobileMenu"
           >
             Promocje
           </RouterLink>
           <RouterLink
             to="/faq"
-            class="block py-3 px-4 text-primary hover:bg-gray-50 rounded-xl transition-colors font-medium"
+            class="block py-3 px-4 text-primary hover:bg-gray-50 rounded-xl transition-colors text-body-base font-medium"
             @click="closeMobileMenu"
           >
             FAQ
           </RouterLink>
           <RouterLink
             to="/contact"
-            class="block py-3 px-4 text-primary hover:bg-gray-50 rounded-xl transition-colors font-medium"
+            class="block py-3 px-4 text-primary hover:bg-gray-50 rounded-xl transition-colors text-body-base font-medium"
             @click="closeMobileMenu"
           >
             Kontakt
           </RouterLink>
           <div class="border-t border-gray-200 my-4"></div>
           <div class="px-4 py-3 bg-gray-50 rounded-xl">
-            <p class="text-xs text-gray-500 mb-1">Potrzebujesz pomocy?</p>
-            <p class="text-sm font-medium text-primary">+48 000 000 000</p>
+            <p class="text-label-extra-small text-gray-500 mb-1">Potrzebujesz pomocy?</p>
+            <p class="text-body-small font-medium text-primary">+48 000 000 000</p>
           </div>
         </nav>
       </div>

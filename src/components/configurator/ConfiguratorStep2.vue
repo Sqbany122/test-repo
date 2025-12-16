@@ -2,12 +2,15 @@
     <UPageCard class="rounded-3xl">
         <div>
             <div class="flex flex-col gap-6">
+                <!-- TITLE -->
                 <div>
-                    <h3 class="text-xl font-bold">{{ $t('configurator.step2.title') }}</h3>
-                    <span class="text-muted-foreground text-sm">{{ $t('configurator.step2.description') }}</span>
+                    <h3 class="font-onest text-[20px] font-semibold leading-[130%] text-primary">{{ $t('configurator.step2.title') }}</h3>
+                    <span class="font-onest text-[14px] font-normal leading-[150%] text-muted-foreground">{{ $t('configurator.step2.description') }}</span>
                 </div>
-                <div v-if="selectedCountries.length > 0" class="flex flex-col gap-2 bg-muted rounded-xl p-4">
-                    <h3 class="text-sm text-muted-foreground">{{ $t('configurator.step2.selectedCountries') }} ({{
+
+                <!-- SELECTED COUNTRIES -->
+                <div v-if="selectedCountries.length > 0" class="flex flex-col gap-2 bg-primary-50 rounded-xl p-4">
+                    <h3 class="font-onest text-[14px] font-medium text-primary">{{ $t('configurator.step2.selectedCountries') }} ({{
                         selectedCountries.length }}):</h3>
                     <div class="flex flex-row gap-2 flex-wrap">
                         <UBadge v-for="item in selectedCountriesLabels" :key="item.value" color="primary"
@@ -17,8 +20,10 @@
                         </UBadge>
                     </div>
                 </div>
+
+                <!-- POPULAR DIRECTIONS -->
                 <div class="flex flex-col gap-2">
-                    <h3 class="text-md font-bold">{{ $t('configurator.step2.mostPopularDirections') }}</h3>
+                    <h3 class="font-onest text-[16px] font-semibold leading-[150%] text-primary">{{ $t('configurator.step2.mostPopularDirections') }}</h3>
                     <div class="grid grid-cols-2 gap-3">
                         <UCheckbox v-for="item in items.filter(item => item.popular)" :key="item.value" variant="card"
                             class="w-full cursor-pointer" :label="item.label"
@@ -26,58 +31,89 @@
                             @update:model-value="toggleItem(item)" />
                     </div>
                 </div>
+
                 <USeparator :label="$t('configurator.step2.or')" :ui="{
                     label: 'text-lg font-semibold'
                 }" />
+
+                <!-- ALL COUNTRIES -->
                 <div class="flex flex-col gap-2">
-                    <h3 class="text-sm font-bold">{{ $t('configurator.step2.allCountries') }} ({{ items.length }})</h3>
+                    <h3 class="font-onest text-[14px] font-semibold text-primary">{{ $t('configurator.step2.allCountries') }} ({{ items.length }})</h3>
                     <div class="flex items-center flex-col gap-2">
-                        <UInput size="lg" class="w-full rounded-md" placeholder="Szukaj kraju" variant="subtle"
-                            v-model="searchQuery">
-                            <template #leading>
-                                <Search class="size-4 text-muted-foreground" />
-                            </template>
-                        </UInput>
+                        <!-- SEARCH INPUT -->
+                        <div class="input-icon-wrapper w-full">
+                            <span class="input-leading-icon">
+                                <Search class="size-4" />
+                            </span>
+                            <input
+                                type="text"
+                                class="input-base input-md input-has-leading-icon w-full input-rounded-xl"
+                                placeholder="Szukaj kraju"
+                                v-model="searchQuery"
+                            />
+                        </div>
+
+                        <!-- SEARCH RESULTS -->
                         <div v-if="searchQuery.length > 0 && items.some(item => item.label.toLowerCase().includes(searchQuery.toLowerCase()))"
-                            class="w-full border rounded-md p-1 overflow-y-auto max-h-[200px]">
+                            class="w-full border border-primary-200 rounded-xl p-1 overflow-y-auto max-h-[200px]">
                             <div class="flex flex-col px-2 gap-1">
                                 <div v-for="item in items.filter(item => item.label.toLowerCase().includes(searchQuery.toLowerCase()))"
                                     :key="item.value" @click="addItem(item)"
                                     :class="selectedCountries.includes(item.value)
-                                        ? 'flex flex-row items-center gap-2 bg-muted rounded-md py-2 px-2 w-full'
-                                        : 'flex flex-row items-center gap-2 hover:bg-muted cursor-pointer rounded-md py-2 px-2 w-full'">
+                                        ? 'flex flex-row items-center gap-2 bg-primary-50 rounded-lg py-2 px-2 w-full'
+                                        : 'flex flex-row items-center gap-2 hover:bg-primary-50 cursor-pointer rounded-lg py-2 px-2 w-full transition-colors'">
                                     <CircleCheck class="size-4 text-primary flex-shrink-0"
                                         v-if="selectedCountries.includes(item.value)" />
-                                    <span class="text-sm">{{ item.label }}</span>
+                                    <span class="font-onest text-[14px] text-primary">{{ item.label }}</span>
                                 </div>
                             </div>
                         </div>
+
+                        <!-- NO RESULTS -->
                         <div v-else-if="searchQuery.length > 0 && !items.some(item => item.label.toLowerCase().includes(searchQuery.toLowerCase()))"
-                            class="w-full border rounded-md p-4 flex items-center justify-center">
-                            <span class="text-sm text-muted-foreground">{{ $t('configurator.step2.noCountriesFound')
+                            class="w-full border border-primary-200 rounded-xl p-4 flex items-center justify-center">
+                            <span class="font-onest text-[14px] text-muted-foreground">{{ $t('configurator.step2.noCountriesFound')
                             }}</span>
                         </div>
                     </div>
                 </div>
+
+                <!-- USA SPECIFIC -->
                 <div v-show="selectedCountries.includes(15)" class="flex flex-col gap-2">
                     <div class="flex flex-row gap-2 items-center">
-                        <Info class="size-4" />
-                        <h3 class="text-sm">{{ $t('configurator.step2.whereYouPlanToUseTheCardInUSA') }}</h3>
+                        <Info class="size-4 text-primary" />
+                        <h3 class="font-onest text-[14px] font-medium text-primary">{{ $t('configurator.step2.whereYouPlanToUseTheCardInUSA') }}</h3>
                     </div>
                     <div class="flex flex-col">
                         <URadioGroup color="primary" variant="card" default-value="pro" class="w-full rounded-xl"
                             :items="whereItems" @update:model-value="setSelectedWhereUsage" />
                     </div>
-                    <UAlert color="info" variant="subtle"
-                        :title="$t('configurator.step2.selectAreaTypeToGetTheBestRecommendationsForUSA')">
+                    <div class="bg-primary-50 rounded-[20px] py-3 px-4 flex gap-3">
+                        <svg class="size-5 text-primary flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+                        </svg>
+                        <div>
+                            <h4 class="font-onest text-[14px] font-semibold leading-[150%] text-[#1F2937]">
+                                {{ $t('configurator.step2.selectAreaTypeToGetTheBestRecommendationsForUSA') }}
+                            </h4>
+                        </div>
+                    </div>
+                </div>
 
-                    </UAlert>
-                </div>
+                <!-- INFO ALERT -->
                 <div class="flex flex-row gap-2">
-                    <UAlert class="bg-muted py-2 px-4 text-muted-foreground"
-                        :title="$t('configurator.step2.youCanSelectMultipleCountriesShowCardsWorkingInAllSelectedLocations')">
-                    </UAlert>
+                    <div class="bg-primary-50 rounded-[20px] py-3 px-4 flex gap-3 w-full">
+                        <svg class="size-5 text-primary flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+                        </svg>
+                        <div>
+                            <p class="font-onest text-[14px] font-normal leading-[150%] text-[#1F2937]">
+                                {{ $t('configurator.step2.youCanSelectMultipleCountriesShowCardsWorkingInAllSelectedLocations') }}
+                            </p>
+                        </div>
+                    </div>
                 </div>
+
                 <USeparator size="sm" />
             </div>
         </div>
