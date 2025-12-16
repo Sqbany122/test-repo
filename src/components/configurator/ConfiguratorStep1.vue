@@ -1,6 +1,7 @@
 <template>
-    <UPageCard class="rounded-3xl">
-        <div class="flex flex-col gap-6">
+    <div>
+        <UPageCard class="rounded-[32px]">
+            <div class="flex flex-col gap-6">
             <!-- TITLE WITH ICON -->
             <div class="flex items-start gap-3">
                 <div class="w-10 h-10 rounded-xl bg-secondary/10 flex items-center justify-center flex-shrink-0">
@@ -10,7 +11,7 @@
                     </svg>
                 </div>
                 <div>
-                    <h3 class="font-onest text-[20px] font-semibold leading-[130%] text-primary">{{ $t('configurator.step1.title') }}</h3>
+                    <h3 class="font-onest text-[24px] font-bold leading-[130%] text-[#1C337F]">{{ $t('configurator.step1.title') }}</h3>
                     <span class="font-onest text-[14px] font-normal leading-[150%] text-muted-foreground">{{ $t('configurator.step1.description') }}</span>
                 </div>
             </div>
@@ -49,31 +50,33 @@
                 <span class="input-caption">{{ $t('configurator.step1.phoneModelHelper', 'np. iPhone 14 Pro, Samsung Galaxy S23') }}</span>
             </div>
 
-            <USeparator />
+            <!-- SEPARATOR with "lub" text -->
+            <div class="relative flex items-center">
+                <div class="flex-1 border-t border-[#E5E7EB]"></div>
+                <span class="px-4 font-onest text-[14px] font-normal leading-[150%] text-muted-foreground">lub</span>
+                <div class="flex-1 border-t border-[#E5E7EB]"></div>
+            </div>
 
             <!-- SCAN SECTION - DESKTOP -->
             <div v-if="!isMobile" class="flex flex-row gap-6 items-start justify-between">
                 <div class="flex-1">
-                    <div class="flex flex-row gap-2 items-center mb-3">
-                        <Search class="size-5 text-primary" />
-                        <h3 class="font-onest text-[16px] font-semibold leading-[150%] text-primary">{{ $t('configurator.step1.scan') }}</h3>
-                    </div>
-                    <p class="font-onest text-[14px] font-normal leading-[150%] text-muted-foreground mb-2">
+                    <h3 class="font-onest text-[18px] font-bold leading-[135%] text-[#1C337F] mb-3">{{ $t('configurator.step1.scan') }}</h3>
+                    <p class="font-onest text-[16px] font-normal leading-[150%] text-[#374151] mb-2">
                         {{ $t('configurator.step1.scanDescription') }}
                     </p>
                     <ol class="list-decimal list-inside space-y-1">
-                        <li class="font-onest text-[14px] font-normal leading-[150%] text-muted-foreground">
+                        <li class="font-onest text-[16px] font-normal leading-[150%] text-[#374151]">
                             {{ $t('configurator.step1.scanStep1') }}
                         </li>
-                        <li class="font-onest text-[14px] font-normal leading-[150%] text-muted-foreground">
+                        <li class="font-onest text-[16px] font-normal leading-[150%] text-[#374151]">
                             {{ $t('configurator.step1.scanStep2') }}
                         </li>
                     </ol>
                 </div>
                 <div class="flex flex-col items-center gap-2">
-                    <div class="border-2 border-primary-200 rounded-xl p-3 bg-white">
-                        <img src="@/assets/images/qr.png" :alt="$t('configurator.step1.scan')" width="140"
-                            height="140" />
+                    <!-- QR CODE CONTAINER - 178px width, 180px height, 24px radius, 1px border #D1D6E5, padding 18px -->
+                    <div class="w-[178px] h-[180px] rounded-[24px] border border-[#D1D6E5] bg-white pt-[18px] pr-[18px] pb-[2px] pl-[18px] flex items-start justify-center">
+                        <img src="@/assets/images/qr.png" :alt="$t('configurator.step1.scan')" width="140" height="140" class="block" />
                     </div>
                     <p class="font-onest text-[12px] font-normal leading-[160%] text-muted-foreground text-center">
                         {{ $t('configurator.step1.qrCodeText') }}
@@ -95,8 +98,8 @@
 
             <!-- INFO ALERT -->
             <div class="flex flex-col">
-                <div class="bg-primary-50 rounded-[20px] py-3 px-4 flex gap-3">
-                    <svg class="size-5 text-primary flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                <div class="bg-[#F9F5F0] rounded-xl py-[10px] px-3 flex gap-1">
+                    <svg class="size-5 text-primary flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                         <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
                     </svg>
                     <div>
@@ -109,11 +112,21 @@
                     </div>
                 </div>
             </div>
-
-            <USeparator size="xs" />
         </div>
-        <slot name="footer" />
-    </UPageCard>
+        </UPageCard>
+
+        <!-- FOOTER IN SEPARATE CARD -->
+        <UPageCard class="rounded-[32px] mt-4">
+            <div class="flex items-start justify-between gap-4">
+                <div>
+                    <slot name="footer-left" />
+                </div>
+                <div>
+                    <slot name="footer-right" />
+                </div>
+            </div>
+        </UPageCard>
+    </div>
 </template>
 
 <script setup>

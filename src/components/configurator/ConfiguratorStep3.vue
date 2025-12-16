@@ -1,6 +1,7 @@
 <template>
-    <UPageCard class="rounded-3xl">
-        <div>
+    <div>
+        <UPageCard class="rounded-[32px]">
+            <div>
             <div class="flex flex-col gap-6">
                 <!-- TITLE -->
                 <div>
@@ -15,8 +16,8 @@
                         class="w-full border border-primary-200 rounded-[20px] p-4" :model-value="withoutDate"
                         @update:model-value="toggleWithoutDate" />
 
-                    <div v-if="withoutDate" class="bg-primary-50 rounded-[20px] py-3 px-4 flex gap-3">
-                        <svg class="size-5 text-primary flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                    <div v-if="withoutDate" class="bg-[#F9F5F0] rounded-xl py-[10px] px-3 flex gap-1">
+                        <svg class="size-5 text-primary flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                             <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
                         </svg>
                         <div>
@@ -54,15 +55,15 @@
                         </UButton>
 
                         <template #content>
-                            <div class="w-full">
-                                <UCalendar v-model="dateRange" class="p-2" :number-of-months="2" range />
+                            <div class="w-full overflow-hidden border-2 border-[#1C337F] shadow-lg">
+                                <UCalendar v-model="dateRange" class="p-4" :number-of-months="2" range />
                             </div>
                         </template>
                     </UPopover>
 
                     <!-- DURATION INFO -->
-                    <div v-if="dateRange.start && dateRange.end" class="bg-primary-50 rounded-[20px] py-3 px-4 flex gap-3">
-                        <svg class="size-5 text-primary flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                    <div v-if="dateRange.start && dateRange.end" class="bg-[#F9F5F0] rounded-xl py-[10px] px-3 flex gap-1">
+                        <svg class="size-5 text-primary flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                             <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
                         </svg>
                         <div>
@@ -97,8 +98,12 @@
 
                 <!-- INFO BOX -->
                 <div class="flex flex-col gap-2">
-                    <InfoBox :icon="Info" :title="$t('configurator.step3.importantInformation')">
-                        <template #description>
+                    <div class="bg-[#F9F5F0] rounded-xl py-[10px] px-3 flex gap-1">
+                        <Info class="size-5 text-primary flex-shrink-0" />
+                        <div>
+                            <h4 class="font-onest text-[14px] font-semibold leading-[150%] text-[#1F2937] mb-1">
+                                {{ $t('configurator.step3.importantInformation') }}
+                            </h4>
                             <ul class="list-disc list-inside space-y-1">
                                 <li class="font-onest text-[14px] font-normal leading-[150%] text-[#1F2937]">
                                     {{ $t('configurator.step3.cardActivationDescription') }}
@@ -110,20 +115,31 @@
                                     {{ $t('configurator.step3.optionalStepDescription') }}
                                 </li>
                             </ul>
-                        </template>
-                    </InfoBox>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
-        <slot name="footer" />
-    </UPageCard>
+        </UPageCard>
+
+        <!-- FOOTER IN SEPARATE CARD -->
+        <UPageCard class="rounded-[32px] mt-4">
+            <div class="flex items-start justify-between gap-4">
+                <div>
+                    <slot name="footer-left" />
+                </div>
+                <div>
+                    <slot name="footer-right" />
+                </div>
+            </div>
+        </UPageCard>
+    </div>
 </template>
 
 <script setup>
 import { Calendar, Info } from 'lucide-vue-next'
 import { ref, shallowRef, computed, markRaw, toRaw, watch } from 'vue'
 import { DateFormatter, getLocalTimeZone } from '@internationalized/date'
-import InfoBox from '@/components/layout/InfoBox.vue'
 import { useConfiguratorStore } from '@/stores/configurator'
 import { storeToRefs } from 'pinia'
 

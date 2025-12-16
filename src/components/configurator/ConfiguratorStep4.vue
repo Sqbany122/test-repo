@@ -1,13 +1,13 @@
 <template>
-    <UPageCard class="rounded-3xl">
-        <div>
+    <div>
+        <UPageCard class="rounded-[32px]">
+            <div>
             <div class="flex flex-col gap-6">
                 <!-- TITLE -->
                 <div>
                     <h3 class="font-onest text-[20px] font-semibold leading-[130%] text-primary">{{ $t('configurator.step4.title') }}</h3>
                     <span class="font-onest text-[14px] font-normal leading-[150%] text-muted-foreground">{{ $t('configurator.step4.description') }}</span>
                 </div>
-
                 <!-- IMPORTANT FUNCTIONS CHECKBOXES -->
                 <div class="grid grid-cols-2 gap-3">
                     <UCheckbox v-for="item in importantFunctionsItems" variant="card" class="w-full cursor-pointer"
@@ -15,7 +15,6 @@
                         :model-value="selectedImportantFunctions.includes(item.value)"
                         @update:model-value="toggleImportantFunction(item)" />
                 </div>
-
                 <!-- INFO ALERT -->
                 <div class="flex flex-col gap-2">
                     <div class="bg-primary-50 rounded-[20px] py-3 px-4 flex gap-3">
@@ -31,26 +30,33 @@
                 </div>
             </div>
         </div>
-        <slot name="footer" />
-    </UPageCard>
-</template>
+        </UPageCard>
 
+        <!-- FOOTER IN SEPARATE CARD -->
+        <UPageCard class="rounded-[32px] mt-4">
+            <div class="flex items-start justify-between gap-4">
+                <div>
+                    <slot name="footer-left" />
+                </div>
+                <div>
+                    <slot name="footer-right" />
+                </div>
+            </div>
+        </UPageCard>
+    </div>
+</template>
 <script setup>
 import { useImportantFunctionsQuery } from '@/services/configurator/useImportantFunctionsQuery'
 import { computed, ref } from 'vue'
 import { useConfiguratorStore } from '@/stores/configurator'
 import { storeToRefs } from 'pinia'
-
 const configuratorStore = useConfiguratorStore()
 const { configurator } = storeToRefs(configuratorStore)
-
 const selectedImportantFunctions = computed({
     get: () => configurator.value.data.selectedImportantFunctions,
     set: (value) => configuratorStore.setData({ selectedImportantFunctions: value })
 })
-
 const { data: importantFunctions, isLoading: isLoadingImportantFunctions, isError: isErrorImportantFunctions } = useImportantFunctionsQuery()
-
 const importantFunctionsItems = computed(() => {
     if (!importantFunctions.value) return []
     return importantFunctions.value.map(item => ({
@@ -59,17 +65,14 @@ const importantFunctionsItems = computed(() => {
         value: item.value
     }))
 })
-
 const toggleImportantFunction = (item) => {
     const currentSelection = [...selectedImportantFunctions.value]
     const index = currentSelection.indexOf(item.value)
-
     if (index > -1) {
         currentSelection.splice(index, 1)
     } else {
         currentSelection.push(item.value)
     }
-
     selectedImportantFunctions.value = currentSelection
 }
 </script>
