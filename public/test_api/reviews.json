@@ -1,0 +1,120 @@
+{
+    "averageRating": 4.9,
+    "totalReviews": 2015,
+    "verifiedPurchases": 98,
+    "recommendations": 96,
+    "reviewsCount": [
+        {
+            "rating": 5,
+            "count": 1304   
+        },
+        {
+            "rating": 4,
+            "count": 435
+        },
+        {
+            "rating": 3,
+            "count": 44
+        },
+        {
+            "rating": 2,
+            "count": 22
+        },
+        {
+            "rating": 1,
+            "count": 12
+        }
+    ],
+    "reviews": [
+        {
+            "id": 1,
+            "rating": 5,
+            "author": {
+                "id": 1,
+                "name": "John Doe",
+                "avatar": null
+            },
+            "title": "Świetna obsługa i natychmiastowa aktywacja!",
+            "description": "Kupiłam kartę eSIM na wyjazd do Nowego Jorku i jestem zachwycona! Kod QR dotarł w ciągu 5 minut, aktywacja była błyskawiczna.",
+            "createdAt": "2025.12.12",
+            "verifiedPurchase": true,
+            "product": {
+                "id": 1,
+                "name": "USA Budget 3GB"
+            },
+            "helpfulCount": 24
+        },
+        {
+            "id": 2,
+            "rating": 4,
+            "author": {
+                "id": 2,
+                "name": "Jane Doe",
+                "avatar": null
+            },
+            "title": "Najlepsza cena na rynku",
+            "description": "Porównywałem oferty wielu dostawców i KartySIMusa.pl ma najlepsze ceny. Kartę używałem przez 2 tygodnie w Kalifornii - zero problemów.",
+            "createdAt": "2025.12.12",
+            "verifiedPurchase": true,
+            "product": {
+                "id": 2,
+                "name": "USA Premium 10GB"
+            },
+            "helpfulCount": 15
+        },
+        {
+            "id": 3,
+            "rating": 3,
+            "author": {
+                "id": 3,
+                "name": "Jim Doe",
+                "avatar": null
+            },
+            "title": "Idealne rozwiązanie dla podróży służbowych",
+            "description": "Regularnie podróżuję służbowo do USA i Kanady. Ta karta działa w obu krajach bez dodatkowych opłat. Świetny zasięg T-Mobile, szybki internet 5G.",
+            "createdAt": "2025.12.12",
+            "verifiedPurchase": true,
+            "product": {
+                "id": 1,
+                "name": "USA Budget 3GB"
+            },
+            "helpfulCount": 10
+        },
+        {
+            "id": 4,
+            "rating": 3,
+            "author": {
+                "id": 3,
+                "name": "Jim Doe",
+                "avatar": null
+            },
+            "title": "Idealne rozwiązanie dla podróży służbowych",
+            "description": "Regularnie podróżuję służbowo do USA i Kanady. Ta karta działa w obu krajach bez dodatkowych opłat. Świetny zasięg T-Mobile, szybki internet 5G.",
+            "createdAt": "2025.12.12",
+            "verifiedPurchase": true,
+            "product": {
+                "id": 1,
+                "name": "USA Budget 3GB"
+            },
+            "helpfulCount": 10
+        },
+        {
+            "id": 5,
+            "rating": 4,
+            "author": {
+                "id": 2,
+                "name": "Jane Doe",
+                "avatar": null
+            },
+            "title": "Najlepsza cena na rynku",
+            "description": "Porównywałem oferty wielu dostawców i KartySIMusa.pl ma najlepsze ceny. Kartę używałem przez 2 tygodnie w Kalifornii - zero problemów.",
+            "createdAt": "2025.12.12",
+            "verifiedPurchase": true,
+            "product": {
+                "id": 2,
+                "name": "USA Premium 10GB"
+            },
+            "helpfulCount": 15
+        }
+    ]
+}

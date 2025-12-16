@@ -67,6 +67,7 @@ declare module 'vue' {
     PromotionBox: typeof import('./src/components/promotions/PromotionBox.vue')['default']
     RadioItem: typeof import('./src/components/layout/RadioItem.vue')['default']
     RegisterCard: typeof import('./src/components/auth/RegisterCard.vue')['default']
+    ReviewBox: typeof import('./src/components/reviews/ReviewBox.vue')['default']
     ReviewSmallBox: typeof import('./src/components/reviews/ReviewSmallBox.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
