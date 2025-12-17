@@ -1425,3 +1425,82 @@ main {
 .hover\:bg-emerald-50:hover {
   background-color: #E8EAF2 !important;
 }
+
+/* ========================================
+   UBADGE OVERRIDES - DODAJ DO MAIN.CSS
+   ======================================== */
+
+/* Nadpisanie kolorów badge dla color="primary" */
+[data-slot="base"][class*="bg-primary"] {
+  background-color: #E8EAF2 !important; /* Primary-50 */
+  color: #1C337F !important; /* Primary-500 */
+  border-color: #1C337F !important; /* Primary-500 */
+}
+
+/* Alternatywnie - bardziej specyficzne selectory */
+.bg-primary-50 {
+  background-color: #E8EAF2 !important;
+}
+
+.text-primary-500,
+.text-primary-600 {
+  color: #1C337F !important;
+}
+
+.border-primary-500,
+.border-primary-600 {
+  border-color: #1C337F !important;
+}
+
+/* Usunięcie zielonych kolorów z badge */
+[data-slot="base"][class*="bg-green"],
+[data-slot="base"][class*="bg-emerald"] {
+  background-color: #E8EAF2 !important;
+  color: #1C337F !important;
+  border-color: #1C337F !important;
+}
+
+/* UCalendar radius i border */
+.dp__calendar,
+.dp__menu {
+  border-radius: 20px !important;
+  border: 2px solid #1C337F !important;
+}
+
+/* Wybrane daty - kolor tła i tekstu */
+.dp__range_start,
+.dp__range_end,
+.dp__range_between,
+.dp__date_hover_start:hover,
+.dp__date_hover_end:hover,
+.dp__date_hover:hover {
+  background-color: #1C337F !important;
+  color: #ffffff !important;
+}
+
+/* Aktywny dzień */
+.dp__active_date,
+.dp__today {
+  background-color: #1C337F !important;
+  color: #ffffff !important;
+  border-color: #1C337F !important;
+}
+
+/* Hover na dniach */
+.dp__cell_inner:hover {
+  background-color: #E8EAF2 !important;
+  color: #1C337F !important;
+}
+
+/* Range selection - dni pomiędzy */
+.dp__range_between .dp__cell_inner {
+  background-color: #E8EAF2 !important;
+  color: #1C337F !important;
+}
+
+/* Start i koniec range */
+.dp__range_start .dp__cell_inner,
+.dp__range_end .dp__cell_inner {
+  background-color: #1C337F !important;
+  color: #ffffff !important;
+}

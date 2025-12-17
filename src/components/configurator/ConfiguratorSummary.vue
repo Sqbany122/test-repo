@@ -1,15 +1,15 @@
 <template>
     <UPageCard class="rounded-3xl">
         <div class="flex flex-col gap-6">
-            <!-- SPARKLES ICON -->
-            <div class="flex items-center justify-center">
-                <Sparkles class="size-8 text-primary" />
-            </div>
-
-            <!-- TITLE -->
-            <div class="flex flex-col items-center text-center gap-2">
-                <h3 class="font-onest text-[20px] font-semibold leading-[130%] text-primary">{{ $t('configurator.summaryStep.title') }}</h3>
-                <span class="font-onest text-[16px] font-normal leading-[150%] text-muted-foreground">{{ $t('configurator.summaryStep.description') }}</span>
+            <!-- TITLE WITH ICON -->
+            <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-xl bg-secondary/10 flex items-center justify-center flex-shrink-0">
+                    <Sparkles class="size-6 text-secondary" />
+                </div>
+                <div>
+                    <h3 class="font-onest text-[24px] font-bold leading-[130%] text-[#1C337F]">{{ $t('configurator.summaryStep.title') }}</h3>
+                    <span class="font-onest text-[14px] font-normal leading-[150%] text-muted-foreground">{{ $t('configurator.summaryStep.description') }}</span>
+                </div>
             </div>
 
             <!-- YOUR CHOICES -->

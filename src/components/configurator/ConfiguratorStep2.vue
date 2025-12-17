@@ -3,9 +3,17 @@
         <UPageCard class="rounded-[32px]">
             <div>
             <div class="flex flex-col gap-6">
-                <!-- TITLE -->
-                <div>
-                    <h3 class="font-onest text-[20px] font-semibold leading-[130%] text-primary">{{ $t('configurator.step2.title') }}</h3>
+                <!-- TITLE WITH ICON -->
+                <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-secondary/10 flex items-center justify-center flex-shrink-0">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M21 10C21 17 12 23 12 23C12 23 3 17 3 10C3 7.61305 3.94821 5.32387 5.63604 3.63604C7.32387 1.94821 9.61305 1 12 1C14.3869 1 16.6761 1.94821 18.364 3.63604C20.0518 5.32387 21 7.61305 21 10Z" stroke="currentColor" class="text-secondary" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M12 13C13.6569 13 15 11.6569 15 10C15 8.34315 13.6569 7 12 7C10.3431 7 9 8.34315 9 10C9 11.6569 10.3431 13 12 13Z" stroke="currentColor" class="text-secondary" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-onest text-[24px] font-bold leading-[130%] text-[#1C337F]">{{ $t('configurator.step2.title') }}</h3>
+                    </div>
                 </div>
 
                 <!-- INFO ALERT -->
@@ -28,7 +36,7 @@
                         selectedCountries.length }}):</h3>
                     <div class="flex flex-row gap-2 flex-wrap">
                         <UBadge v-for="item in selectedCountriesLabels" :key="item.value" color="primary"
-                            variant="subtle" size="md" class="cursor-pointer">
+                            variant="subtle" size="md" class="cursor-pointer !border-[#1C337F] !bg-[#E8EAF2] !text-[#1C337F]">
                             <span>{{ item.label }}</span>
                             <X class="size-3 ml-1" @click.stop="removeItem(item.value)" />
                         </UBadge>
@@ -39,16 +47,35 @@
                 <div class="flex flex-col gap-2">
                     <h3 class="font-onest text-[16px] font-semibold leading-[150%] text-primary">{{ $t('configurator.step2.mostPopularDirections') }}</h3>
                     <div class="grid grid-cols-2 gap-3">
-                        <UCheckbox v-for="item in items.filter(item => item.popular)" :key="item.value" variant="card"
-                            class="w-full cursor-pointer" :label="item.label"
-                            :model-value="selectedCountries.includes(item.value)"
-                            @update:model-value="toggleItem(item)" />
+                        <button
+                            v-for="item in items.filter(item => item.popular)"
+                            :key="item.value"
+                            type="button"
+                            @click="toggleItem(item)"
+                            :class="[
+                                'flex items-center justify-center gap-2 h-14 py-5 px-4 rounded-[24px] transition-all cursor-pointer',
+                                selectedCountries.includes(item.value)
+                                    ? 'bg-[#1C337F] text-white'
+                                    : 'bg-white text-[#1C337F]'
+                            ]"
+                            :style="selectedCountries.includes(item.value)
+                                ? 'border: 2px solid #1C337F; box-shadow: 0 0 0 4px #1C337F33;'
+                                : 'border: 2px solid #1C337F;'"
+                            @mouseenter="(e) => !selectedCountries.includes(item.value) && (e.target.style.cssText = 'border: 2px solid #101E4C !important; color: #101E4C; background: white; box-shadow: 0 0 0 4px #1C337F33;')"
+                            @mouseleave="(e) => !selectedCountries.includes(item.value) && (e.target.style.cssText = 'border: 2px solid #1C337F; color: #1C337F; background: white;')"
+                        >
+                            <span class="text-xl">{{ item.flag }}</span>
+                            <span class="font-onest text-[14px] font-semibold leading-[130%]">{{ item.label }}</span>
+                        </button>
                     </div>
                 </div>
 
-                <USeparator :label="$t('configurator.step2.or')" :ui="{
-                    label: 'text-lg font-semibold'
-                }" />
+                <!-- SEPARATOR with "lub" text -->
+                <div class="relative flex items-center">
+                    <div class="flex-1 border-t border-[#E5E7EB]"></div>
+                    <span class="px-4 font-onest text-[14px] font-normal leading-[150%] text-muted-foreground">{{ $t('configurator.step2.or') }}</span>
+                    <div class="flex-1 border-t border-[#E5E7EB]"></div>
+                </div>
 
                 <!-- ALL COUNTRIES -->
                 <div class="flex flex-col gap-2">
@@ -163,7 +190,8 @@ const items = computed(() => {
     return countries.value.map(country => ({
         label: country.label,
         value: country.value,
-        popular: country.popular
+        popular: country.popular,
+        flag: country.flag || country.emoji || '🌍'
     }))
 })
 

@@ -3,10 +3,20 @@
         <UPageCard class="rounded-[32px]">
             <div>
             <div class="flex flex-col gap-6">
-                <!-- TITLE -->
-                <div>
-                    <h3 class="font-onest text-[20px] font-semibold leading-[130%] text-primary">{{ $t('configurator.step3.title') }}</h3>
-                    <span class="font-onest text-[14px] font-normal leading-[150%] text-muted-foreground">{{ $t('configurator.step3.description') }}</span>
+                <!-- TITLE WITH ICON -->
+                <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-secondary/10 flex items-center justify-center flex-shrink-0">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" class="text-secondary" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" class="text-secondary" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <line x1="8" y1="2" x2="8" y2="6" stroke="currentColor" class="text-secondary" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" class="text-secondary" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-onest text-[24px] font-bold leading-[130%] text-[#1C337F]">{{ $t('configurator.step3.title') }}</h3>
+                        <span class="font-onest text-[14px] font-normal leading-[150%] text-muted-foreground">{{ $t('configurator.step3.description') }}</span>
+                    </div>
                 </div>
 
                 <!-- WITHOUT DATE CHECKBOX -->
@@ -55,8 +65,8 @@
                         </UButton>
 
                         <template #content>
-                            <div class="w-full overflow-hidden border-2 border-[#1C337F] shadow-lg">
-                                <UCalendar v-model="dateRange" class="p-4" :number-of-months="2" range />
+                            <div class="w-full overflow-hidden rounded-[20px]" style="box-shadow: 0 0 0 4px #1C337F33;">
+                                <UCalendar v-model="dateRange" class="p-6 !border-2 !border-[#1C337F] !rounded-[20px] !bg-white" :number-of-months="2" range />
                             </div>
                         </template>
                     </UPopover>
