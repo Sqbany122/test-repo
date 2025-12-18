@@ -335,8 +335,7 @@
       "youCanSelectMultipleCountriesShowCardsWorkingInAllSelectedLocations": "Możesz wybrać wiele krajów - pokażemy karty działające we wszystkich krajach."
     },
     "step3": {
-      "title": "Daty podróży",
-      "description": "Wybierz daty podróży",
+      "title": "Kiedy i na jak długo wyjeżdżasz?",
       "withoutDate": "Bez daty",
       "dateRange": "Zakres dat",
       "startDate": "Data startu",
@@ -345,8 +344,8 @@
       "withoutDateProblem": "Brak problemu!",
       "withoutDateProblemDescription": "Polecimy Ci uniwersalne karty z okresem ważności 30 dni, które możesz aktywować w dowolnym momencie przed podróżą.",
       "endDate": "Data zakończenia",
-      "selectDateRange": "Wybierz zakres dat podróży",
-      "selectDateRangePlaceholder": "Wybierz daty wyjazdu i powrotu",
+      "selectDateRange": "Wybierz daty podróży",
+      "selectDateRangePlaceholder": "Wyjazd - Powrót",
       "selectDateRangeDescription": "Wybierz zakres dat, aby otrzymać najlepsze rekomendacje kart SIM",
       "duration": "Długość podróży: {days} dni",
       "durationDescription": "Rekomendujemy kartę ważną przez {days} dni",
@@ -357,16 +356,15 @@
       "optionalStepDescription": "Ten krok jest opcjonalny - możesz go pominąć"
     },
     "step4": {
-      "title": "Ważne funkcje",
-      "description": "Wybierz ważne funkcje",
+      "title": "Na czym ci zależy?",
       "importantFunctions": "Ważne funkcje",
+      "importantFeaturesTitle": "Wybierz funkcje, które są dla Ciebie ważne",
       "withoutImportantFunctions": "Bez ważnych funkcji",
       "selectImportantFunctions": "Wybierz ważne funkcje",
-      "selectImportantFunctionsDescription": "Wybierz ważne funkcje, aby otrzymać najlepsze rekomendacje kart SIM"
+      "selectImportantFunctionsDescription": "Możesz wybrać kilka opcji - dopasujemy najlepszą ofertę."
     },
     "summaryStep": {
-      "title": "Twoje rekomendacje",
-      "description": "Przygotowaliśmy dla Ciebie porównanie 3 najlepszych pakietów",
+      "title": "Rekomendacje dla ciebie",
       "yourChoices": "Twoje wybory:",
       "phone": "Telefon:",
       "countries": "Kraje:",
