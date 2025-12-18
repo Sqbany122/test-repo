@@ -1,77 +1,113 @@
 <template>
     <UPageCard class="rounded-3xl">
         <div class="flex flex-col gap-6">
-            <div class="flex items-center justify-center">
-                <Sparkles class="size-8 text-primary" />
-            </div>
-            <div class="flex flex-col items-center text-center gap-2">
-                <h3 class="text-md">{{ $t('configurator.summaryStep.title') }}</h3>
-                <span class="text-muted-foreground text-md">{{ $t('configurator.summaryStep.description') }}</span>
+            <!-- TITLE WITH ICON -->
+            <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-xl bg-secondary/10 flex items-center justify-center flex-shrink-0">
+                    <Sparkles class="size-6 text-secondary" />
+                </div>
+                <div>
+                    <h3 class="font-onest text-[24px] font-bold leading-[130%] text-[#1C337F]">{{ $t('configurator.summaryStep.title') }}</h3>
+                    <span class="font-onest text-[14px] font-normal leading-[150%] text-muted-foreground">{{ $t('configurator.summaryStep.description') }}</span>
+                </div>
             </div>
 
-            <div class="flex flex-col gap-4 bg-muted/50 rounded-xl p-4">
-                <h3 class="text-md">{{ $t('configurator.summaryStep.yourChoices') }}</h3>
-                <div class="grid grid-cols-2 gap-2">
+            <!-- YOUR CHOICES -->
+            <div class="flex flex-col gap-4 bg-primary-50 rounded-[20px] p-4">
+                <h3 class="font-onest text-[16px] font-semibold leading-[150%] text-primary">{{ $t('configurator.summaryStep.yourChoices') }}</h3>
+                <div class="grid grid-cols-2 gap-4">
+                    <!-- Phone -->
                     <div class="flex">
                         <div class="flex gap-2">
-                            <Smartphone class="size-4 mt-1" />
+                            <Smartphone class="size-4 mt-1 text-primary flex-shrink-0" />
                             <div class="flex flex-col">
-                                <span class="text-muted-foreground">{{ $t('configurator.summaryStep.phone') }}</span>
-                                <span>{{ phoneModel || 'Nie podano (wszystkie modele)' }}</span>
+                                <span class="font-onest text-[12px] font-medium text-muted-foreground">{{ $t('configurator.summaryStep.phone') }}</span>
+                                <span class="font-onest text-[14px] font-normal text-primary">{{ phoneModel || 'Nie podano (wszystkie modele)' }}</span>
                             </div>
                         </div>
                     </div>
+
+                    <!-- Countries -->
                     <div class="flex">
                         <div class="flex gap-2">
-                            <MapPin class="size-4 mt-1" />
+                            <MapPin class="size-4 mt-1 text-primary flex-shrink-0" />
                             <div class="flex flex-col">
-                                <span class="text-muted-foreground">{{ $t('configurator.summaryStep.countries')
-                                }}</span>
-                                <span>{{ countriesText || 'Nie podano (wszystkie kraje)' }}</span>
+                                <span class="font-onest text-[12px] font-medium text-muted-foreground">{{ $t('configurator.summaryStep.countries') }}</span>
+                                <span class="font-onest text-[14px] font-normal text-primary">{{ countriesText || 'Nie podano (wszystkie kraje)' }}</span>
                             </div>
                         </div>
                     </div>
+
+                    <!-- Travel Time -->
                     <div class="flex">
                         <div class="flex gap-2">
-                            <Calendar class="size-4 mt-1" />
+                            <Calendar class="size-4 mt-1 text-primary flex-shrink-0" />
                             <div class="flex flex-col">
-                                <span class="text-muted-foreground">{{ $t('configurator.summaryStep.travelTime')
-                                }}</span>
-                                <span>{{ selectedDateDaysCount === 0 ? 'Domyślnie 30 dni' : `${selectedDateDaysCount}
-                                    dni` }}</span>
+                                <span class="font-onest text-[12px] font-medium text-muted-foreground">{{ $t('configurator.summaryStep.travelTime') }}</span>
+                                <span class="font-onest text-[14px] font-normal text-primary">{{ selectedDateDaysCount === 0 ? 'Domyślnie 30 dni' : `${selectedDateDaysCount} dni` }}</span>
                             </div>
                         </div>
                     </div>
+
+                    <!-- Functions -->
                     <div class="flex">
                         <div class="flex gap-2">
-                            <Target class="size-4 mt-1" />
+                            <Target class="size-4 mt-1 text-primary flex-shrink-0" />
                             <div class="flex flex-col">
-                                <span class="text-muted-foreground">{{ $t('configurator.summaryStep.functions')
-                                }}</span>
-                                <span>{{ importantFunctionsText || 'Nie podano (wszystkie funkcje)' }}</span>
+                                <span class="font-onest text-[12px] font-medium text-muted-foreground">{{ $t('configurator.summaryStep.functions') }}</span>
+                                <span class="font-onest text-[14px] font-normal text-primary">{{ importantFunctionsText || 'Nie podano (wszystkie funkcje)' }}</span>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div class="flex flex-col gap-4 bg-muted/50 rounded-xl p-4">
-                TODO: DOPASOWANE PAKIETY DLA CIEBIE
+            <!-- TODO SECTIONS -->
+            <div class="flex flex-col gap-4 bg-primary-50 rounded-[20px] p-4">
+                <p class="font-onest text-[14px] font-normal text-[#1F2937]">TODO: DOPASOWANE PAKIETY DLA CIEBIE</p>
             </div>
 
-            <div class="flex flex-col gap-4 bg-muted/50 rounded-xl p-4">
-                TODO: INFO BOX DLACZEGO POLECAMY
+            <div class="flex flex-col gap-4 bg-primary-50 rounded-[20px] p-4">
+                <p class="font-onest text-[14px] font-normal text-[#1F2937]">TODO: INFO BOX DLACZEGO POLECAMY</p>
             </div>
 
             <!-- Action Buttons -->
             <div class="flex flex-row items-center justify-between gap-3">
-                <UButton @click="findProducts" size="lg" class="w-4/6">
-                    {{ $t('configurator.summaryStep.viewAllProducts') }}
-                    <ArrowRight class="size-4 ml-2" />
-                </UButton>
-                <UButton @click="startOver" variant="outline" size="lg" class="w-2/6">
+                <!-- View All Products Button -->
+                <button
+                    type="button"
+                    class="flex items-center justify-center gap-2 h-[48px] px-6
+                           rounded-[20px]
+                           bg-[#1C337F] text-white
+                           hover:bg-[#162865]
+                           active:bg-[#132358]
+                           font-medium
+                           transition-all duration-200
+                           cursor-pointer
+                           w-4/6"
+                    @click="findProducts"
+                >
+                    <span>{{ $t('configurator.summaryStep.viewAllProducts') }}</span>
+                    <ArrowRight class="size-4" />
+                </button>
+
+                <!-- Start Over Button -->
+                <button
+                    type="button"
+                    style="border: 2px solid #1C337F;"
+                    class="flex items-center justify-center gap-2 h-[48px] px-6
+                           rounded-[20px]
+                           bg-transparent
+                           text-[#1C337F]
+                           hover:bg-[#1C337F] hover:text-white
+                           font-medium
+                           transition-all duration-200
+                           cursor-pointer
+                           w-2/6"
+                    @click="startOver"
+                >
                     {{ $t('configurator.summaryStep.startOver') }}
-                </UButton>
+                </button>
             </div>
         </div>
     </UPageCard>

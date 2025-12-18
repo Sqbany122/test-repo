@@ -1,21 +1,26 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import Home from '@/views/Home.vue'
+import HomeView from '@/views/HomeView.vue'
 
 const routes = [
   {
     path: '/',
     name: 'home',
-    component: Home
+    component: HomeView
   },
   {
     path: '/quick-topup',
     name: 'quick-topup',
-    component: () => import('@/views/Home.vue')
+    component: () => import('@/views/HomeView.vue')
   },
   {
     path: '/configurator',
     name: 'configurator',
     component: () => import('@/views/Configurator.vue')
+  },
+  {
+    path: '/promotions',
+    name: 'promotions',
+    component: () => import('@/views/Promotions.vue')
   },
   {
     path: '/coverage-map',
@@ -30,7 +35,7 @@ const routes = [
   {
     path: '/contact',
     name: 'contact',
-    component: () => import('@/views/Home.vue')
+    component: () => import('@/views/HomeView.vue')
   },
   {
     path: '/products',

@@ -5,9 +5,133 @@ export default {
   },
   colorMode: false,
   ui: {
+    primary: 'blue', // Zmień z domyślnego 'green'
+    gray: 'slate',
+
     container: {
       base: 'max-w-screen-xl mx-auto px-4 sm:px-4 md:px-4 lg:px-4 py-12'
     },
+
+    // ========================================
+    // PRZYCISKI - DOKŁADNE KOLORY Z FIGMY
+    // ========================================
+    button: {
+      defaultVariants: {
+        size: 'lg',
+        variant: 'solid',
+        color: 'primary'
+      },
+      slots: {
+        base: 'inline-flex items-center justify-center font-bold transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed',
+        leadingIcon: 'shrink-0',
+        trailingIcon: 'shrink-0'
+      },
+      variants: {
+        // ROZMIARY
+        size: {
+          // Large buttons (18px text)
+          lg: 'px-6 py-3 text-[16px] leading-[150%] rounded-xl gap-2 font-medium text-[16px]',
+          // Small buttons (16px text)
+          sm: 'px-4 py-2 text-[16px] leading-[150%] rounded-md gap-1.5',
+          // Icon only
+          icon: 'p-2'
+        },
+
+        // KOLORY
+        color: {
+          primary: '',
+          secondary: '',
+          triary: '',
+          ghost: '',
+          red: 'bg-[#D9214E] text-white hover:bg-[#AD1A3E] active:bg-[#971736] focus-visible:outline-[#D9214E]'
+        },
+
+        // WARIANTY
+        variant: {
+          // Solid (wypełnione)
+          solid: '',
+          // Outline (tylko obramowanie)
+          outline: 'bg-transparent',
+          // Ghost (bez tła i obramowania)
+          ghost: 'bg-transparent'
+        }
+      },
+      compoundVariants: [
+        // ========================================
+        // PRIMARY SOLID
+        // ========================================
+        {
+          color: 'primary',
+          variant: 'solid',
+          class: 'bg-[#1C337F] text-white hover:bg-[#162865] active:bg-[#132358] focus-visible:outline-[#1C337F]'
+        },
+        {
+          color: 'primary',
+          variant: 'solid',
+          class: {
+            base: 'disabled:bg-[#D1D6E5] disabled:text-white disabled:opacity-100'
+          }
+        },
+
+        // ========================================
+        // PRIMARY GHOST
+        // ========================================
+        {
+          color: 'primary',
+          variant: 'ghost',
+          class: '!bg-transparent text-[#1C337F] hover:bg-[#1C337F] hover:text-white disabled:ring-0 disabled:bg-transparent disabled:text-[#1C337F] disabled:opacity-50 disabled:cursor-not-allowed'
+        },
+
+        // ========================================
+        // SOLID BLUE
+        // ========================================
+        {
+          color: 'blue',
+          variant: 'solid',
+          class: 'bg-[#1C337F] text-white hover:bg-transparent hover:ring-2 hover:ring-[#1C337F] hover:text-[#1C337F] disabled:ring-0 disabled:bg-[#1C337F] disabled:text-white disabled:opacity-50 disabled:cursor-not-allowed'
+        },
+
+        // ========================================
+        // ICON BUTTON
+        // ========================================
+        {
+          color: 'icon',
+          variant: 'icon',
+          class: 'rounded-full flex items-center justify-center text-primary hover:bg-gray-100 transition-all'
+        },
+
+        // ========================================
+        // ICON BUTTON WHITE
+        // ========================================
+        {
+          color: 'icon',
+          variant: 'icon',
+          class: 'rounded-full flex items-center justify-center text-primary hover:bg-gray-100 transition-all bg-white shadow-md disabled:opacity-50 disabled:cursor-not-allowed'
+        },
+
+        // ========================================
+        // PRIMARY OUTLINE
+        // ========================================
+        {
+          color: 'primary',
+          variant: 'outline',
+          class: 'hover:!bg-[#1C337F] hover:!text-white !bg-transparent !ring-2 !ring-[#1C337F]'
+        },
+
+        // ========================================
+        // WHITE BUTTON
+        // ========================================
+        {
+          color: 'white',
+          variant: 'solid',
+          class: 'bg-white text-black hover:bg-[#F4F6FB] active:bg-[#E8EAF2] focus-visible:outline-[#1C337F]'
+        }
+      ]
+    },
+
+    // ========================================
+    // POZOSTAŁE KOMPONENTY
+    // ========================================
     slideover: {
       slots: {
         overlay: 'fixed inset-0 bg-primary/50 z-50',
@@ -72,35 +196,11 @@ export default {
         }
       ]
     },
+
     pageGrid: {
       base: 'grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-6'
     },
-    button: {
-      defaultVariants: {
-        size: 'lg'
-      },
-      variants: {
-        size: {
-          xl: 'px-6 h-9 text-sm text-primary-foreground rounded-md justify-center',
-          lg: 'px-6 h-9 text-sm text-primary-foreground rounded-md justify-center',
-          md: 'px-4 py-2 h-9 text-sm text-primary-foreground rounded-xl justify-center',
-          sm: 'px-2 py-1 h-8 text-xs text-primary-foreground rounded-md justify-center',
-        },
-        text: {
-          size: 'sm'
-        }
-      },
-      compoundVariants: [
-        {
-          variant: 'outline',
-          class: 'ring ring-default hover:bg-muted active:bg-muted'
-        },
-        {
-          variant: 'ghost',
-          class: 'hover:bg-transparent active:bg-transparent'
-        }
-      ]
-    },
+
     card: {
       slots: {
         root: 'rounded-xl overflow-hidden',
@@ -128,6 +228,7 @@ export default {
         variant: 'outline'
       }
     },
+
     input: {
       slots: {
         root: 'rounded-md border-none'
@@ -141,6 +242,7 @@ export default {
         variant: 'subtle'
       }
     },
+
     tabs: {
       slots: {
         root: 'flex items-center gap-2',

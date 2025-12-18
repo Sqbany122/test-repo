@@ -302,11 +302,11 @@
     "description": "Znajdziemy idealną kartę w 4 prostych krokach",
     "close": "Zamknij",
     "back": "Wstecz",
-    "next": "Dalej",
+    "next": "Następny krok",
     "finish": "Zakończ",
     "step1": {
-      "title": "Jakie karty działają z moim telefonem?",
-      "description": "Podaj model swojego telefonu",
+      "title": "Jaki jest Twój model telefonu?",
+      "alert": "Sprawdzimy automatycznie kompatybilność Twojego telefonu z dostępnymi kartami",
       "phoneModel": "Wpisz model telefonu",
       "phoneModelPlaceholder": "np. iPhone 14 Pro, Samsung Galaxy S23",
       "check": "Sprawdź",
@@ -323,16 +323,16 @@
       "detectPhoneDescription": "Zeskanuj kod QR swoim telefonem, odczytaj model urządzenia i wpisz go tutaj"
     },
     "step2": {
-      "title": "Dokąd się wybierasz?",
+      "title": "Do jakiego kraju się wybierasz?",
       "description": "kraj",
       "selectedCountries": "Wybrane kraje",
-      "mostPopularDirections": "Najpopularniejsze kierunki",
+      "mostPopularDirections": "Najpopularniejsze kraje",
       "or": "lub",
       "allCountries": "Wszystkie kraje",
       "noCountriesFound": "Nie znaleziono krajów",
       "whereYouPlanToUseTheCardInUSA": "Gdzie planujesz korzystać z karty w USA?",
       "selectAreaTypeToGetTheBestRecommendationsForUSA": "Wybierz typ obszaru, aby otrzymać najlepsze rekomendacje kart SIM dla USA.",
-      "youCanSelectMultipleCountriesShowCardsWorkingInAllSelectedLocations": "Możesz wybrać wiele krajów - pokażemy karty działające we wszystkich wybranych lokalizacjach"
+      "youCanSelectMultipleCountriesShowCardsWorkingInAllSelectedLocations": "Możesz wybrać wiele krajów - pokażemy karty działające we wszystkich krajach."
     },
     "step3": {
       "title": "Daty podróży",

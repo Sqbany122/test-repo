@@ -1,88 +1,138 @@
 <template>
-  <div class="bg-black text-primary-foreground py-2 px-4">
-    <div class="max-w-screen-xl mx-auto flex items-center justify-between gap-4">
-      <!-- Previous Button -->
-      <button @click="previous" class="p-1 hover:bg-white/10 rounded transition-colors"
-        aria-label="Previous announcement">
-        <ChevronLeft class="size-4" />
+  <div
+    class="relative z-50 bg-gradient-to-r from-[#3B4D8F] to-[#1C337F] text-white"
+  >
+    <div
+      class="max-w-screen-xl mx-auto px-4
+             h-10 flex items-center justify-between gap-4"
+    >
+      <!-- PREV -->
+      <button
+        @click="previous"
+        class="h-8 w-8 flex items-center justify-center
+               rounded-full hover:bg-white/10 transition shrink-0"
+        aria-label="Previous announcement"
+      >
+        <ChevronLeft class="h-4 w-4" />
       </button>
 
-      <!-- Announcement Text -->
+      <!-- TEXT WITH TIMER -->
       <transition name="slide-fade" mode="out-in">
-        <p :key="currentIndex" class="text-center flex-1 text-sm">
-          {{ announcements[currentIndex] }}
-        </p>
+        <div
+          :key="currentIndex"
+          class="flex-1 flex items-center justify-center gap-2 text-sm font-medium"
+        >
+          <template v-if="currentIndex === 0">
+            <!-- Black Friday Announcement with Timer -->
+            <span>Black Friday! Mamy dla Ciebie 25% zniżki na pierwsze zamówienie! Zostało:</span>
+            <div class="flex items-center gap-1 font-bold">
+              <span>{{ timeLeft.hours.toString().padStart(2, '0') }}</span>
+              <span>h</span>
+              <span>:</span>
+              <span>{{ timeLeft.minutes.toString().padStart(2, '0') }}</span>
+              <span>g</span>
+              <span>:</span>
+              <span>{{ timeLeft.seconds.toString().padStart(2, '0') }}</span>
+              <span>m</span>
+            </div>
+          </template>
+          <template v-else>
+            {{ announcements[currentIndex] }}
+          </template>
+        </div>
       </transition>
 
-      <!-- Next Button -->
-      <button @click="next" class="p-1 hover:bg-white/10 rounded transition-colors" aria-label="Next announcement">
-        <ChevronRight class="size-4" />
+      <!-- NEXT -->
+      <button
+        @click="next"
+        class="h-8 w-8 flex items-center justify-center
+               rounded-full hover:bg-white/10 transition shrink-0"
+        aria-label="Next announcement"
+      >
+        <ChevronRight class="h-4 w-4" />
       </button>
     </div>
   </div>
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted, computed } from 'vue'
-import { useI18n } from 'vue-i18n'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { ChevronLeft, ChevronRight } from 'lucide-vue-next'
 
-const i18n = useI18n()
-
 const currentIndex = ref(0)
-const autoPlayInterval = ref(null)
+
+// Black Friday end date - ustaw datę końca promocji
+const blackFridayEnd = new Date('2024-12-13T23:59:59')
+
+const timeLeft = ref({
+  hours: 0,
+  minutes: 0,
+  seconds: 0
+})
 
 const announcements = computed(() => [
+  'Black Friday', // Index 0 - special with timer
   'Wsparcie 7 dni w tygodniu',
   'Gwarancja działania',
   '100% zwrotu pieniędzy'
 ])
 
-const next = () => {
-  currentIndex.value = (currentIndex.value + 1) % announcements.length
-}
+let timerInterval = null
 
-const previous = () => {
-  currentIndex.value = (currentIndex.value - 1 + announcements.length) % announcements.length
-}
+const updateTimer = () => {
+  const now = new Date()
+  const difference = blackFridayEnd - now
 
-// Auto-play functionality
-const startAutoPlay = () => {
-  autoPlayInterval.value = setInterval(() => {
-    next()
-  }, 5000) // Change every 5 seconds
-}
-
-const stopAutoPlay = () => {
-  if (autoPlayInterval.value) {
-    clearInterval(autoPlayInterval.value)
-    autoPlayInterval.value = null
+  if (difference > 0) {
+    timeLeft.value = {
+      hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
+      minutes: Math.floor((difference / (1000 * 60)) % 60),
+      seconds: Math.floor((difference / 1000) % 60)
+    }
+  } else {
+    timeLeft.value = { hours: 0, minutes: 0, seconds: 0 }
+    if (timerInterval) {
+      clearInterval(timerInterval)
+    }
   }
 }
 
+const next = () => {
+  currentIndex.value =
+    (currentIndex.value + 1) % announcements.value.length
+}
+
+const previous = () => {
+  currentIndex.value =
+    (currentIndex.value - 1 + announcements.value.length)
+    % announcements.value.length
+}
+
 onMounted(() => {
-  // startAutoPlay()
+  updateTimer()
+  timerInterval = setInterval(updateTimer, 1000)
 })
 
 onUnmounted(() => {
-  stopAutoPlay()
+  if (timerInterval) {
+    clearInterval(timerInterval)
+  }
 })
 </script>
 
 <style scoped>
-/* Slide fade transition */
 .slide-fade-enter-active,
 .slide-fade-leave-active {
-  transition: all 0.3s ease;
+  transition: opacity 0.25s ease, transform 0.25s ease;
 }
 
 .slide-fade-enter-from {
-  transform: translateX(20px);
   opacity: 0;
+  transform: translateX(12px);
 }
 
 .slide-fade-leave-to {
-  transform: translateX(-20px);
   opacity: 0;
+  transform: translateX(-12px);
 }
 </style>

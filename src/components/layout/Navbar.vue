@@ -1,199 +1,155 @@
 <template>
-  <AnnouncementBar />
-  <header class="border-b bg-white sticky top-0 z-50">
-    <div class="max-w-screen-xl mx-auto px-4 py-2 md:py-4">
-      <div class="flex items-center justify-between gap-2 md:gap-6">
-        <!-- Logo -->
-        <router-link to="/" class="flex items-center gap-2 flex-shrink-0">
-          <img src="@/assets/images/logo.png" alt="KartySIMusa.pl" class="h-6 md:h-10 w-auto grayscale brightness-0">
-        </router-link>
+  <header class="sticky top-0 z-40 pt-4">
+    <div class="max-w-[1392px] mx-auto px-4">
+      <div class="bg-white backdrop-blur-md
+               rounded-[48px]
+               h-[90px] px-6
+               flex items-center justify-between gap-6
+               border border-primary-200" style="box-shadow: 0px 0px 40px 4px rgba(28, 51, 127, 0.1);">
+        <!-- LOGO -->
+        <RouterLink to="/" class="flex items-center gap-2 shrink-0">
+          <img :src="logo" alt="KartySimusa" class="h-8 w-auto" />
+        </RouterLink>
 
-        <!-- Spacer Left -->
-        <div class="flex-1"></div>
-
-        <!-- Desktop Navigation (centered) -->
-        <nav class="hidden lg:flex items-center gap-4">
-          <router-link to="/quick-topup" class="flex items-center gap-2 text-sm text-foreground transition-colors">
-            <Zap class="size-4" />
-            {{ $t('menu.quickTopup') }}
-          </router-link>
-
-          <router-link to="/promotions" class="flex items-center gap-2 text-sm text-foreground transition-colors">
-            <Percent class="size-4" />
-            {{ $t('menu.promotions') }}
-          </router-link>
-
-          <router-link to="/coverage-map" class="flex items-center gap-2 text-sm text-foreground transition-colors">
-            <MapPin class="size-4" />
-            {{ $t('menu.coverageMap') }}
-          </router-link>
-
-          <router-link to="/faq" class="flex items-center gap-2 text-sm text-foreground transition-colors">
-            <CircleHelp class="size-4" />
-            {{ $t('menu.faq') }}
-          </router-link>
-
-          <router-link to="/contact" class="flex items-center gap-2 text-sm text-foreground transition-colors">
-            <Phone class="size-4" />
-            {{ $t('menu.contact') }}
-          </router-link>
+        <!-- NAV LINKS - Desktop -->
+        <nav class="hidden lg:flex items-center gap-6 text-body-base text-primary ml-8">
+          <RouterLink to="/products" class="hover:text-primary/80 transition-colors">
+            Sklep
+          </RouterLink>
+          <RouterLink to="/promotions" class="hover:text-primary/80 transition-colors">
+            Promocje
+          </RouterLink>
+          <RouterLink to="/faq" class="hover:text-primary/80 transition-colors">
+            FAQ
+          </RouterLink>
+          <RouterLink to="/contact" class="hover:text-primary/80 transition-colors">
+            Kontakt
+          </RouterLink>
         </nav>
 
-        <!-- Right Side Icons -->
-        <div class="flex items-center gap-1 md:gap-3 flex-shrink-0">
-          <!-- Search Button -->
-          <button @click="toggleSearch"
-            class="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] hover:bg-accent hover:text-accent-foreground size-9 rounded-md relative h-8 w-8 md:h-10 md:w-10">
-            <Search class="size-4 md:size-5" />
-          </button>
+        <!-- RIGHT ACTIONS -->
+        <div class="hidden lg:flex items-center gap-8 ml-auto">
+          <!-- HELP -->
+          <div class="flex items-center gap-2 text-primary">
+            <div class="w-6 h-6 rounded-full border-2 border-secondary flex items-center justify-center flex-shrink-0">
+              <HelpCircle class="h-4 w-4 text-secondary" />
+            </div>
+            <div class="leading-tight">
+              <div class="text-body-base font-semibold">Masz pytanie?</div>
+              <div class="text-body-small font-medium" style="line-height: 120%;">
+                Zadzwoń +48 000 000 000
+              </div>
+            </div>
+          </div>
 
-          <!-- User Button -->
-          <button @click="handleUserIconClick"
-            class="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] hover:bg-accent hover:text-accent-foreground size-9 rounded-md relative h-8 w-8 md:h-10 md:w-10">
-            <User class="size-4 md:size-5" />
-          </button>
+          <!-- CTA -->
+          <UButton size="lg" class="h-[46px] px-8 font-medium" variant="solid" color="blue"
+            @click="router.push('/products')">
+            Dodaduj
+          </UButton>
 
-          <!-- Cart Button -->
-          <router-link to="/cart">
-            <button
-              class="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] hover:bg-accent hover:text-accent-foreground size-9 rounded-md relative h-8 w-8 md:h-10 md:w-10">
-              <ShoppingCart class="size-4 md:size-5" />
-              <!-- Cart Badge -->
-              <span v-if="cartCount > 0"
-                class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center font-bold">
-                {{ cartCount }}
-              </span>
-            </button>
-          </router-link>
+          <div class="flex items-center gap-2">
+            <!-- SEARCH -->
+            <div class="relative">
+              <UButton size="lg" variant="icon" color="icon" class="px-3 py-3" @click="handleSearch">
+                <Search class="size-5" />
+              </UButton>
+            </div>
 
-          <!-- Mobile Menu Toggle -->
-          <button @click="toggleMobileMenu"
-            class="lg:hidden inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] hover:bg-accent hover:text-accent-foreground size-9 rounded-md relative h-8 w-8 md:h-10 md:w-10">
-            <MenuIcon v-if="!isMobileMenuOpen" class="size-4 md:size-5" />
-            <X v-else class="size-4 md:size-5" />
-          </button>
+            <!-- USER MENU -->
+            <div class="relative">
+              <UButton size="lg" variant="icon" color="icon" class="px-3 py-3">
+                <User class="size-5" />
+              </UButton>
+            </div>
+
+            <!-- CART -->
+            <div class="relative">
+              <UButton size="lg" variant="icon" color="icon" class="px-3 py-3" @click="router.push('/cart')">
+                <ShoppingCart class="size-5" />
+                <span v-if="cartItemsCount > 0"
+                  class="absolute top-0 right-0 bg-secondary text-white font-semibold h-4 min-w-[16px] px-1 rounded-full flex items-center justify-center"
+                  style="font-size: 12px; line-height: 130%;">
+                  {{ cartItemsCount }}
+                </span>
+              </UButton>
+            </div>
+          </div>
         </div>
+
+        <!-- MOBILE MENU BUTTON -->
+        <button @click="toggleMobileMenu"
+          class="lg:hidden text-2xl text-primary hover:text-primary/80 transition-colors" aria-label="Menu">
+          <Menu v-if="!isMobileMenuOpen" class="h-6 w-6" />
+          <X v-else class="h-6 w-6" />
+        </button>
       </div>
-
-      <!-- Mobile Menu -->
-      <nav v-if="isMobileMenuOpen" class="lg:hidden mt-4 pt-4 border-t space-y-2">
-        <router-link to="/quick-topup" class="flex items-center gap-2 text-sm hover:text-primary transition-colors py-2"
-          @click="closeMobileMenu">
-          <Zap class="size-4" />
-          {{ $t('menu.quickTopup') }}
-        </router-link>
-
-        <router-link to="/promotions" class="flex items-center gap-2 text-sm hover:text-primary transition-colors py-2"
-          @click="closeMobileMenu">
-          <Percent class="size-4" />
-          {{ $t('menu.promotions') }}
-        </router-link>
-
-        <router-link to="/coverage-map"
-          class="flex items-center gap-2 text-sm hover:text-primary transition-colors py-2" @click="closeMobileMenu">
-          <MapPin class="size-4" />
-          {{ $t('menu.coverageMap') }}
-        </router-link>
-
-        <router-link to="/faq" class="flex items-center gap-2 text-sm hover:text-primary transition-colors py-2"
-          @click="closeMobileMenu">
-          <CircleHelp class="size-4" />
-          {{ $t('menu.faq') }}
-        </router-link>
-
-        <router-link to="/contact" class="flex items-center gap-2 text-sm hover:text-primary transition-colors py-2"
-          @click="closeMobileMenu">
-          <Phone class="size-4" />
-          {{ $t('menu.contact') }}
-        </router-link>
-      </nav>
     </div>
 
-    <!-- Search Modal/Dropdown -->
-    <transition name="fade">
-      <div v-if="isSearchOpen" class="fixed inset-0 bg-black/50 z-50 flex items-start justify-center pt-20"
-        @click="closeSearch">
-        <div class="bg-white rounded-lg shadow-xl w-full max-w-2xl mx-4 p-6" @click.stop>
-          <div class="flex items-center gap-4">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-              class="lucide lucide-search size-5 text-gray-400">
-              <path d="m21 21-4.34-4.34"></path>
-              <circle cx="11" cy="11" r="8"></circle>
-            </svg>
-            <input v-model="searchQuery" type="search" :placeholder="$t('navbar.search')"
-              class="flex-1 outline-none text-lg" @keyup.enter="handleSearch" ref="searchInput">
-            <button @click="closeSearch" class="text-gray-400 hover:text-gray-600">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                class="lucide lucide-x size-5">
-                <path d="M18 6 6 18"></path>
-                <path d="m6 6 12 12"></path>
-              </svg>
-            </button>
+    <!-- MOBILE MENU -->
+    <Transition name="slide-down">
+      <div v-if="isMobileMenuOpen"
+        class="lg:hidden fixed inset-x-0 top-24 bg-white/95 backdrop-blur-md shadow-xl mx-4 rounded-3xl overflow-hidden z-30">
+        <nav class="p-6 space-y-1">
+          <RouterLink to="/products"
+            class="block py-3 px-4 text-primary hover:bg-gray-50 rounded-xl transition-colors text-body-base font-medium"
+            @click="closeMobileMenu">
+            Sklep
+          </RouterLink>
+          <RouterLink to="/promotions"
+            class="block py-3 px-4 text-primary hover:bg-gray-50 rounded-xl transition-colors text-body-base font-medium"
+            @click="closeMobileMenu">
+            Promocje
+          </RouterLink>
+          <RouterLink to="/faq"
+            class="block py-3 px-4 text-primary hover:bg-gray-50 rounded-xl transition-colors text-body-base font-medium"
+            @click="closeMobileMenu">
+            FAQ
+          </RouterLink>
+          <RouterLink to="/contact"
+            class="block py-3 px-4 text-primary hover:bg-gray-50 rounded-xl transition-colors text-body-base font-medium"
+            @click="closeMobileMenu">
+            Kontakt
+          </RouterLink>
+          <div class="border-t border-gray-200 my-4"></div>
+          <div class="px-4 py-3 bg-gray-50 rounded-xl">
+            <p class="text-label-extra-small text-gray-500 mb-1">Potrzebujesz pomocy?</p>
+            <p class="text-body-small font-medium text-primary">+48 000 000 000</p>
           </div>
-        </div>
+        </nav>
       </div>
-    </transition>
+    </Transition>
 
-    <!-- User Dropdown (Only for authenticated users) -->
-    <transition name="fade">
-      <div v-if="isUserDropdownOpen && isAuthenticated" class="fixed inset-0 z-40" @click="closeUserDropdown">
-        <div
-          class="absolute top-16 md:top-20 right-4 bg-white rounded-lg shadow-xl border border-gray-200 w-64 overflow-hidden"
-          @click.stop>
-          <div class="px-4 py-3 bg-gray-50 border-b">
-            <p class="text-xs text-gray-500">{{ $t('navbar.welcome') }}</p>
-            <p class="text-sm font-medium text-gray-900">{{ user?.name }}</p>
-          </div>
-          <router-link to="/account" class="block px-4 py-3 text-sm hover:bg-gray-50 transition-colors"
-            @click="closeUserDropdown">
-            {{ $t('navbar.myAccount') }}
-          </router-link>
-          <router-link to="/orders" class="block px-4 py-3 text-sm hover:bg-gray-50 transition-colors"
-            @click="closeUserDropdown">
-            {{ $t('navbar.orders') }}
-          </router-link>
-          <button @click="handleLogout"
-            class="w-full text-left px-4 py-3 text-sm text-red-600 hover:bg-gray-50 transition-colors">
-            {{ $t('navbar.logout') }}
-          </button>
-        </div>
-      </div>
-    </transition>
+    <!-- MOBILE MENU BACKDROP -->
+    <Transition name="fade">
+      <div v-if="isMobileMenuOpen" @click="closeMobileMenu"
+        class="lg:hidden fixed inset-0 bg-black/20 backdrop-blur-sm z-20"></div>
+    </Transition>
   </header>
-
-  <!-- Login Modal -->
-  <LoginModal v-model:is-open="isLoginModalOpen" @login="handleLogin" @register="handleRegister" />
 </template>
 
 <script setup>
-import { ref, computed, watch, nextTick } from 'vue'
+import { ref, computed, watch, nextTick, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
+import logo from '@/assets/images/logo.png'
 import { useCartStore } from '@/stores/cart'
-import { useUserStore } from '@/stores/user'
-import AnnouncementBar from '@/components/layout/AnnouncementBar.vue'
-import LoginModal from '@/components/layout/LoginModal.vue'
-import { MenuIcon, X, Zap, Percent, MapPin, CircleHelp, Phone, Search, User, ShoppingCart } from 'lucide-vue-next'
+import {
+  HelpCircle,
+  Search,
+  User,
+  ShoppingCart,
+  X,
+  Menu
+} from 'lucide-vue-next'
+
+const cartStore = useCartStore()
+const cartItemsCount = computed(() => cartStore.totalItemsCount)
 
 const router = useRouter()
-const cartStore = useCartStore()
-const userStore = useUserStore()
 
-// Refs
+// Mobile Menu
 const isMobileMenuOpen = ref(false)
-const isSearchOpen = ref(false)
-const isUserDropdownOpen = ref(false)
-const isLoginModalOpen = ref(false)
-const searchQuery = ref('')
-const searchInput = ref(null)
 
-// Computed
-const cartCount = computed(() => cartStore.cartCount)
-const user = computed(() => userStore.user)
-const isAuthenticated = computed(() => userStore.isAuthenticated)
-
-// Methods
 const toggleMobileMenu = () => {
   isMobileMenuOpen.value = !isMobileMenuOpen.value
 }
@@ -202,75 +158,47 @@ const closeMobileMenu = () => {
   isMobileMenuOpen.value = false
 }
 
-const toggleSearch = () => {
-  isSearchOpen.value = !isSearchOpen.value
-}
-
-const closeSearch = () => {
-  isSearchOpen.value = false
-  searchQuery.value = ''
-}
-
-const handleUserIconClick = () => {
-  if (isAuthenticated.value) {
-    toggleUserDropdown()
-  } else {
-    openLoginModal()
-  }
-}
-
-const toggleUserDropdown = () => {
-  isUserDropdownOpen.value = !isUserDropdownOpen.value
-}
-
-const closeUserDropdown = () => {
-  isUserDropdownOpen.value = false
-}
-
-const handleSearch = () => {
-  if (searchQuery.value.trim()) {
-    router.push({ name: 'search', query: { q: searchQuery.value } })
-    closeSearch()
-  }
-}
-
-const handleLogout = () => {
-  userStore.logout()
-  closeUserDropdown()
-  router.push({ name: 'home' })
-}
-
-const openLoginModal = () => {
-  isLoginModalOpen.value = true
-}
-
-const handleLogin = (credentials) => {
-  console.log('Login credentials:', credentials)
-  // TODO: Call your API here
-  userStore.login(credentials)
-  isLoginModalOpen.value = false
-}
-
-const handleRegister = (userData) => {
-  console.log('Register data:', userData)
-  // TODO: Call your API here
-  userStore.register(userData)
-  isLoginModalOpen.value = false
-}
-
-// Focus search input when opened
-watch(isSearchOpen, async (newVal) => {
-  if (newVal) {
-    await nextTick()
-    searchInput.value?.focus()
-  }
+// Close mobile menu on route change
+watch(() => router.currentRoute.value.path, () => {
+  closeMobileMenu()
 })
 </script>
 
 <style scoped>
+/* Transitions */
+.fade-slide-enter-active,
+.fade-slide-leave-active {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.fade-slide-enter-from {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+.fade-slide-leave-to {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+.slide-down-enter-active,
+.slide-down-leave-active {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.slide-down-enter-from {
+  opacity: 0;
+  transform: translateY(-20px);
+}
+
+.slide-down-leave-to {
+  opacity: 0;
+  transform: translateY(-20px);
+}
+
 .fade-enter-active,
 .fade-leave-active {
-  transition: opacity 0.2s ease;
+  transition: opacity 0.3s ease;
 }
 
 .fade-enter-from,

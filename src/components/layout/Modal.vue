@@ -3,13 +3,13 @@
     <Transition name="modal">
       <div v-if="isOpen" class="modal-wrapper">
         <!-- Overlay -->
-        <div 
+        <div
           class="modal-overlay"
           @click="closeOnOverlayClick && close()"
         ></div>
-        
+
         <!-- Dialog Content -->
-        <div 
+        <div
           role="dialog"
           :aria-labelledby="titleId"
           :aria-describedby="descriptionId"
@@ -17,7 +17,7 @@
           :class="contentClass"
         >
           <slot />
-          
+
           <!-- Close Button -->
           <button
             v-if="showCloseButton"
@@ -108,6 +108,7 @@ const handleEscape = (e) => {
   inset: 0;
   z-index: 50;
   background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
 }
 
 .modal-content {
@@ -117,15 +118,15 @@ const handleEscape = (e) => {
   z-index: 50;
   display: grid;
   width: 100%;
-  max-width: 32rem;
+  max-width: var(--container-lg); /* 32rem */
   transform: translate(-50%, -50%);
   gap: 1rem;
-  border-radius: 0.5rem;
-  border: 1px solid hsl(var(--border, 214 32% 91%));
-  background-color: hsl(var(--background, 0 0% 100%));
+  border-radius: var(--radius); /* 10px */
+  border: 1px solid var(--border); /* #0000001a */
+  background-color: var(--color-background); /* #ffffff */
   padding: 1.5rem;
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-  transition: all 0.2s;
+  transition: all 0.2s ease-in-out;
   pointer-events: auto;
 }
 
@@ -133,9 +134,9 @@ const handleEscape = (e) => {
   position: absolute;
   top: 1rem;
   right: 1rem;
-  border-radius: 0.125rem;
+  border-radius: 0.375rem;
   opacity: 0.7;
-  transition: opacity 0.2s;
+  transition: all 0.2s ease-in-out;
   outline: none;
   border: none;
   background: transparent;
@@ -144,15 +145,22 @@ const handleEscape = (e) => {
   display: flex;
   align-items: center;
   justify-content: center;
+  color: var(--color-foreground); /* #0f172a */
 }
 
 .modal-close-button:hover {
   opacity: 1;
+  background-color: var(--color-accent); /* #f1f5f9 */
+  transform: scale(1.05);
 }
 
 .modal-close-button:focus {
-  ring: 2px;
-  ring-offset: 2px;
+  outline: 2px solid var(--color-primary); /* #1C337F */
+  outline-offset: 2px;
+}
+
+.modal-close-button:active {
+  transform: scale(0.95);
 }
 
 .sr-only {
@@ -194,5 +202,12 @@ const handleEscape = (e) => {
   transform: translate(-50%, -50%) scale(1);
   opacity: 1;
 }
-</style>
 
+/* Responsive */
+@media (max-width: 640px) {
+  .modal-content {
+    width: calc(100% - 2rem);
+    padding: 1rem;
+  }
+}
+</style>
