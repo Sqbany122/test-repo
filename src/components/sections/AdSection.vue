@@ -7,6 +7,7 @@
           rounded-[24px]
           px-12 py-12
           flex items-center justify-between
+          h-[295px]
         " style="gap: 68px;">
         <!-- LEFT -->
         <div class="max-w-xl">
@@ -14,7 +15,7 @@
               inline-block mb-4
               px-3 py-1
               rounded-md
-              bg-[#E6FF4F]
+              bg-[#FFD84D]
               text-[12px] font-semibold text-black
             ">
             Tylko online
@@ -29,27 +30,34 @@
             i zyskaj dodatkowe 7 dni za darmo
           </p>
           <!-- BUTTON -->
-          <UButton size="lg" class="h-[46px] px-8 font-medium mt-6" variant="solid" color="white"
-            @click="router.push('/products')">
+          <UButton
+            size="lg"
+            variant="solid"
+            color="white"
+            class="mt-6"
+            @click="router.push('/products')"
+          >
             Sprawdź
           </UButton>
         </div>
-        <!-- RIGHT -->
-        <div class="hidden md:block relative">
+        <!-- RIGHT - ORIGINAL SIZE -->
+        <div class="hidden md:block absolute right-0 top-0 bottom-0">
           <div class="
-              absolute top-5 right-5
+              absolute top-8 right-15
               px-3 py-1.5
               rounded-md
               bg-[#FFD84D]
-              text-black font-semibold text-sm
+              text-black font-semibold text-[15px]
               z-10
             ">
             📱 eSIM
           </div>
-          <img src="@/assets/images/ad-image.png" alt="eSIM Card" class="
-              w-[378px] h-[295px]
-              object-contain
-            " style="mix-blend-mode: luminosity;" />
+          <img
+            src="@/assets/images/ad-image.png"
+            alt="eSIM Card"
+            class="h-full w-auto object-contain"
+            style="mix-blend-mode: luminosity;"
+          />
         </div>
       </div>
     </div>
@@ -80,18 +88,4 @@ const wrapperClass = computed(() =>
     ? 'bg-[linear-gradient(135deg,#DE2458_0%,#C72654_100%)] shadow-[0_20px_80px_rgba(0,0,0,0.35)]'
     : 'bg-[linear-gradient(135deg,#273E8E_0%,#1C337F_100%)] shadow-[0_20px_80px_rgba(0,0,0,0.35)]'
 )
-
-/**
- * BUTTON WITH MAIN.CSS CLASSES
- */
-const buttonClass = computed(() =>
-  props.variant === 'pink'
-    ? '!text-[#B51246] hover:!bg-[#B51246] hover:!text-white !border-transparent hover:!border-white'
-    : '!text-[#1C337F] hover:!bg-[#1C337F] hover:!text-white !border-transparent hover:!border-white'
-)
-
-const buttonStyle = computed(() => ({
-  fontSize: '15px',
-  backgroundColor: props.variant === 'pink' ? '#ffffff' : '#ffffff',
-}))
 </script>
