@@ -1,75 +1,128 @@
 <template>
-  <UCard class="flex flex-col h-full gap-6 rounded-xl cursor-pointer hover:shadow-lg transition-shadow"
-    @click="goToProduct">
-    <div class="px-6 pt-6 flex-1">
-      <div class="flex items-start justify-between mb-3">
-        <div class="flex-1">
-          <h3 class="mb-1 text-black">{{ product.name }}</h3>
-          <div class="flex items-center gap-2">
-            <UBadge>{{ product.type }}</UBadge>
-            <span v-if="product.additionalType" class="text-xs text-muted-foreground">+ dostępna {{
-              product.additionalType }}</span>
+  <UCard class="flex flex-col h-full rounded-[24px] bg-white shadow-[0_0_4px_0_rgba(28,51,127,0.1)] transition-shadow">
+    <div class="p-6 flex flex-col gap-5 cursor-pointer h-full" @click="goToProduct">
+      <!-- TOP CONTENT -->
+      <div class="flex flex-col gap-5">
+        <!-- BADGES TOP -->
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center gap-1 px-1.5 py-1 text-[12px] leading-[150%] rounded-lg border border-[#E8EAF2] bg-[#E8EAF2] text-[#1F2937]">
+            {{ product.location }}
+          </span>
+          <span v-if="product.isBestseller" class="inline-flex items-center gap-1 px-1.5 py-1 text-[12px] leading-[150%] rounded-lg !bg-[#FBE8ED] !text-[#D9214E]">
+            Bestseller
+          </span>
+        </div>
+
+        <!-- TITLE -->
+        <h3 class="text-[24px] font-bold text-[#1C337F] leading-[130%]">{{ product.name }}</h3>
+
+        <!-- BADGES: eSIM + Operator -->
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center gap-1 px-1 py-1 text-[12px] leading-[150%] rounded-lg border border-[#F8F3ED] bg-[#F8F3ED] text-[#1F2937]">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+              <line x1="12" y1="18" x2="12.01" y2="18"/>
+            </svg>
+            <span>{{ product.type }}</span>
+          </span>
+          <div v-if="product.operator" class="flex items-center gap-1.5 text-[12px] leading-[150%]">
+            <img v-if="product.operatorLogo" :src="product.operatorLogo" :alt="product.operator" class="h-5">
+            <span v-else class="text-[#1F2937]">{{ product.operator }}</span>
+          </div>
+        </div>
+
+        <!-- ICONS INFO -->
+        <div class="bg-[#F9FAFB] rounded-2xl px-4 py-3 space-y-2">
+          <!-- Location -->
+          <div class="flex items-center gap-3 text-base">
+            <svg class="w-5 h-5 text-[#1C337F]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            <span class="text-[#374151] leading-[150%]">{{ product.location }}</span>
+          </div>
+          <!-- Duration -->
+          <div class="flex items-center gap-3 text-base">
+            <svg class="w-5 h-5 text-[#1C337F]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+              <line x1="16" y1="2" x2="16" y2="6"/>
+              <line x1="8" y1="2" x2="8" y2="6"/>
+              <line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+            <span class="text-[#374151] leading-[150%]">{{ product.duration }}</span>
+          </div>
+          <!-- Data Amount -->
+          <div class="flex items-center gap-3 text-base">
+            <svg class="w-5 h-5 text-[#1C337F]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+            </svg>
+            <span class="text-[#374151] leading-[150%]">{{ product.dataAmount }}</span>
+          </div>
+          <!-- Coverage -->
+          <div class="flex items-center gap-3 text-base">
+            <svg class="w-5 h-5 text-[#1C337F]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="2" y1="12" x2="22" y2="12"/>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+            <span class="text-[#374151] leading-[150%]">{{ product.coverage }}</span>
+          </div>
+          <!-- Function -->
+          <div v-if="product.function" class="flex items-center gap-3 text-base">
+            <svg class="w-5 h-5 text-[#1C337F]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+              <path d="M1.42 9a16 16 0 0 1 21.16 0"/>
+              <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+              <line x1="12" y1="20" x2="12.01" y2="20"/>
+            </svg>
+            <span class="text-[#374151] leading-[150%]">{{ product.function }}</span>
           </div>
         </div>
       </div>
-      <div class="space-y-2 mb-4">
-        <!-- Location -->
-        <div class="flex items-center gap-2 text-sm">
-          <MapPin class="size-4 text-muted-foreground" />
-          <span class="text-black">{{ product.location }}</span>
+
+      <!-- BOTTOM CONTENT - Zawsze na dole -->
+      <div class="mt-auto flex flex-col gap-5">
+        <!-- PRICING -->
+        <div class="text-right">
+          <!-- Old Price (crossed) -->
+          <div v-if="product.oldPrice" class="flex items-center justify-end gap-2 mb-1">
+            <span class="text-sm text-[#1C337F]/40 line-through">{{ product.oldPrice }} zł</span>
+            <span class="text-xs font-semibold text-[#10B981] bg-[#D1FAE5] px-2 py-0.5 rounded">
+              Oszczędzasz {{ product.oldPrice - product.price }} zł
+            </span>
+          </div>
+          <!-- Current Price -->
+          <p class="text-[24px] font-bold text-[#1C337F] leading-[130%]">{{ product.price }} zł</p>
         </div>
 
-        <!-- Duration -->
-        <div class="flex items-center gap-2 text-sm">
-          <Calendar class="size-4 text-muted-foreground" />
-          <span class="text-black">{{ product.duration }}</span>
-        </div>
-
-        <!-- Data Amount -->
-        <div class="flex items-center gap-2 text-sm">
-          <Signal class="size-4 text-muted-foreground" />
-          <span class="text-black">{{ product.dataAmount }} GB</span>
-        </div>
-
-        <!-- Coverage -->
-        <div class="flex items-center gap-2 text-sm">
-          <Radio class="size-4 text-muted-foreground" />
-          <span class="text-black">{{ product.coverage }}</span>
-        </div>
-        <!-- Function -->
-        <div v-if="product.function" class="flex items-center gap-2 text-sm">
-          <Wifi class="size-4 text-muted-foreground" />
-          <span class="text-black">{{ product.function }}</span>
-        </div>
-      </div>
-      <div v-if="product.tags && product.tags.length" class="flex flex-wrap gap-1 mb-4">
-        <span v-for="(tag, index) in product.tags" :key="index" data-slot="badge"
-          class="inline-flex items-center justify-center rounded-md border px-2 py-0.5 font-medium w-fit whitespace-nowrap shrink-0 [&>svg]:size-3 gap-1 [&>svg]:pointer-events-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive transition-[color,box-shadow] overflow-hidden text-foreground [a&]:hover:bg-accent [a&]:hover:text-accent-foreground text-xs">
-          {{ tag }}
-        </span>
-      </div>
-
-      <!-- Operator Info -->
-      <p class="text-xs text-muted-foreground">
-        {{ $t('productsCollection.productsList.operator', { operator: product.operator }) }}
-      </p>
-    </div>
-    <template #footer>
-      <div class="flex items-center justify-between py-2">
-        <div>
-          <p class="text-2xl font-semibold text-black">{{ product.price }} zł</p>
-        </div>
-        <UButton @click.stop="handleAddToCart" size="md">
+        <!-- BUTTON: Dodaj do koszyka -->
+        <UButton
+          @click.stop="handleAddToCart"
+          size="sm"
+          color="primary"
+          variant="solid"
+          block
+        >
           {{ $t('productsCollection.productsList.addToCart') }}
         </UButton>
+
+        <!-- BUTTON: Zobacz szczegóły -->
+        <UButton
+          @click.stop="goToProduct"
+          size="sm"
+          color="primary"
+          variant="ghost"
+          block
+        >
+          Zobacz szczegóły
+        </UButton>
       </div>
-    </template>
+    </div>
   </UCard>
 </template>
 
 <script setup>
-import { defineProps, ref } from 'vue'
-import { MapPin, Calendar, Signal, Radio, Wifi } from 'lucide-vue-next'
+import { defineProps } from 'vue'
 import { useCartStore } from '@/stores/cart'
 import { useRouter } from 'vue-router'
 
