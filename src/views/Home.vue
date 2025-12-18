@@ -8,6 +8,9 @@
         <router-link to="/products">
           <UButton class="mr-4">Produkty</UButton>
         </router-link>
+        <router-link to="/academy">
+          <UButton class="mr-4">Akademia</UButton>
+        </router-link>
         <router-link to="/faq">
           <UButton>Kup teraz, aktywuj kiedy chcesz</UButton>
         </router-link>

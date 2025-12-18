@@ -30,8 +30,8 @@
         <div class="grid grid-cols-3 gap-4">
             <div class="space-y-2">
                 <UFormField :label="$t('checkout.personalData.zipCode')" class="w-full" required>
-                    <UInput class="w-full" v-model="companyDataFormData.zipCode" variant="subtle" placeholder=""
-                        size="lg" />
+                    <UInput v-maska="'##-###'" class="w-full" v-model="companyDataFormData.zipCode" variant="subtle"
+                        placeholder="" size="lg" />
                 </UFormField>
             </div>
             <div class="col-span-2 space-y-2">
@@ -79,8 +79,8 @@
                             class="bg-gray-100 dark:bg-gray-800 border rounded-md px-3 py-2 flex items-center text-sm text-gray-500 min-w-[60px] justify-center w-24 h-9">
                             +48
                         </div>
-                        <UInput class="w-full" variant="subtle" v-model="companyDataFormData.phone" placeholder=""
-                            size="lg" />
+                        <UInput v-maska="'### ### ###'" class="w-full" variant="subtle"
+                            v-model="companyDataFormData.phone" placeholder="" size="lg" />
                     </div>
                 </UFormField>
                 <p class="text-sm text-muted-foreground">{{ $t('checkout.personalData.phoneNote') }}</p>
@@ -104,6 +104,7 @@ import { useCheckoutStore } from '@/stores/checkout'
 import { storeToRefs } from 'pinia'
 import { useAppToast } from '@/composables/useAppToast'
 import { useI18n } from 'vue-i18n'
+import { vMaska } from 'maska/vue'
 
 const i18n = useI18n()
 const { showInfoToast } = useAppToast()

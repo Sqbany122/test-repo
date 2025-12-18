@@ -1,0 +1,19 @@
+{
+    "tutorialProblems": [
+        {
+            "id": 1,
+            "title": "How to install the SIM card",
+            "description": "This problem will show you how to install the SIM card"
+        },
+        {
+            "id": 2,
+            "title": "How to install the eSIM card",
+            "description": "This problem will show you how to install the eSIM card"
+        },
+        {
+            "id": 3,
+            "title": "How to install the physical SIM card",
+            "description": "This problem will show you how to install the physical SIM card"
+        }
+    ]
+}

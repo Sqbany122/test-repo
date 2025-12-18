@@ -50,8 +50,8 @@
                         class="bg-gray-100 dark:bg-gray-800 border rounded-md px-3 py-2 flex items-center text-sm text-gray-500 min-w-[60px] justify-center w-24 h-9">
                         +48
                     </div>
-                    <UInput class="w-full" variant="subtle" v-model="personalDataFormData.phone" placeholder=""
-                        size="lg" />
+                    <UInput v-maska="'### ### ###'" class="w-full" variant="subtle" v-model="personalDataFormData.phone"
+                        placeholder="" size="lg" />
                 </div>
             </UFormField>
             <p class="text-sm text-muted-foreground">{{ $t('checkout.personalData.phoneNote') }}</p>

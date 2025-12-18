@@ -31,7 +31,7 @@
                 </div>
             </div>
         </UCard>
-        <UCard class="p-6">
+        <UCard class="p-6 mb-12">
             <div data-slot="card-content" class="px-6 [&amp;:last-child]:pb-6 py-16 text-center">
                 <div class="inline-flex items-center justify-center size-20 rounded-full bg-muted mb-4">
                     <Globe class="size-10 text-muted-foreground" />
@@ -50,11 +50,42 @@
                 </div>
             </div>
         </UCard>
+        <div class="grid md:grid-cols-3 gap-6">
+            <UCard
+                class="bg-card text-card-foreground flex flex-col rounded-xl hover:shadow-lg transition-shadow cursor-pointer px-6 py-6 text-center">
+                <div class="inline-flex items-center justify-center size-14 rounded-full bg-primary/10 mb-4">
+                    <Signal class="size-7 text-primary" />
+                </div>
+                <h3 class="mb-2">Automatyczny wybór sieci</h3>
+                <p class="text-sm text-muted-foreground">Nasze karty automatycznie łączą się z najlepszym dostępnym
+                    operatorem
+                </p>
+            </UCard>
+            <UCard
+                class="bg-card text-card-foreground flex flex-col gap-6 rounded-xl hover:shadow-lg transition-shadow cursor-pointer px-6 py-6 text-center">
+                <div class="inline-flex items-center justify-center size-14 rounded-full bg-primary/10 mb-4">
+                    <Wifi class="size-7 text-primary" />
+                </div>
+                <h3 class="mb-2">5G w największych miastach</h3>
+                <p class="text-sm text-muted-foreground mb-4">Dostęp do ultraszybkiego Internetu 5G w ponad 200 miastach
+                    USA</p>
+            </UCard>
+            <UCard
+                class="bg-card text-card-foreground flex flex-col gap-6 rounded-xl hover:shadow-lg transition-shadow cursor-pointer px-6 py-6 text-center">
+                <div class="inline-flex items-center justify-center size-14 rounded-full bg-primary/10 mb-4">
+                    <MapPin class="size-7 text-primary" />
+                </div>
+                <h3 class="mb-2">Zasięg w całych USA</h3>
+                <p class="text-sm text-muted-foreground mb-4">Pokrycie we wszystkich 50 stanach oraz Puerto Rico i
+                    Wyspach
+                    Dziewiczych</p>
+            </UCard>
+        </div>
     </UContainer>
 </template>
 
 <script setup>
-import { MapPin, Search, Globe } from 'lucide-vue-next'
+import { MapPin, Search, Globe, Smartphone, Signal, Wifi } from 'lucide-vue-next'
 
 const popularCities = [
     {
