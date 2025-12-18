@@ -335,8 +335,7 @@
       "youCanSelectMultipleCountriesShowCardsWorkingInAllSelectedLocations": "You can select multiple countries - we will show cards working in all selected locations"
     },
     "step3": {
-      "title": "Travel dates",
-      "description": "Select travel dates",
+      "title": "When and for how long are you traveling?",
       "withoutDate": "Without date",
       "dateRange": "Date range",
       "startDate": "Start date",
@@ -346,7 +345,7 @@
       "withoutDateProblemDescription": "We will recommend you universal cards with a 30-day validity period that you can activate at any time before your trip.",
       "endDate": "End date",
       "selectDateRange": "Select date range",
-      "selectDateRangePlaceholder": "Select departure and return dates",
+      "selectDateRangePlaceholder": "Departure - Return",
       "selectDateRangeDescription": "Select a date range to get the best SIM card recommendations",
       "duration": "Trip duration: {days} days",
       "durationDescription": "We recommend a card valid for {days} days",
@@ -357,12 +356,12 @@
       "optionalStepDescription": "This step is optional - you can skip it"
     },
     "step4": {
-      "title": "Important features",
-      "description": "Select important features",
+      "title": "What is important to you?",
+      "importantFeaturesTitle": "Select features that are important to you",
       "importantFunctions": "Important features",
       "withoutImportantFunctions": "Without important features",
       "selectImportantFunctions": "Select important features",
-      "selectImportantFunctionsDescription": "Select important features to get the best SIM card recommendations"
+      "selectImportantFunctionsDescription": "You can select multiple options - we will match the best offer for you."
     },
     "summaryStep": {
       "title": "Your recommendations",

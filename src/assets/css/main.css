@@ -450,6 +450,10 @@
   border-radius: 24px;
 }
 
+.rounded-checkbox {
+  border-radius: 8px;
+}
+
 .border-input {
   border-color: var(--input);
 }

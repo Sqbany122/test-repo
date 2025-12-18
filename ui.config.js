@@ -12,6 +12,13 @@ export default {
       base: 'max-w-screen-xl mx-auto px-4 sm:px-4 md:px-4 lg:px-4 py-12'
     },
 
+    checkbox: {
+      slots: {
+        base: '!w-[20px] !h-[20px] !rounded-[8px] !ring-[#1C337F]',
+        label: 'text-[14px] text-[#1C337F]'
+      }
+    },
+
     // ========================================
     // PRZYCISKI - DOKŁADNE KOLORY Z FIGMY
     // ========================================
@@ -116,6 +123,15 @@ export default {
           color: 'primary',
           variant: 'outline',
           class: 'hover:!bg-[#1C337F] hover:!text-white !bg-transparent !ring-2 !ring-[#1C337F] focus-visible:ring-2 focus-visible:ring-[#1C337F] focus-visible:ring-offset-2'
+        },
+
+        // ========================================
+        // OUTLINE RED
+        // ========================================
+        {
+          color: 'red',
+          variant: 'outline',
+          class: 'hover:!bg-[#D9214E] hover:!text-white text-[#D9214E] !bg-transparent !ring-2 !ring-[#D9214E]'
         },
 
         // ========================================
@@ -391,6 +407,14 @@ export default {
         color: 'primary',
         variant: 'pill',
         size: 'md'
+      }
+    },
+    pricingPlan: {
+      slots: {
+        title: 'text-lg font-bold',
+        titleWrapper: 'justify-center',
+        footer: 'flex flex-col gap-2',
+        priceWrapper: 'gap-0 !mt-0 items-center justify-center'
       }
     }
   }
