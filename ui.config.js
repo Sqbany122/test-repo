@@ -22,17 +22,17 @@ export default {
         color: 'primary'
       },
       slots: {
-        base: 'inline-flex items-center justify-center font-bold transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed',
+        base: 'inline-flex items-center justify-center font-bold transition-all focus-visible:outline-0 disabled:cursor-not-allowed rounded-[20px]',
         leadingIcon: 'shrink-0',
         trailingIcon: 'shrink-0'
       },
       variants: {
         // ROZMIARY
         size: {
-          // Large buttons (18px text)
-          lg: 'px-6 py-3 text-[16px] leading-[150%] rounded-xl gap-2 font-medium text-[16px]',
-          // Small buttons (16px text)
-          sm: 'px-4 py-2 text-[16px] leading-[150%] rounded-md gap-1.5',
+          // Small buttons (14px text) - ProductCard
+          sm: 'h-[37px] px-6 py-2 text-[14px] leading-[150%] rounded-2xl gap-1 font-semibold',
+          // Large buttons (16px text) - Home sections
+          lg: 'px-6 py-3 text-[16px] leading-[150%] gap-2 font-medium text-[16px]',
           // Icon only
           icon: 'p-2'
         },
@@ -43,7 +43,7 @@ export default {
           secondary: '',
           triary: '',
           ghost: '',
-          red: 'bg-[#D9214E] text-white hover:bg-[#AD1A3E] active:bg-[#971736] focus-visible:outline-[#D9214E]'
+          red: 'bg-[#D9214E] text-white hover:bg-[#AD1A3E] active:bg-[#971736] focus-visible:ring-2 focus-visible:ring-[#D9214E] focus-visible:ring-offset-2'
         },
 
         // WARIANTY
@@ -63,7 +63,7 @@ export default {
         {
           color: 'primary',
           variant: 'solid',
-          class: 'bg-[#1C337F] text-white hover:bg-[#162865] active:bg-[#132358] focus-visible:outline-[#1C337F]'
+          class: '!bg-[#1C337F] !text-[#FEFDFD] hover:!bg-[#162865] hover:!text-[#FEFDFD] active:!bg-[#132358] focus-visible:ring-2 focus-visible:ring-[#1C337F] focus-visible:ring-offset-2'
         },
         {
           color: 'primary',
@@ -79,7 +79,7 @@ export default {
         {
           color: 'primary',
           variant: 'ghost',
-          class: '!bg-transparent text-[#1C337F] hover:bg-[#1C337F] hover:text-white disabled:ring-0 disabled:bg-transparent disabled:text-[#1C337F] disabled:opacity-50 disabled:cursor-not-allowed'
+          class: '!bg-transparent text-[#1C337F] hover:bg-[#1C337F] hover:text-white focus-visible:ring-2 focus-visible:ring-[#1C337F] focus-visible:ring-offset-2 disabled:ring-0 disabled:bg-transparent disabled:text-[#1C337F] disabled:opacity-50 disabled:cursor-not-allowed'
         },
 
         // ========================================
@@ -88,7 +88,7 @@ export default {
         {
           color: 'blue',
           variant: 'solid',
-          class: 'bg-[#1C337F] text-white hover:bg-transparent hover:ring-2 hover:ring-[#1C337F] hover:text-[#1C337F] disabled:ring-0 disabled:bg-[#1C337F] disabled:text-white disabled:opacity-50 disabled:cursor-not-allowed'
+          class: 'bg-[#1C337F] text-white hover:bg-transparent hover:ring-2 hover:ring-[#1C337F] hover:text-[#1C337F] focus-visible:ring-2 focus-visible:ring-[#1C337F] focus-visible:ring-offset-2 disabled:ring-0 disabled:bg-[#1C337F] disabled:text-white disabled:opacity-50 disabled:cursor-not-allowed'
         },
 
         // ========================================
@@ -97,7 +97,7 @@ export default {
         {
           color: 'icon',
           variant: 'icon',
-          class: 'rounded-full flex items-center justify-center text-primary hover:bg-gray-100 transition-all'
+          class: 'rounded-full flex items-center justify-center text-primary hover:bg-gray-100 transition-all focus-visible:ring-2 focus-visible:ring-[#1C337F]'
         },
 
         // ========================================
@@ -106,7 +106,7 @@ export default {
         {
           color: 'icon',
           variant: 'icon',
-          class: 'rounded-full flex items-center justify-center text-primary hover:bg-gray-100 transition-all bg-white shadow-md disabled:opacity-50 disabled:cursor-not-allowed'
+          class: 'rounded-full flex items-center justify-center text-primary hover:bg-gray-100 transition-all bg-white shadow-md focus-visible:ring-2 focus-visible:ring-[#1C337F] disabled:opacity-50 disabled:cursor-not-allowed'
         },
 
         // ========================================
@@ -115,7 +115,7 @@ export default {
         {
           color: 'primary',
           variant: 'outline',
-          class: 'hover:!bg-[#1C337F] hover:!text-white !bg-transparent !ring-2 !ring-[#1C337F]'
+          class: 'hover:!bg-[#1C337F] hover:!text-white !bg-transparent !ring-2 !ring-[#1C337F] focus-visible:ring-2 focus-visible:ring-[#1C337F] focus-visible:ring-offset-2'
         },
 
         // ========================================
@@ -124,7 +124,7 @@ export default {
         {
           color: 'white',
           variant: 'solid',
-          class: 'bg-white text-black hover:bg-[#F4F6FB] active:bg-[#E8EAF2] focus-visible:outline-[#1C337F]'
+          class: 'bg-white text-black hover:bg-[#F4F6FB] active:bg-[#E8EAF2] focus-visible:ring-2 focus-visible:ring-[#1C337F] focus-visible:ring-offset-2'
         }
       ]
     },
