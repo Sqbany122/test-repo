@@ -10,10 +10,10 @@
 
     <!-- Search Bar (only when search is enabled) -->
     <div v-if="filterType.type === 'search'" class="mb-3 relative">
-      <UInput v-model="searchQuery" :placeholder="search?.placeholder || 'Szukaj...'"
-        class="w-full rounded-xl bg-muted border-none" variant="outline" color="primary">
+      <UInput v-model="searchQuery" placeholder="Szukaj kraju" class="w-full ring-1 ring-[#1C337F] rounded-xl h-[48px]"
+        variant="ghost" color="primary" :ui="{ base: 'h-[48px] rounded-xl' }">
         <template #leading>
-          <Search class="size-4 text-muted-foreground" />
+          <TicketsPlane class="size-5" />
         </template>
       </UInput>
     </div>
@@ -31,7 +31,7 @@
     <!-- Date Picker (when filterType is datepicker) -->
     <div v-if="filterType.type === 'datepicker'" class="flex flex-col gap-2">
       <span class="text-xs text-muted-foreground">Wybierz datę podróży</span>
-      <UPopover>
+      <UPopover :ui="{ content: 'w-full z-100' }">
         <UButton variant="outline" color="primary" class="w-full gap-2 justify-start !ring-1">
           <template v-if="dateRange.start">
             <template v-if="dateRange.end">
@@ -81,10 +81,9 @@
 
 <script setup>
 import { ref, computed, watch } from 'vue'
-import { Calendar, Info, Search, ChevronLeft, ChevronRight } from 'lucide-vue-next'
+import { Calendar, Info, Search, TicketsPlane } from 'lucide-vue-next'
 import { DateFormatter, getLocalTimeZone, today } from '@internationalized/date'
 import ScrollArea from '@/components/layout/ScrollArea.vue'
-import CheckboxOption from './CheckboxOption.vue'
 import { storeToRefs } from 'pinia'
 import { useProductsFiltersStore } from '@/stores/productsFilters'
 
@@ -169,7 +168,7 @@ const calculateDaysBetween = computed(() => {
   if (dateRange.value.start && dateRange.value.end) {
     const startDate = dateRange.value.start.toDate(getLocalTimeZone())
     const endDate = dateRange.value.end.toDate(getLocalTimeZone())
-    const daysDiff = Math.ceil((endDate - startDate) / (1000 * 60 * 60 * 24))
+    const daysDiff = Math.ceil((endDate - startDate) / (1000 * 60 * 60 * 24)) + 1
     return daysDiff
   }
   return 0

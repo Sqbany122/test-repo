@@ -45,7 +45,7 @@
                                     style="box-shadow: 0 0 0 4px #1C337F33;">
                                     <UCalendar v-model="dateRange"
                                         class="p-6 !border-2 !border-[#1C337F] !rounded-[20px] !bg-white"
-                                        :number-of-months="2" range />
+                                        :number-of-months="2" range :min-value="minDate" />
                                 </div>
                             </template>
                         </UPopover>
@@ -114,7 +114,7 @@
 <script setup>
 import { Calendar, Info } from 'lucide-vue-next'
 import { ref, shallowRef, computed, markRaw, toRaw, watch } from 'vue'
-import { DateFormatter, getLocalTimeZone } from '@internationalized/date'
+import { DateFormatter, getLocalTimeZone, today } from '@internationalized/date'
 import { useConfiguratorStore } from '@/stores/configurator'
 import { storeToRefs } from 'pinia'
 
@@ -140,6 +140,9 @@ const dateFormatter = new DateFormatter('pl-PL', {
     dateStyle: 'medium'
 })
 
+// Set minimum date to today (disable past dates)
+const minDate = today(getLocalTimeZone())
+
 const dateRange = ref({
     start: configurator.value.data.selectedDateRange.start ? toRaw(configurator.value.data.selectedDateRange.start) : null,
     end: configurator.value.data.selectedDateRange.end ? toRaw(configurator.value.data.selectedDateRange.end) : null
@@ -156,7 +159,7 @@ watch(dateRange, (newVal) => {
     if (newVal.start && newVal.end) {
         const startDate = newVal.start.toDate(getLocalTimeZone())
         const endDate = newVal.end.toDate(getLocalTimeZone())
-        const daysDiff = Math.ceil((endDate - startDate) / (1000 * 60 * 60 * 24))
+        const daysDiff = Math.ceil((endDate - startDate) / (1000 * 60 * 60 * 24)) + 1
         configuratorStore.setData({ selectedDateDaysCount: daysDiff })
     } else {
         configuratorStore.setData({ selectedDateDaysCount: 0 })
@@ -167,7 +170,7 @@ const calculateDaysBetween = computed(() => {
     if (dateRange.value.start && dateRange.value.end) {
         const startDate = dateRange.value.start.toDate(getLocalTimeZone())
         const endDate = dateRange.value.end.toDate(getLocalTimeZone())
-        return Math.ceil((endDate - startDate) / (1000 * 60 * 60 * 24))
+        return Math.ceil((endDate - startDate) / (1000 * 60 * 60 * 24)) + 1
     }
     return 0
 })

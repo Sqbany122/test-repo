@@ -24,7 +24,6 @@ declare module 'vue' {
     CartProductCard: typeof import('./src/components/cart/CartProductCard.vue')['default']
     CartSummaryCard: typeof import('./src/components/cart/CartSummaryCard.vue')['default']
     CheckboxFilter: typeof import('./src/components/products/filters/CheckboxFilter.vue')['default']
-    CheckboxOption: typeof import('./src/components/products/filters/CheckboxOption.vue')['default']
     CheckoutCompanyDataCompleted: typeof import('./src/components/checkout/data/CheckoutCompanyDataCompleted.vue')['default']
     CheckoutCompanyDataForm: typeof import('./src/components/checkout/data/CheckoutCompanyDataForm.vue')['default']
     CheckoutDataForm: typeof import('./src/components/checkout/CheckoutDataForm.vue')['default']
