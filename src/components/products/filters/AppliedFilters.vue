@@ -3,13 +3,12 @@
         <template v-if="hasActiveFilters" v-for="group in groupedFilterBadges" :key="group.filterKey">
             <div class="flex items-center gap-2">
                 <span class="text-sm text-muted-foreground">{{ group.filterTitle }}:</span>
-                <template v-for="badge in group.badges" :key="`${group.filterKey}-${badge.value}`">
-                    <UBadge @click="removeFilter(group.filterKey, badge.value)" size="md" class="cursor-pointer"
-                        variant="subtle">
-                        {{ badge.label }}
-                        <X class="size-3 ml-1" />
-                    </UBadge>
-                </template>
+                <UBadge v-for="badge in group.badges" :key="`${group.filterKey}-${badge.value}`" color="primary"
+                    variant="solid" size="md"
+                    class="bg-card cursor-pointer !border-1 !border-[#1C337F] !text-[#1C337F] py-2 px-4 rounded-24">
+                    <span>{{ badge.label }}</span>
+                    <X class="size-4" @click.stop="removeFilter(group.filterKey, badge.value)" />
+                </UBadge>
             </div>
         </template>
         <template v-if="hasPhoneFilter">

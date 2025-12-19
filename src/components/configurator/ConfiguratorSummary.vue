@@ -1,5 +1,5 @@
 <template>
-    <UPageCard class="rounded-3xl">
+    <UCard class="rounded-[32px] p-6">
         <div class="flex flex-col gap-6">
             <!-- TITLE WITH ICON -->
             <div class="flex items-center gap-3">
@@ -155,11 +155,11 @@
                                 <span class="text-[14px] leading-[150%] text-black">{{ product.dataAmount }}
                                     GB</span>
                                 <span class="text-[14px] leading-[150%] text-black">{{ product.duration
-                                    }}</span>
+                                }}</span>
                                 <span class="text-[14px] leading-[150%] text-black">{{ product.coverage
-                                    }}</span>
+                                }}</span>
                                 <span class="text-[14px] leading-[150%] text-black">{{ product.operator
-                                    }}</span>
+                                }}</span>
                                 <span class="text-[14px] leading-[150%] text-black">{{
                                     product.function }}</span>
                             </div>
@@ -215,7 +215,7 @@
                 </UButton>
             </div>
         </div>
-    </UPageCard>
+    </UCard>
     <ProductsCartDrawer :isOpen="isDrawerOpen" @close="isDrawerOpen = false" />
 </template>
 

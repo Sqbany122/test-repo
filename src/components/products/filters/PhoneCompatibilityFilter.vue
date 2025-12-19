@@ -1,13 +1,14 @@
 <template>
     <div class="flex items-center justify-between mb-3">
-        <h4 class="text-black">
-            {{ $t('productsCollection.filters.phoneCompatibility') }}
+        <h4 class="text-primary text-[18px]">
+            Kompatybilność telefonu
         </h4>
-        <Info class="size-4 text-muted-foreground cursor-pointer" />
+        <Info class="size-4 cursor-pointer text-primary" />
     </div>
-    <UButton v-if="!hasPhoneFilter" variant="outline" class="w-full gap-4" @click="openPhoneCompatibilityModal">
+    <UButton v-if="!hasPhoneFilter" variant="outline" color="primary" class="w-full justify-start !ring-1"
+        @click="openPhoneCompatibilityModal">
         <Smartphone class="size-4" />
-        <span>{{ $t('productsCollection.filters.phoneCompatibility') }}</span>
+        <span class="text-[16px] font-normal">Sprawdź telefon</span>
     </UButton>
     <UAlert v-else variant="info" class="w-full p-3 bg-muted/50 ring ring-default">
         <template #title>

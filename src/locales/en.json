@@ -115,10 +115,10 @@
     "loading": "Loading...",
     "error": "Error: {message}",
     "sorting": {
-      "priceAsc": "Price: ascending",
-      "priceDesc": "Price: descending",
-      "dataAmount": "Data: most",
-      "duration": "Duration: longest"
+      "priceAsc": "Price ascending",
+      "priceDesc": "Price descending",
+      "dataAmount": "Data most",
+      "duration": "Duration longest"
     },
     "empty": {
       "similarProducts": {

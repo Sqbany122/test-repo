@@ -1,17 +1,17 @@
 <template>
   <div class="space-y-2">
     <div class="flex items-center justify-between mb-3">
-      <h4 class="text-black">
+      <h4 class="text-primary text-[18px]">
         {{ title }}
         <span v-if="filterType.type === 'search'">({{ searchOptions.length > 0 ? searchOptions.length : 0 }})</span>
       </h4>
-      <Info class="size-4 text-muted-foreground cursor-pointer" v-show="showInfo" />
+      <Info class="size-4 cursor-pointer" v-show="showInfo" />
     </div>
 
     <!-- Search Bar (only when search is enabled) -->
     <div v-if="filterType.type === 'search'" class="mb-3 relative">
       <UInput v-model="searchQuery" :placeholder="search?.placeholder || 'Szukaj...'"
-        class="w-full rounded-md bg-muted border-none" variant="subtle">
+        class="w-full rounded-xl bg-muted border-none" variant="outline" color="primary">
         <template #leading>
           <Search class="size-4 text-muted-foreground" />
         </template>
@@ -21,9 +21,10 @@
     <!-- Scrollable SearchOptions Container (only when search is enabled AND user is typing) -->
     <ScrollArea v-if="filterType.type === 'search' && searchQuery.trim()">
       <div class="space-y-2">
-        <CheckboxOption v-for="option in filteredSearchOptions" :key="option.value" :option="option"
+        <UCheckbox v-for="option in filteredSearchOptions" :key="option.value" :label="option.label"
           :checked="isChecked(option.value)" :checkbox-id="`${title}-${option.value}`"
-          @toggle="toggleOption(option.value)" />
+          @update:modelValue="toggleOption(option.value)"
+          :ui="{ base: '!ring-[black]', label: 'text-black font-normal' }" />
       </div>
     </ScrollArea>
 
@@ -31,7 +32,7 @@
     <div v-if="filterType.type === 'datepicker'" class="flex flex-col gap-2">
       <span class="text-xs text-muted-foreground">Wybierz datę podróży</span>
       <UPopover>
-        <UButton variant="outline" class="w-full gap-2 justify-start p-4 h-9 rounded-md">
+        <UButton variant="outline" color="primary" class="w-full gap-2 justify-start !ring-1">
           <template v-if="dateRange.start">
             <template v-if="dateRange.end">
               {{ dateFormatter.format(dateRange.start.toDate(getLocalTimeZone())) }} - {{
@@ -71,8 +72,9 @@
 
     <!-- Regular Options (when search is NOT enabled OR search is empty) -->
     <div v-if="!searchQuery.trim()" class="space-y-2">
-      <CheckboxOption v-for="option in options" :key="option.value" :option="option" :checked="isChecked(option.value)"
-        :checkbox-id="`${title}-${option.value}`" @toggle="toggleOption(option.value)" />
+      <UCheckbox v-for="option in options" :key="option.value" :label="option.label" :checked="isChecked(option.value)"
+        :checkbox-id="`${title}-${option.value}`" @update:modelValue="toggleOption(option.value)"
+        :ui="{ base: '!ring-[black]', label: 'text-black font-normal' }" />
     </div>
   </div>
 </template>

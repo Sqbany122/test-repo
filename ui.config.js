@@ -102,16 +102,16 @@ export default {
         // ICON BUTTON
         // ========================================
         {
-          color: 'icon',
+          color: 'ghost',
           variant: 'icon',
           class: 'rounded-full flex items-center justify-center text-primary hover:bg-gray-100 transition-all focus-visible:ring-2 focus-visible:ring-[#1C337F]'
         },
 
         // ========================================
-        // ICON BUTTON WHITE
+        // ICON BUTTON GHOST
         // ========================================
         {
-          color: 'icon',
+          color: 'white',
           variant: 'icon',
           class: 'rounded-full flex items-center justify-center text-primary hover:bg-gray-100 transition-all bg-white shadow-md focus-visible:ring-2 focus-visible:ring-[#1C337F] disabled:opacity-50 disabled:cursor-not-allowed'
         },
@@ -123,6 +123,15 @@ export default {
           color: 'primary',
           variant: 'outline',
           class: 'hover:!bg-[#1C337F] hover:!text-white !bg-transparent !ring-2 !ring-[#1C337F] focus-visible:ring-2 focus-visible:ring-[#1C337F] focus-visible:ring-offset-2'
+        },
+
+        // ========================================
+        // PRIMARY OUTLINE WITHOUT HOVER
+        // ========================================
+        {
+          color: 'primary-without-hover',
+          variant: 'outline',
+          class: '!bg-transparent !ring-1 !ring-[#1C337F]'
         },
 
         // ========================================
@@ -219,7 +228,7 @@ export default {
 
     card: {
       slots: {
-        root: 'rounded-xl overflow-hidden',
+        root: 'rounded-xl overflow-hidden !ring-0 shadow-[0px_0px_40px_4px_#1C337F1A]',
         header: 'p-6 pb-0 sm:pb-0 border-none',
         footer: 'border-t',
         body: 'p-0 sm:p-0 pt-0 sm:pt-0 border-none flex-1'

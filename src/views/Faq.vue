@@ -85,13 +85,13 @@
                     w każdej
                     sprawie</p>
                 <div class="flex flex-wrap gap-4 justify-center">
-                    <UButton size="lg" class="gap-3 px-4" @click="navigateToContact">
+                    <UButton size="lg" class="gap-2 px-4" @click="navigateToContact">
                         <Phone class="size-4 mr-2" />
-                        <span class="font-semibold">Skontaktuj się z nami</span>
+                        <span>Skontaktuj się z nami</span>
                     </UButton>
-                    <UButton size="lg" class="gap-3 px-4 bg-card">
-                        <Mail class="size-4 text-primary" />
-                        <span class="text-primary">Wyślij email</span>
+                    <UButton size="lg" class="gap-3 px-4">
+                        <Mail class="size-4" />
+                        <span>Wyślij email</span>
                     </UButton>
                 </div>
                 <div class="mt-6 pt-6 border-t">

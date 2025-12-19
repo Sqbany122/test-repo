@@ -1,6 +1,6 @@
 <template>
-    <div class="min-h-screen py-8">
-        <div class="max-w-screen-xl mx-auto px-4">
+    <div class="min-h-screen py-8 ">
+        <div class="max-w-[1392px] mx-auto px-4">
             <div class="mb-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
                 <div>
                     <h1 class="mb-2 text-2xl font-medium text-black">{{ $t('productsCollection.title') }}</h1>
@@ -8,13 +8,10 @@
                 </div>
             </div>
             <div class="flex gap-8">
-                <aside class="hidden lg:block lg:w-64 shrink-0">
-                    <div class="space-y-6">
-                        <div class="space-y-6">
-                            <div>
-                                <h4 class="mb-6 text-black">{{ $t('productsCollection.filters.title') }}</h4>
-                            </div>
-                        </div>
+                <aside class="hidden lg:block lg:w-64 shrink-0 bg-card p-6 rounded-xl min-w-[330px]">
+                    <div class="space-y-4">
+                        <h4 class="mb-4 text-primary text-[24px] font-semibold">{{
+                            $t('productsCollection.filters.title') }}</h4>
                         <div class="space-y-6">
                             <PhoneCompatibilityFilter />
                             <template v-for="filter in filters" :key="filter.key">
@@ -36,8 +33,13 @@
                             <span class="text-sm text-muted-foreground">{{
                                 $t('productsCollection.productsList.totalCount', { count: products.length }) }}</span>
                         </div>
-                        <USelectMenu class="w-44 px-4 py-2 bg-input-background" variant="ghost" v-model="sorting"
-                            :items="sortingOptions" value-key="id" :searchInput="false" />
+                        <USelectMenu class="w-[270px] h-[48px] px-4 py-2 bg-white rounded-xl" variant="solid"
+                            v-model="sorting" :items="sortingOptions" value-key="id" :searchInput="false"
+                            :ui="{ content: 'z-100 p-2 rounded-xl', item: 'text-primary' }">
+                            <template #trailing>
+                                <ChevronDown class="size-4 mr-2" />
+                            </template>
+                        </USelectMenu>
                     </div>
                     <AppliedFilters />
                     <div v-if="products.length === 0">
@@ -107,7 +109,7 @@
 
 <script setup>
 import { computed, ref, watch } from 'vue'
-import { ShoppingCart, Sparkles, TriangleAlert } from 'lucide-vue-next'
+import { ShoppingCart, Sparkles, TriangleAlert, ChevronDown } from 'lucide-vue-next'
 import ProductCard from '@/components/products/ProductCard.vue'
 import PhoneCompatibilityFilter from '@/components/products/filters/PhoneCompatibilityFilter.vue'
 import CheckboxFilter from '@/components/products/filters/CheckboxFilter.vue'

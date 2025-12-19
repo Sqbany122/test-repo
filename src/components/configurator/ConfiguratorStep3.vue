@@ -1,6 +1,6 @@
 <template>
     <div>
-        <UPageCard class="rounded-[32px]">
+        <UCard class="rounded-[32px] p-6">
             <div>
                 <div class="flex flex-col gap-6">
                     <!-- TITLE WITH ICON -->
@@ -19,7 +19,7 @@
                     <div class="flex flex-col gap-3">
                         <span class="font-onest text-[16px] font-medium text-primary">{{
                             $t('configurator.step3.selectDateRange') }}</span>
-                        <UPopover>
+                        <UPopover :ui="{ content: 'w-full z-100 lg:min-w-[680px]' }">
                             <UButton color="neutral" variant="outline"
                                 class="w-full gap-2 justify-start p-4 rounded-[20px]" :disabled="withoutDate">
                                 <template v-if="dateRange.start">
@@ -95,10 +95,10 @@
                     </div>
                 </div>
             </div>
-        </UPageCard>
+        </UCard>
 
         <!-- FOOTER IN SEPARATE CARD -->
-        <UPageCard class="rounded-[32px] mt-4">
+        <UCard class="rounded-[32px] mt-4 p-6">
             <div class="flex items-start justify-between gap-4">
                 <div>
                     <slot name="footer-left" />
@@ -107,7 +107,7 @@
                     <slot name="footer-right" />
                 </div>
             </div>
-        </UPageCard>
+        </UCard>
     </div>
 </template>
 

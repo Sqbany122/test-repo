@@ -1,6 +1,6 @@
 <template>
     <div>
-        <UPageCard class="rounded-[32px]">
+        <UCard class="rounded-[32px] p-6">
             <div>
                 <div class="flex flex-col gap-6">
                     <!-- TITLE WITH ICON -->
@@ -35,10 +35,10 @@
                     </div>
                 </div>
             </div>
-        </UPageCard>
+        </UCard>
 
         <!-- FOOTER IN SEPARATE CARD -->
-        <UPageCard class="rounded-[32px] mt-4">
+        <UCard class="rounded-[32px] mt-4 p-6">
             <div class="flex items-start justify-between gap-4">
                 <div>
                     <slot name="footer-left" />
@@ -47,7 +47,7 @@
                     <slot name="footer-right" />
                 </div>
             </div>
-        </UPageCard>
+        </UCard>
     </div>
 </template>
 <script setup>

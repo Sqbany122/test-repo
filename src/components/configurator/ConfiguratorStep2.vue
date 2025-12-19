@@ -1,6 +1,6 @@
 <template>
     <div>
-        <UPageCard class="rounded-[32px]">
+        <UCard class="rounded-[32px] p-6">
             <div>
                 <div class="flex flex-col gap-6">
                     <!-- TITLE WITH ICON -->
@@ -90,7 +90,7 @@
                                 class="w-full border border-primary-200 rounded-xl p-4 flex items-center justify-center">
                                 <span class="font-onest text-[14px] text-muted-foreground">{{
                                     $t('configurator.step2.noCountriesFound')
-                                    }}</span>
+                                }}</span>
                             </div>
                         </div>
                     </div>
@@ -137,10 +137,10 @@
                     </div>
                 </div>
             </div>
-        </UPageCard>
+        </UCard>
 
         <!-- FOOTER IN SEPARATE CARD -->
-        <UPageCard class="rounded-[32px] mt-4">
+        <UCard class="rounded-[32px] mt-4 p-6">
             <div class="flex items-start justify-between gap-4">
                 <div>
                     <slot name="footer-left" />
@@ -149,7 +149,7 @@
                     <slot name="footer-right" />
                 </div>
             </div>
-        </UPageCard>
+        </UCard>
     </div>
 </template>
 

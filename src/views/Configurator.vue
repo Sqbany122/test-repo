@@ -1,11 +1,11 @@
 <template>
-    <div class="bg-gradient-secondary min-h-screen py-8">
+    <div class="min-h-screen py-8">
         <UContainer class="max-w-screen-md space-y-6">
             <!-- HEADER -->
             <div class="flex justify-between items-center">
                 <div>
                     <h1 class="font-onest text-[30px] font-bold leading-[125%] text-primary">{{ $t('configurator.title')
-                        }}</h1>
+                    }}</h1>
                     <span class="font-onest text-[14px] font-normal leading-[150%] text-muted-foreground">{{
                         $t('configurator.description') }}</span>
                 </div>

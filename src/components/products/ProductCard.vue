@@ -2,13 +2,15 @@
   <UCard class="flex flex-col h-full rounded-[24px] bg-white shadow-[0_0_4px_0_rgba(28,51,127,0.1)] transition-shadow">
     <div class="p-6 flex flex-col gap-5 cursor-pointer h-full" @click="goToProduct">
       <!-- TOP CONTENT -->
-      <div class="flex flex-col gap-5">
+      <div class="flex flex-col gap-3">
         <!-- BADGES TOP -->
         <div class="flex items-center gap-2">
-          <span class="inline-flex items-center gap-1 px-1.5 py-1 text-[12px] leading-[150%] rounded-lg border border-[#E8EAF2] bg-[#E8EAF2] text-[#1F2937]">
+          <span
+            class="inline-flex items-center gap-1 px-1.5 py-1 text-[12px] leading-[150%] rounded-lg border border-[#E8EAF2] bg-[#E8EAF2] text-[#1F2937]">
             {{ product.location }}
           </span>
-          <span v-if="product.isBestseller" class="inline-flex items-center gap-1 px-1.5 py-1 text-[12px] leading-[150%] rounded-lg !bg-[#FBE8ED] !text-[#D9214E]">
+          <span v-if="product.isBestseller"
+            class="inline-flex items-center gap-1 px-1.5 py-1 text-[12px] leading-[150%] rounded-lg !bg-[#FBE8ED] !text-[#D9214E]">
             Bestseller
           </span>
         </div>
@@ -18,11 +20,9 @@
 
         <!-- BADGES: eSIM + Operator -->
         <div class="flex items-center gap-3">
-          <span class="inline-flex items-center gap-1 px-1 py-1 text-[12px] leading-[150%] rounded-lg border border-[#F8F3ED] bg-[#F8F3ED] text-[#1F2937]">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
-              <line x1="12" y1="18" x2="12.01" y2="18"/>
-            </svg>
+          <span
+            class="inline-flex items-center gap-1 px-1 py-1 text-[12px] leading-[150%] rounded-lg border border-[#F8F3ED] bg-[#F8F3ED] text-[#1F2937]">
+            <Smartphone class="size-4" />
             <span>{{ product.type }}</span>
           </span>
           <div v-if="product.operator" class="flex items-center gap-1.5 text-[12px] leading-[150%]">
@@ -35,53 +35,34 @@
         <div class="bg-[#F9FAFB] rounded-2xl px-4 py-3 space-y-2">
           <!-- Location -->
           <div class="flex items-center gap-3 text-base">
-            <svg class="w-5 h-5 text-[#1C337F]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-              <circle cx="12" cy="10" r="3"/>
-            </svg>
+            <MapPin class="size-5 text-[#1C337F]" />
             <span class="text-[#374151] leading-[150%]">{{ product.location }}</span>
           </div>
           <!-- Duration -->
           <div class="flex items-center gap-3 text-base">
-            <svg class="w-5 h-5 text-[#1C337F]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
-              <line x1="16" y1="2" x2="16" y2="6"/>
-              <line x1="8" y1="2" x2="8" y2="6"/>
-              <line x1="3" y1="10" x2="21" y2="10"/>
-            </svg>
+            <Calendar class="size-5 text-[#1C337F]" />
             <span class="text-[#374151] leading-[150%]">{{ product.duration }}</span>
           </div>
           <!-- Data Amount -->
           <div class="flex items-center gap-3 text-base">
-            <svg class="w-5 h-5 text-[#1C337F]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
-            </svg>
+            <Activity class="size-5 text-[#1C337F]" />
             <span class="text-[#374151] leading-[150%]">{{ product.dataAmount }}</span>
           </div>
           <!-- Coverage -->
           <div class="flex items-center gap-3 text-base">
-            <svg class="w-5 h-5 text-[#1C337F]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="10"/>
-              <line x1="2" y1="12" x2="22" y2="12"/>
-              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-            </svg>
+            <Globe class="size-5 text-[#1C337F]" />
             <span class="text-[#374151] leading-[150%]">{{ product.coverage }}</span>
           </div>
           <!-- Function -->
           <div v-if="product.function" class="flex items-center gap-3 text-base">
-            <svg class="w-5 h-5 text-[#1C337F]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
-              <path d="M1.42 9a16 16 0 0 1 21.16 0"/>
-              <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
-              <line x1="12" y1="20" x2="12.01" y2="20"/>
-            </svg>
+            <Wifi class="size-5 text-[#1C337F]" />
             <span class="text-[#374151] leading-[150%]">{{ product.function }}</span>
           </div>
         </div>
       </div>
 
       <!-- BOTTOM CONTENT - Zawsze na dole -->
-      <div class="mt-auto flex flex-col gap-5">
+      <div class="mt-auto flex flex-col gap-3">
         <!-- PRICING -->
         <div class="text-right">
           <!-- Old Price (crossed) -->
@@ -96,24 +77,12 @@
         </div>
 
         <!-- BUTTON: Dodaj do koszyka -->
-        <UButton
-          @click.stop="handleAddToCart"
-          size="sm"
-          color="primary"
-          variant="solid"
-          block
-        >
+        <UButton @click.stop="handleAddToCart" size="sm" color="primary" variant="solid" block>
           {{ $t('productsCollection.productsList.addToCart') }}
         </UButton>
 
         <!-- BUTTON: Zobacz szczegóły -->
-        <UButton
-          @click.stop="goToProduct"
-          size="sm"
-          color="primary"
-          variant="ghost"
-          block
-        >
+        <UButton @click.stop="goToProduct" size="sm" color="primary" variant="ghost" block>
           Zobacz szczegóły
         </UButton>
       </div>
@@ -125,6 +94,7 @@
 import { defineProps } from 'vue'
 import { useCartStore } from '@/stores/cart'
 import { useRouter } from 'vue-router'
+import { Smartphone, MapPin, Calendar, Globe, Wifi, Activity } from 'lucide-vue-next'
 
 const router = useRouter()
 

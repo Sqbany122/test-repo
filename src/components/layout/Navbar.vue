@@ -51,21 +51,21 @@
           <div class="flex items-center gap-2">
             <!-- SEARCH -->
             <div class="relative">
-              <UButton size="lg" variant="icon" color="icon" class="px-3 py-3" @click="handleSearch">
+              <UButton size="lg" variant="icon" color="ghost" class="px-3 py-3" @click="handleSearch">
                 <Search class="size-5" />
               </UButton>
             </div>
 
             <!-- USER MENU -->
             <div class="relative">
-              <UButton size="lg" variant="icon" color="icon" class="px-3 py-3">
+              <UButton size="lg" variant="icon" color="ghost" class="px-3 py-3">
                 <User class="size-5" />
               </UButton>
             </div>
 
             <!-- CART -->
             <div class="relative">
-              <UButton size="lg" variant="icon" color="icon" class="px-3 py-3" @click="router.push('/cart')">
+              <UButton size="lg" variant="icon" color="ghost" class="px-3 py-3" @click="router.push('/cart')">
                 <ShoppingCart class="size-5" />
                 <span v-if="cartItemsCount > 0"
                   class="absolute top-0 right-0 bg-secondary text-white font-semibold h-4 min-w-[16px] px-1 rounded-full flex items-center justify-center"

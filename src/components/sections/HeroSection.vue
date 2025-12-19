@@ -2,10 +2,6 @@
   <section class="
       relative overflow-hidden
       -mt-[146px]
-      bg-[linear-gradient(180deg,#F4F6FB_0%,#FFFFFF_55%,#F6F8FC_100%)]
-      before:absolute before:inset-0
-      before:bg-[repeating-linear-gradient(-25deg,rgba(28,51,127,0.06)_0px,rgba(28,51,127,0.06)_1px,transparent_1px,transparent_48px)]
-      before:pointer-events-none
     ">
     <!-- HERO CONTENT -->
     <div class="

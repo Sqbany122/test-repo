@@ -84,7 +84,7 @@
 
         <!-- Navigation Arrows -->
         <div class="flex items-center justify-center gap-4 mt-8">
-          <UButton size="lg" variant="icon" color="icon" class="px-3 py-3" @click="scroll('left')"
+          <UButton size="lg" variant="icon" color="white" class="px-3 py-3" @click="scroll('left')"
             :disabled="scrollPosition <= 0">
             <ChevronLeft class="size-5" />
           </UButton>
@@ -100,7 +100,7 @@
                 " />
           </div>
 
-          <UButton size="lg" variant="icon" color="icon" class="px-3 py-3" @click="scroll('right')"
+          <UButton size="lg" variant="icon" color="white" class="px-3 py-3" @click="scroll('right')"
             :disabled="scrollPosition >= maxScroll">
             <ChevronRight class="size-5" />
           </UButton>
