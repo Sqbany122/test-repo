@@ -69,6 +69,40 @@
             pointer-events-none
             select-none
           " />
+
+        <!-- TOOLTIP/POPOVER - "Kup teraz, aktywuj kiedy chcesz" -->
+        <div class="
+            absolute
+            bottom-[10%] right-[-10%]
+            w-[280px]
+            bg-white
+            rounded-[24px]
+            p-5
+            shadow-[0_8px_32px_rgba(217,33,78,0.20)]
+            border border-[#D9214E]/10
+          ">
+          <!-- HEADER -->
+          <div>
+            <!-- TYTUŁ -->
+            <h3 class="text-[16px] font-semibold text-[#1C337F] leading-[1.3] mb-1 whitespace-nowrap">
+              Kup teraz, aktywuj kiedy chcesz
+            </h3>
+
+            <!-- TEKST Z STRZAŁKĄ -->
+            <div class="flex items-center gap-2">
+              <p class="text-[13px] text-[#1C337F]/70 leading-[1.4] flex-1">
+                Bez pośpiechu aktywuj kartę wtedy gdy będziesz Ci potrzebna
+              </p>
+              <!-- STRZAŁKA -->
+              <div class="flex-shrink-0">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M9 18L15 12L9 6" stroke="#1C337F" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -95,7 +129,7 @@
             {{ feature.title }}
           </h3>
 
-          <!-- DESCRI PTION -->
+          <!-- DESCRIPTION -->
           <p class="text-body-small text-[#1C337F]/80">
             {{ feature.description }}
           </p>
