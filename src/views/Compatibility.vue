@@ -138,11 +138,11 @@
                     </div>
                 </div>
                 <div class="flex flex-col items-center gap-2">
-                    <UButton size="lg" class="gap-4 px-4 py-0 justify-center w-fit mb-4"
+                    <UButton size="lg" variant="solid" color="primary" class="gap-4 justify-center w-fit mb-4"
                         @click="navigateToProductsCollection">
                         <span class="text-sm">Przejdź do ofert dopasowanych</span>
                     </UButton>
-                    <UButton size="lg" class="gap-4 px-4 py-0 justify-center w-fit" variant="outline"
+                    <UButton class="gap-4 justify-center w-fit" variant="outline" color="primary"
                         @click="navigateToProductsCollection">
                         <span class="text-sm">Zobacz wszystkie oferty</span>
                     </UButton>

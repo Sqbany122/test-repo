@@ -123,7 +123,7 @@
                     <ProductCardMinimal v-for="product in recommendedProductsData" :key="product.id" :product="product"
                         :handleAddToCart="handleAddToCart" />
                 </div>
-                <UButton variant="outline" class="w-50 rounded-md" @click="openCompatibilityModal">
+                <UButton variant="outline" color="primary" @click="openCompatibilityModal">
                     Sprawdź inny telefon
                 </UButton>
             </div>

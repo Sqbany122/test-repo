@@ -73,14 +73,14 @@
                 <p class="text-white/90 mb-6 max-w-2xl mx-auto">Sprawdź naszą rozszerzoną bazę FAQ lub skontaktuj
                     się z naszym zespołem wsparcia</p>
                 <div class="flex gap-4 justify-center flex-wrap">
-                    <UButton size="sm" class="border-none rounded-md gap-2 bg-card px-4 h-10" @click="navigateToFaq">
-                        <BookOpen class="size-4 mr-2 text-primary" />
-                        <span class="text-sm font-semibold text-primary">Zobacz FAQ</span>
+                    <UButton class="border-none rounded-md gap-2 px-4 h-10" variant="solid" color="white"
+                        @click="navigateToFaq">
+                        <BookOpen class="size-4 mr-2 " />
+                        <span class="text-sm font-semibold">Zobacz FAQ</span>
                     </UButton>
-                    <UButton size="sm" variant="outline"
-                        class="border-none hover:bg-white/20 bg-white/10 rounded-md gap-2 px-4 h-10">
-                        <CircleCheckBig class="size-4 mr-2 text-white" />
-                        <span class="text-sm font-semibold text-white">Kontakt ze wsparciem</span>
+                    <UButton variant="solid" color="white" class="border-none  rounded-md gap-2 px-4 h-10">
+                        <CircleCheckBig class="size-4 mr-2 " />
+                        <span class="text-sm font-semibold">Kontakt ze wsparciem</span>
                     </UButton>
                 </div>
             </UCard>

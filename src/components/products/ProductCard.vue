@@ -46,7 +46,7 @@
           <!-- Data Amount -->
           <div class="flex items-center gap-3 text-base">
             <Activity class="size-5 text-[#1C337F]" />
-            <span class="text-[#374151] leading-[150%]">{{ product.dataAmount }}</span>
+            <span class="text-[#374151] leading-[150%]">{{ product.dataAmount }} GB</span>
           </div>
           <!-- Coverage -->
           <div class="flex items-center gap-3 text-base">

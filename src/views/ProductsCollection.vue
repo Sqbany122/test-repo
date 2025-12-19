@@ -3,8 +3,8 @@
         <div class="max-w-[1392px] mx-auto px-4">
             <div class="mb-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
                 <div>
-                    <h1 class="mb-2 text-2xl font-medium text-black">{{ $t('productsCollection.title') }}</h1>
-                    <p class="text-muted-foreground text-black">{{ $t('productsCollection.description') }}</p>
+                    <h1 class="mb-2 text-2xl font-medium">{{ $t('productsCollection.title') }}</h1>
+                    <p class="text-black font-normal">{{ $t('productsCollection.description') }}</p>
                 </div>
             </div>
             <div class="flex gap-8">
