@@ -1,11 +1,12 @@
 {
     "order": {
         "id": 1,
-        "orderNumber": "ORD-74628868",
+        "orderNumber": "ORD-2025-74628868",
         "paymentMethod": "card",
         "productsPrice": 178,
         "deliveryPrice": 45,
         "finalPrice": 223,
+        "status": "completed",
         "userData": {
             "firstName": "John",
             "lastName": "Doe",

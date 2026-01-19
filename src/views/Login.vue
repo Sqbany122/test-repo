@@ -1,18 +1,19 @@
 <template>
     <UContainer class="max-w-screen-lg mx-auto px-4">
-        <div class="flex flex-col gap-2 mb-6 text-center">
-            <h1 class="text-2xl">{{ $t('auth.login') }}</h1>
-            <p class="text-md text-muted-foreground">{{ $t('auth.loginDescription') }}</p>
-        </div>
         <div class="grid lg:grid-cols-3 gap-8">
             <div class="lg:col-span-2 space-y-6">
-                <UTabs color="primary" :items="tabItems" v-model="activeTab" />
-                <template v-if="activeTab === 'login'">
-                    <LoginCard @continueAsGuest="continueAsGuest" />
-                </template>
-                <template v-if="activeTab === 'register'">
-                    <RegisterCard @continueAsGuest="continueAsGuest" />
-                </template>
+                <UCard class="bg-card text-card-foreground flex flex-col gap-6 rounded-xl p-6">
+                    <UTabs color="primary" :items="tabItems" v-model="activeTab" :ui="{
+                        list: 'bg-card',
+                        trigger: 'data-[state=inactive]:bg-card data-[state=inactive]:text-[#1C337F] data-[state=active]:text-[#1C337F] data-[state=active]:bg-[#E8EAF2] rounded-xl'
+                    }" />
+                    <template v-if="activeTab === 'login'">
+                        <LoginCard @continueAsGuest="continueAsGuest" />
+                    </template>
+                    <template v-if="activeTab === 'register'">
+                        <RegisterCard @continueAsGuest="continueAsGuest" />
+                    </template>
+                </UCard>
             </div>
             <div class="lg:col-span-1">
                 <UCard class="bg-card text-card-foreground flex flex-col gap-6 rounded-xl">
@@ -37,7 +38,7 @@
                             <div class="flex flex-col gap-1">
                                 <h3 class="text-md font-medium">{{ $t('auth.benefits.exclusivePromotions') }}</h3>
                                 <p class="text-sm text-muted-foreground">{{ $t('auth.benefits.exclusivePromotionsDesc')
-                                }}</p>
+                                    }}</p>
                             </div>
                         </div>
                         <div class="flex flex-row items-start gap-3">

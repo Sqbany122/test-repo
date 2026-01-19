@@ -139,7 +139,7 @@ const goToCheckout = () => {
     if (isAuthenticated.value) {
         router.push('/checkout')
     } else {
-        router.push('/login')
+        router.push({ path: '/login', query: { redirect: '/checkout' } })
     }
 }
 

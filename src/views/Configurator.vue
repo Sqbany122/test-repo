@@ -4,41 +4,40 @@
             <!-- HEADER -->
             <div class="flex justify-between items-center">
                 <div>
-                    <h1 class="font-onest text-[30px] font-bold leading-[125%] text-primary">{{ $t('configurator.title')
-                    }}</h1>
-                    <span class="font-onest text-[14px] font-normal leading-[150%] text-muted-foreground">{{
-                        $t('configurator.description') }}</span>
+                    <h1 class="font-onest text-[30px] font-bold leading-[125%] text-primary">Konfigurator karty SIM</h1>
+                    <span class="font-onest text-[14px] font-normal leading-[150%] text-black">Idealna karta
+                        SIM w 4 prostych krokach</span>
                 </div>
 
                 <!-- STEP INDICATORS -->
-                <div v-show="step < 4" class="flex items-center gap-[2px]">
-                    <div class="flex items-center gap-[2px]">
-                        <div class="w-[38px] h-[33px] rounded-[24px] flex items-center justify-center"
-                            :class="step >= 1 ? 'bg-[#495B98]' : 'bg-[#1C337F]'">
+                <div v-show="step < 4" class="flex items-center gap-[6px]">
+                    <div class="flex items-center gap-[6px]">
+                        <div class="rounded-[24px] flex items-center justify-center ring-1 ring-[#495B98] border-none"
+                            :class="[step < 1 ? 'w-[48px] h-[40px]' : 'w-[41px] h-[33px]', step >= 1 ? 'bg-[#495B98] !ring-0' : 'bg-[#1C337F]']">
                             <span class="font-onest font-normal"
                                 :class="step >= 1 ? 'text-white text-[14px] leading-[150%]' : 'text-white text-[16px] font-semibold'">1</span>
                         </div>
                         <Ellipsis class="size-4 text-muted-foreground" />
                     </div>
-                    <div class="flex items-center gap-[2px]">
-                        <div class="w-[41px] h-[33px] rounded-[24px] flex items-center justify-center"
-                            :class="step >= 2 ? 'bg-[#495B98]' : step < 1 ? 'bg-white border border-[#7684B2]' : 'bg-[#1C337F]'">
+                    <div class="flex items-center gap-[6px]">
+                        <div class="rounded-[24px] flex items-center justify-center ring-1 ring-[#495B98] border-none"
+                            :class="[step === 1 ? 'w-[48px] h-[40px]' : 'w-[41px] h-[33px]', step >= 2 ? 'bg-[#495B98] !ring-0' : step < 1 ? 'bg-white border border-[#7684B2]' : 'bg-[#1C337F]']">
                             <span class="font-onest font-normal"
                                 :class="step >= 2 ? 'text-white text-[14px] leading-[150%]' : step < 1 ? 'text-[#7684B2] text-[14px] leading-[150%]' : 'text-white text-[16px] font-semibold'">2</span>
                         </div>
                         <Ellipsis class="size-4 text-muted-foreground" />
                     </div>
-                    <div class="flex items-center gap-[2px]">
-                        <div class="w-[41px] h-[33px] rounded-[24px] flex items-center justify-center"
-                            :class="step >= 3 ? 'bg-[#495B98]' : step < 2 ? 'bg-white border border-[#7684B2]' : 'bg-[#1C337F]'">
+                    <div class="flex items-center gap-[6px]">
+                        <div class="rounded-[24px] flex items-center justify-center ring-1 ring-[#495B98] border-none"
+                            :class="[step === 2 ? 'w-[48px] h-[40px]' : 'w-[41px] h-[33px]', step >= 3 ? 'bg-[#495B98] !ring-0' : step < 2 ? 'bg-white border border-[#7684B2]' : 'bg-[#1C337F]']">
                             <span class="font-onest font-normal"
                                 :class="step >= 3 ? 'text-white text-[14px] leading-[150%]' : step < 2 ? 'text-[#7684B2] text-[14px] leading-[150%]' : 'text-white text-[16px] font-semibold'">3</span>
                         </div>
                         <Ellipsis class="size-4 text-muted-foreground" />
                     </div>
-                    <div class="flex items-center gap-[2px]">
-                        <div class="w-[41px] h-[33px] rounded-[24px] flex items-center justify-center"
-                            :class="step >= 4 ? 'bg-[#495B98]' : step < 3 ? 'bg-white border border-[#7684B2]' : 'bg-[#1C337F]'">
+                    <div class="flex items-center gap-[6px]">
+                        <div class="rounded-[24px] flex items-center justify-center ring-1 ring-[#495B98] border-none"
+                            :class="[step === 3 ? 'w-[48px] h-[40px]' : 'w-[41px] h-[33px]', step >= 4 ? 'bg-[#495B98] !ring-0' : step < 3 ? 'bg-white border border-[#7684B2]' : 'bg-[#1C337F]']">
                             <span class="font-onest font-normal"
                                 :class="step >= 4 ? 'text-white text-[14px] leading-[150%]' : step < 3 ? 'text-[#7684B2] text-[14px] leading-[150%]' : 'text-white text-[16px] font-semibold'">4</span>
                         </div>

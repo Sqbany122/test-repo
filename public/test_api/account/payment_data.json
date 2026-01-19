@@ -1,0 +1,35 @@
+{
+    "items": [
+        {
+            "id": 1,
+            "addressName": "Praca 2",
+            "firstName": "John",
+            "lastName": "Doe",
+            "street": "ul. Bursztynowa",
+            "city": "Gdańsk",
+            "zipCode": "80-200",
+            "streetNumber": "12",
+            "houseNumber": "13",
+            "country": "Polska",
+            "isDefault": true
+        },
+        {
+            "id": 2,
+            "addressName": "Dom 1",
+            "firstName": "John",
+            "lastName": "Doe",
+            "street": "ul. Słoneczna",
+            "city": "Warszawa",
+            "zipCode": "00-001",
+            "streetNumber": "5",
+            "houseNumber": "2",
+            "country": "Polska",
+            "isDefault": false
+        }
+    ],
+    "metadata": {
+        "totalCount": 2,
+        "timestamp": "2025-01-07"
+    }
+}
+

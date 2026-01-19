@@ -1,0 +1,28 @@
+{
+    "orders": [
+        {
+            "id": 1,
+            "orderNumber": "ORD-2025-74628868",
+            "paymentMethod": "card",
+            "finalPrice": 178,
+            "date": "2025-01-01",
+            "status": "completed"
+        },
+        {
+            "id": 2,
+            "orderNumber": "ORD-2025-74628869",
+            "paymentMethod": "card",
+            "finalPrice": 3444,
+            "date": "2025-01-01",
+            "status": "waiting_for_payment"
+        },
+        {
+            "id": 3,
+            "orderNumber": "ORD-2025-74628870",
+            "paymentMethod": "card",
+            "finalPrice": 235,
+            "date": "2025-01-01",
+            "status": "sent_to_carrier"
+        }
+    ]
+}

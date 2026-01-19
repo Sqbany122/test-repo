@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { useUserStore } from '@/stores/user'
 import HomeView from '@/views/HomeView.vue'
 
 const routes = [
@@ -91,6 +92,66 @@ const routes = [
     path: '/academy',
     name: 'academy',
     component: () => import('@/views/Academy.vue')
+  },
+  {
+    path: '/account',
+    name: 'account',
+    component: () => import('@/views/Account.vue'),
+    meta: {
+      requiresAuth: true
+    },
+    children: [
+      {
+        path: 'my-cards',
+        name: 'my-cards',
+        component: () => import('@/views/account/views/MyCards.vue')
+      },
+      {
+        path: 'my-orders',
+        name: 'my-orders',
+        component: () => import('@/views/account/views/MyOrders.vue')
+      },
+      {
+        path: 'loyalty-program',
+        name: 'loyalty-program',
+        component: () => import('@/views/account/views/LoyaltyProgram.vue')
+      },
+      {
+        path: 'insurance-policies',
+        name: 'insurance-policies',
+        component: () => import('@/views/account/views/InsurancePolicy.vue')
+      },
+      {
+        path: 'my-account',
+        name: 'my-account',
+        component: () => import('@/views/account/views/MyAccount.vue')
+      },
+      {
+        path: 'documents',
+        name: 'documents',
+        component: () => import('@/views/account/views/MyDocuments.vue')
+      },
+      {
+        path: 'wallet',
+        name: 'wallet',
+        component: () => import('@/views/account/views/Wallet.vue')
+      },
+      {
+        path: 'issues',
+        name: 'issues',
+        component: () => import('@/views/account/views/Issues.vue')
+      },
+      {
+        path: 'groups',
+        name: 'groups',
+        component: () => import('@/views/account/views/Groups.vue')
+      },
+      {
+        path: 'empty-cards',
+        name: 'empty-cards',
+        component: () => import('@/views/account/views/EmptyCards.vue')
+      }
+    ]
   }
 ]
 
@@ -103,6 +164,18 @@ const router = createRouter({
     } else {
       return { top: 0 }
     }
+  }
+})
+
+router.beforeEach((to, from, next) => {
+  const userStore = useUserStore()
+  if (to.meta.requiresAuth && !userStore.isAuthenticated) {
+    next({
+      path: '/login',
+      query: { redirect: to.fullPath }
+    })
+  } else {
+    next()
   }
 })
 

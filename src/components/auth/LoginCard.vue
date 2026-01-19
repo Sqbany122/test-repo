@@ -1,76 +1,80 @@
 <template>
-    <UCard class="bg-card text-card-foreground flex flex-col gap-6 rounded-xl">
-        <template #header>
-            <h2 class="text-md">{{ $t('auth.loginCard.title') }}</h2>
-            <p class="text-md text-muted-foreground">{{ $t('auth.loginCard.description') }}</p>
-        </template>
-        <div class="flex flex-col gap-2 px-6 pb-6 space-y-4">
-            <div class="space-y-4">
-                <div class="space-y-2">
-                    <UFormField :label="$t('auth.loginCard.email')">
-                        <UInput class="w-full" v-model="email" size="lg" placeholder="twoj@email.com">
-                            <template #leading>
-                                <Mail class="size-4 text-muted-foreground" />
-                            </template>
-                        </UInput>
-                    </UFormField>
-                </div>
-                <div class="space-y-2">
-                    <UFormField :label="$t('auth.loginCard.password')">
-                        <template #hint>
-                            <p class="text-sm text-primary hover:underline cursor-pointer">{{
-                                $t('auth.loginCard.forgotPassword') }}</p>
-                        </template>
-                        <UInput class="w-full" v-model="password" size="lg" placeholder="••••••••" type="password">
-                            <template #leading>
-                                <Lock class="size-4 text-muted-foreground" />
-                            </template>
-                        </UInput>
-                    </UFormField>
-                </div>
-                <UCheckbox v-model="remember" :label="$t('auth.loginCard.rememberMe')" />
-                <UButton class="w-full cursor-pointer rounded-md" color="primary" @click="handleLogin">{{
-                    $t('auth.loginCard.loginButton') }}
+    <div class="flex flex-col gap-2 space-y-4 mt-4">
+        <div class="space-y-4">
+            <h2 class="text-lg">{{ $t('auth.loginCard.title') }}</h2>
+            <div class="space-y-2">
+                <UFormField help="Wpisz adres e-mail użyty przy rejestracji">
+                    <UInput class="w-full" v-model="email" color="primary" variant="outline" placeholder="Adres e-mail">
+                    </UInput>
+                </UFormField>
+            </div>
+            <div class="space-y-2">
+                <UFormField help="Wpisz hasło">
+                    <UInput class="w-full" v-model="password" color="primary" variant="outline" placeholder="Hasło"
+                        type="password">
+                    </UInput>
+                </UFormField>
+            </div>
+            <UButton class="w-full" color="blue" variant="solid" @click="handleLogin">
+                Zaloguj się
+            </UButton>
+            <UButton class="w-full" color="primary" variant="ghost">
+                Nie pamiętam hasła
+            </UButton>
+        </div>
+        <div>
+            <USeparator label="lub zaloguj się za pomocą" :ui="{
+                label: 'text-[14px] font-normal text-primary-500'
+            }" />
+            <div class="flex flex-col gap-3 mt-6">
+                <UButton class="w-full" color="primary" variant="outline" @click="loginWithEmail">
+                    <KeyRound class="size-5" />
+                    Jednorazowy kod e-mail
+                </UButton>
+                <UButton class="w-full" variant="outline" @click="loginWithPhone">
+                    <Smartphone class="size-5" />
+                    Numer telefonu
+                </UButton>
+                <UButton class="w-full" variant="outline" @click="loginWithFacebook">
+                    <Globe class="size-5" />
+                    Konto Google
+                </UButton>
+                <UButton class="w-full" variant="outline" @click="loginWithFacebook">
+                    <Globe class="size-5" />
+                    Konto WhatsApp
                 </UButton>
             </div>
-            <div>
-                <USeparator :label="$t('auth.loginCard.orLoginWith')" :ui="{
-                    label: 'text-xs text-muted-foreground'
-                }" />
-                <div class="grid grid-cols-2 gap-3 mt-6">
-                    <UButton class="w-full cursor-pointer rounded-md" variant="outline" @click="loginWithGoogle">
-                        <Google class="size-4 text-muted-foreground" />
-                        {{ $t('auth.loginCard.google') }}
-                    </UButton>
-                    <UButton class="w-full cursor-pointer rounded-md" variant="outline" @click="loginWithFacebook">
-                        <Facebook class="size-4 text-muted-foreground" />
-                        {{ $t('auth.loginCard.facebook') }}
-                    </UButton>
-                </div>
-            </div>
-            <div>
-                <USeparator :label="$t('auth.loginCard.or')" :ui="{
-                    label: 'text-xs text-muted-foreground'
-                }" />
-                <div class="flex flex-col items-center justify-center mt-6">
-                    <UButton class="w-full cursor-pointer rounded-md gap-4" variant="outline" @click="continueAsGuest">
-                        <ShoppingBag class="size-4" />
-                        {{ $t('auth.loginCard.continueAsGuest') }}
-                    </UButton>
-                    <p class="text-xs text-muted-foreground mt-2">{{ $t('auth.loginCard.continueAsGuestDescription') }}
-                    </p>
-                </div>
+        </div>
+        <div>
+            <USeparator :label="$t('auth.loginCard.or')" :ui="{
+                label: 'text-xs text-muted-foreground'
+            }" />
+            <div class="flex flex-col items-center justify-center mt-6">
+                <UButton class="w-full" variant="outline" color="primary" @click="continueAsGuest">
+                    <ShoppingBag class="size-5" />
+                    Kontynuuj jako gość
+                </UButton>
+                <p class="text-[14px] text-muted-foreground mt-2">Możesz kontynuować bez zakładania konta</p>
             </div>
         </div>
-    </UCard>
+    </div>
+    <LoginOtpModal v-model="isOtpModalOpen" :handleLogin="handleLogin" />
+    <LoginOtpEmail v-model="isOtpEmailModalOpen" :handleLogin="handleLogin" />
 </template>
 
 <script setup>
-import { Mail, Lock, ShoppingBag } from 'lucide-vue-next'
+import { Smartphone, KeyRound, ShoppingBag, Globe } from 'lucide-vue-next'
 import { useUserStore } from '@/stores/user'
-import { useRouter } from 'vue-router'
+import { useRouter, useRoute } from 'vue-router'
+import { ref } from 'vue'
+import LoginOtpModal from './LoginOtpModal.vue'
+import LoginOtpEmail from './LoginOtpEmailModal.vue'
+
+const isOtpModalOpen = ref(false)
+const isOtpEmailModalOpen = ref(false)
 
 const router = useRouter()
+const route = useRoute()
 
 const emit = defineEmits(['continueAsGuest'])
 
@@ -83,6 +87,15 @@ const userStore = useUserStore()
 const handleLogin = () => {
     userStore.login({})
 
-    router.push('/checkout')
+    const redirectPath = route.query.redirect || '/'
+    router.push(redirectPath)
+}
+
+const loginWithPhone = () => {
+    isOtpModalOpen.value = true
+}
+
+const loginWithEmail = () => {
+    isOtpEmailModalOpen.value = true
 }
 </script>

@@ -1,0 +1,30 @@
+{
+    "items": [
+        {
+            "id": 1,
+            "manufacturer": "Apple",
+            "model": "iPhone 15 Pro",
+            "imei": "123456789012345",
+            "eid": "123456789012345"
+        },
+        {
+            "id": 2,
+            "manufacturer": "Samsung",
+            "model": "Galaxy S24",
+            "imei": "987654321098765",
+            "eid": "123456789012345"
+        },
+        {
+            "id": 3,
+            "manufacturer": "Google",
+            "model": "Pixel 8",
+            "imei": "456789123456789",
+            "eid": "123456789012345"
+        }
+    ],
+    "metadata": {
+        "totalCount": 3,
+        "timestamp": "2025-01-07"
+    }
+}
+

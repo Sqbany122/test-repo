@@ -265,7 +265,14 @@ export default {
       },
       defaultVariants: {
         variant: 'subtle'
-      }
+      },
+      compoundVariants: [
+        {
+          color: 'primary',
+          variant: 'outline',
+          class: 'w-full ring-1 ring-[#1C337F] rounded-xl h-[48px] placeholder:text-[#1C337F] px-4'
+        },
+      ]
     },
 
     tabs: {

@@ -21,7 +21,8 @@
                             $t('configurator.step3.selectDateRange') }}</span>
                         <UPopover :ui="{ content: 'w-full z-100 lg:min-w-[680px]' }">
                             <UButton color="neutral" variant="outline"
-                                class="w-full gap-2 justify-start p-4 rounded-[20px]" :disabled="withoutDate">
+                                class="w-full gap-2 justify-start p-4 rounded-[20px] ring-1 ring-[#1C337F] border-none text-primary"
+                                :disabled="withoutDate">
                                 <template v-if="dateRange.start">
                                     <template v-if="dateRange.end">
                                         {{ dateFormatter.format(dateRange.start.toDate(getLocalTimeZone())) }} - {{

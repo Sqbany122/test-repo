@@ -426,9 +426,9 @@
 /* ========================================
    EXISTING UTILITIES (ZOSTAW)
    ======================================== */
-* {
+/* * {
   border-color: var(--color-border-subtle);
-}
+} */
 
 .border-transparent {
   border-color: transparent !important;
@@ -440,6 +440,10 @@
 
 .rounded-md {
   border-radius: calc(var(--radius) - 2px);
+}
+
+.rounded-16 {
+  border-radius: 16px;
 }
 
 .rounded-xl {
@@ -599,6 +603,10 @@ a {
 
 main {
   min-height: calc(100vh - 80px);
+}
+
+.text-dark {
+  color: #1F2937;
 }
 
 /* ========================================

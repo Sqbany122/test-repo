@@ -38,7 +38,7 @@
                                 variant="outline" color="primary" @click="toggleItem(item)" :class="selectedCountries.includes(item.value)
                                     ? '!bg-[#1C337F] !text-white py-4 px-4 rounded-24'
                                     : '!bg-white !text-[#1C337F] py-4 px-4 rounded-24'">
-                                <span class="text-xl">{{ item.flag }}</span>
+                                <Flag class="size-6" />
                                 <span class="text-[16px]">
                                     {{ item.label }}
                                 </span>
@@ -113,26 +113,21 @@
                     <div v-show="selectedCountries.includes(15)"
                         class="flex flex-col gap-2 border-t border-[#1C337F] pt-4">
                         <div class="flex flex-row gap-2 items-center">
-                            <Info class="size-4 text-primary" />
-                            <h3 class="font-onest text-[14px] font-medium text-primary">{{
-                                $t('configurator.step2.whereYouPlanToUseTheCardInUSA') }}</h3>
+                            <Flag class="size-6 text-primary" />
+                            <h3 class="font-onest text-[18px] font-bold text-primary">Gdzie planujesz korzystać z karty
+                                w Stanach Zjednoczonych?</h3>
                         </div>
+                        <span class="text-sm font-normal">Wybierz obszar, aby otrzymać najlepsze rekomendacje kart SIM
+                            dla Stanów
+                            Zjednoczonych.</span>
                         <div class="flex flex-col">
-                            <URadioGroup color="primary" variant="card" default-value="pro" class="w-full rounded-xl"
-                                :items="whereItems" @update:model-value="setSelectedWhereUsage" />
-                        </div>
-                        <div class="bg-primary-50 rounded-[20px] py-3 px-4 flex gap-3">
-                            <svg class="size-5 text-primary flex-shrink-0 mt-0.5" fill="currentColor"
-                                viewBox="0 0 20 20">
-                                <path fill-rule="evenodd"
-                                    d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"
-                                    clip-rule="evenodd" />
-                            </svg>
-                            <div>
-                                <h4 class="font-onest text-[14px] font-semibold leading-[150%] text-[#1F2937]">
-                                    {{ $t('configurator.step2.selectAreaTypeToGetTheBestRecommendationsForUSA') }}
-                                </h4>
-                            </div>
+                            <URadioGroup color="primary" default-value="pro" class="w-full rounded-xl"
+                                :items="whereItems" @update:model-value="setSelectedWhereUsage" :ui="{
+                                    item: 'flex items-center gap-2 p-2 cursor-pointer transition-all text-md',
+                                    label: 'text-md text-primary font-semibold',
+                                    base: 'size-6 ring-1 ring-[#1C337F]',
+                                }">
+                            </URadioGroup>
                         </div>
                     </div>
                 </div>
@@ -154,7 +149,7 @@
 </template>
 
 <script setup>
-import { Search, X, CircleCheck, Info, MapPin } from 'lucide-vue-next'
+import { Search, X, CircleCheck, Info, MapPin, Flag } from 'lucide-vue-next'
 import { ref, computed } from 'vue'
 import { useCountriesQuery } from '@/services/product/useCountriesQuery'
 import { useWhereUsageQuery } from '@/services/configurator/useWhereUsageQuery'

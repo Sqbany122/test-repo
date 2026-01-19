@@ -1,0 +1,71 @@
+{
+    "order": {
+        "id": 1,
+        "orderNumber": "ORD-2025-74628868",
+        "finalPrice": 223,
+        "status": "completed",
+        "date": "2025-01-01",
+        "userData": {
+            "firstName": "John",
+            "lastName": "Doe",
+            "email": "john.doe@example.com",
+            "phone": "1234567890"
+        },
+        "deliveries": [
+            {
+                "id": 1,
+                "packageNumber": "1234567890",
+                "type": "inpost",
+                "status": "delivered",
+                "price": 15,
+                "products": [
+                    {
+                        "id": 1,
+                        "name": "USA Budget 3GB",
+                        "package": "Europa 10GB",
+                        "type": "Fizyczna",
+                        "price": 120,
+                        "quantity": 1
+                    }
+                ]
+            },
+            {
+                "id": 2,
+                "packageNumber": "2222222222",
+                "type": "personal_pickup",
+                "status": "delivered",
+                "price": 0,
+                "products": [
+                    {
+                        "id": 1,
+                        "name": "USA Budget 3GB",
+                        "package": "Europa 10GB",
+                        "type": "Fizyczna",
+                        "price": 45,
+                        "quantity": 1
+                    }
+                ]
+            }
+        ],
+        "payment": {
+            "method": "blik",
+            "status": "paid",
+            "price": 223
+        },
+        "clientPaymentData": {
+            "street": "ul. Bursztynowa",
+            "city": "Gdańsk",
+            "zipCode": "80-200",
+            "streetNumber": "12",
+            "houseNumber": "13"
+        },
+        "clientDeliveryData": {
+            "street": "ul. Bursztynowa",
+            "city": "Gdańsk",
+            "zipCode": "80-200",
+            "streetNumber": "12",
+            "houseNumber": "13"
+        }
+    },
+    "status": "success"
+}

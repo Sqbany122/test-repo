@@ -1,0 +1,20 @@
+{
+    "items": [
+        {
+            "id": 1,
+            "title": "Konto prywatne",
+            "type": "private",
+            "firstName": "John",
+            "lastName": "Doe",
+            "phoneNumber": "+48123456789",
+            "email": "john.doe@example.com",
+            "country": "Polska",
+            "language": "polski"
+        }
+    ],
+    "metadata": {
+        "totalCount": 1,
+        "timestamp": "2025-01-07"
+    }
+}
+

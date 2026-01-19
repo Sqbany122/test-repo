@@ -1,0 +1,29 @@
+{
+    "items": [
+        {
+            "id": 1,
+            "type": "purchase",
+            "orderNumber": "ORD-2025-74628868",
+            "points": 23,
+            "date": "2025-01-01"
+        },
+        {
+            "id": 2,
+            "type": "purchase",
+            "orderNumber": "ORD-2025-74628869",
+            "points": 22,
+            "date": "2025-01-01"
+        },
+        {
+            "id": 3,
+            "type": "purchase",
+            "orderNumber": "ORD-2025-74628870",
+            "points": 11,
+            "date": "2025-01-01"
+        }
+    ],
+    "metadata": {
+        "totalCount": 3,
+        "timestamp": "2025-01-01"
+    }
+}

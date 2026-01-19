@@ -58,7 +58,7 @@
 
             <!-- USER MENU -->
             <div class="relative">
-              <UButton size="lg" variant="icon" color="ghost" class="px-3 py-3">
+              <UButton size="lg" variant="icon" color="ghost" class="px-3 py-3" @click="handleUserAccount">
                 <User class="size-5" />
               </UButton>
             </div>
@@ -133,6 +133,7 @@ import { ref, computed, watch, nextTick, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 import logo from '@/assets/images/logo.png'
 import { useCartStore } from '@/stores/cart'
+import { useUserStore } from '@/stores/user'
 import {
   HelpCircle,
   Search,
@@ -144,6 +145,8 @@ import {
 
 const cartStore = useCartStore()
 const cartItemsCount = computed(() => cartStore.totalItemsCount)
+const userStore = useUserStore()
+const isAuthenticated = computed(() => userStore.isAuthenticated)
 
 const router = useRouter()
 
@@ -162,6 +165,14 @@ const closeMobileMenu = () => {
 watch(() => router.currentRoute.value.path, () => {
   closeMobileMenu()
 })
+
+const handleUserAccount = () => {
+  if (isAuthenticated.value) {
+    router.push('/account/my-cards')
+  } else {
+    router.push({ path: '/login', query: { redirect: '/account/my-cards' } })
+  }
+}
 </script>
 
 <style scoped>
